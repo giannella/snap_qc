@@ -1,7 +1,7 @@
 *.Rdata
 *.rds
 # the published national pool artifact is tracked (v2.7); the v2.5.0 one is archived
-!state_delivery_lists/national_rule_pool_2022_2024_v270.rds
+!2_blend_with_national/national_rule_pool_2022_2024_v270.rds
 !archive/national_rule_pool_2022_2024_v250.rds
 # the evaluation benchmark (additional_data/README.md, "Evaluation benchmark") is tracked
 !additional_data/eval_benchmark_f1109.rds
