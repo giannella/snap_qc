@@ -4,13 +4,13 @@
 # limitations slide. Guidance line at ~60%: states below it should treat
 # public-data rules as a supplement and mine internally.
 #
-# Reads methods/state_error_accounting/visibility_by_state_2022_2024.csv
-# Writes methods/state_error_accounting/visibility_dotplot_2022_2024.png
+# Reads research/methods/state_error_accounting/visibility_by_state_2022_2024.csv
+# Writes research/methods/state_error_accounting/visibility_dotplot_2022_2024.png
 
 suppressMessages({library(dplyr); library(ggplot2)})
 source("shared/rule_mining_helpers.R")
 
-acct <- "methods/state_error_accounting"
+acct <- "research/methods/state_error_accounting"
 d <- read.csv(file.path(acct, "visibility_by_state_2022_2024.csv"),
               stringsAsFactors = FALSE) %>%
   arrange(pct_visible) %>%

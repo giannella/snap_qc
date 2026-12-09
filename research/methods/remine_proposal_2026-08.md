@@ -3,7 +3,7 @@
 **Status: proposal circulated for feedback (2026-08-05). Nothing
 here is scheduled.** A run happens only after both have weighed in, the
 four-item pre-run design note is approved, and the study script passes the
-fresh senior-statistician review (`methods/known_constraints.md#routing`).
+fresh senior-statistician review (`research/methods/known_constraints.md#routing`).
 
 ## Why one re-mine, and why now
 
@@ -47,7 +47,7 @@ together pays for that night once:
    components of build-caseload flag overlap (pairwise Jaccard >= 0.5)
    within stratum, which matches how substitutes behave in the walk (they
    claim each other's cases). The findings 33 diagnostic's spectral
-   clusters (`methods/profile_distance_diagnostic/spectral_clusters.csv`)
+   clusters (`research/methods/profile_distance_diagnostic/spectral_clusters.csv`)
    are the measured alternative basis; the fresh-share floor makes families
    operationally meaningful, since the walk now skips within-family
    redundancy by design. family_id remains deferred from this release per
@@ -136,7 +136,7 @@ deliverable changes ride: rule_id and the characterization columns (findings
 column waits for a later bump (decided 2026-08-05: it is not yet
 built, and holding the bump for it buys nothing). One regen, not two: the
 A1-F1 code upgrades and the feature change land together rather than
-regenerating twice. Anything that reaches `state_delivery_lists/` is a MINOR
+regenerating twice. Anything that reaches `archive/state_delivery_lists/` is a MINOR
 version bump decided at ship time; nothing in this proposal
 ships by itself.
 
@@ -177,7 +177,7 @@ builder machinery.
 Findings 33-34: the fresh-share floor is two-era validated (era 1 blended
 +0.0118 vs a +0.010 bar; era 2 +0.0070 vs a +0.005 bar; two-era pooled
 +0.0100; dollar guard 0.0000 everywhere at f = 0.50) and goes into
-`INCL_build_blended_delivery_list_v2.R` as part of this release. **The
+`research/INCL_build_blended_delivery_list_v2.R` as part of this release. **The
 release target is v2.5.0**, bundling: the re-mine vocabulary (whatever the
 attribution arms admit), rule_id, the characterization columns, and the
 fresh-share floor. One regeneration, one migration for states.

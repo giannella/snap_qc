@@ -146,8 +146,8 @@ confirmation window is opened.
 
 ### Exploration result (FY2019, opened 2026-10-28)
 
-Script: `methods/vote_scoring/explore_fy2019.R` (with `vote_groups.R`).
-Output: `methods/vote_scoring/fy2019/explore_*.csv`, log in `fy2019/logs/`.
+Script: `research/methods/vote_scoring/explore_fy2019.R` (with `vote_groups.R`).
+Output: `research/methods/vote_scoring/fy2019/explore_*.csv`, log in `fy2019/logs/`.
 
 **The specification carried to confirmation:**
 - **Vote:** representative. The leading rules of the top 100 groups in each
@@ -292,7 +292,7 @@ Base rates are from FY2022-23, and FY2024 cases are resampled within state
   higher. It is re-measured on FY2019 before confirmation.
 - At the top 2%, a median state reviews 17 cases. The decision is
   therefore national, as in issue #21.
-- Script and output: `methods/vote_scoring/noise_check.R` and
+- Script and output: `research/methods/vote_scoring/noise_check.R` and
   `noise_check_v27_1dbe8733.csv`.
 
 **Reconstruction-artifact rows.** These are cases issued at or above the
@@ -452,7 +452,7 @@ What the readout says about deployment:
 
 - **Three national mines on FY2017-18 (seeds 117-119) on 1dbe8733.** At
   about 2.4 hours each, this is one night, using
-  `methods/v270_seed_replicates/mine_national_seed.R`.
+  `research/methods/v270_seed_replicates/mine_national_seed.R`.
 - **Required change first.** `common.R` accepts only the fy2024 and fy2022
   windows. Simply adding a FY2017-18 window would put its pools in the
   folder that already holds `admitted_final_seed117.rds` from FY2022-23,
@@ -462,7 +462,7 @@ What the readout says about deployment:
   read.
 - Grouping, curve fitting, bootstraps and permutations take minutes to
   hours per window.
-- No writes to `state_delivery_lists/` and no CHANGELOG entry.
+- No writes to `archive/state_delivery_lists/` and no CHANGELOG entry.
 
 ## Not in this round (Eric, 2026-10-27)
 

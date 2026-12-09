@@ -2,9 +2,9 @@
 # beat the shipped-in-practice 16-feature vocabulary in the delivered budget
 # lists, on a true future year, beyond seed noise?
 #
-# Design note: methods/design_note_vocab_attribution_2026-08-08.md (the note
+# Design note: research/methods/design_note_vocab_attribution_2026-08-08.md (the note
 # wins where this script and the note could disagree). Machinery adapted from
-# methods/seed_stability_v2.R (findings 31): same mine -> score -> admit ->
+# research/methods/seed_stability_v2.R (findings 31): same mine -> score -> admit ->
 # rank -> budget-walk path, same ten-state panel, same legacy walk, so the
 # findings-31 seed-noise yardstick is like-for-like.
 #
@@ -25,10 +25,10 @@
 # in the runner so a killed run resumes.
 #
 # SMOKE=1 (environment): plumbing check - tiny ensembles, one seed, two
-# panel states, small window; outputs under methods/vocab_attribution_v2/smoke/.
+# panel states, small window; outputs under research/methods/vocab_attribution_v2/smoke/.
 #
-# Expects `reg_model_data`. Outputs -> methods/vocab_attribution_v2/ (CSVs).
-# No writes to state_delivery_lists/, no CHANGELOG entry, no version bump.
+# Expects `reg_model_data`. Outputs -> research/methods/vocab_attribution_v2/ (CSVs).
+# No writes to archive/state_delivery_lists/, no CHANGELOG entry, no version bump.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -84,7 +84,7 @@ PCT_MAP <- c(rawgrinc_p  = "rawgross",
              rawcsded_p  = "rawcsded",
              rawrent_p   = "rawrent")
 
-OUT_DIR <- "methods/vocab_attribution_v2"
+OUT_DIR <- "research/methods/vocab_attribution_v2"
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 
 if (SMOKE) {

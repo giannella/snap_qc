@@ -11,8 +11,8 @@
 # model ed ~ lben + hsz + vote on error cases with votes capped at 7, relative rate over the fit year's error rate.
 # The bootstrap resamples kept cases within state and test year; it is conditional on the fitted tables (no fit-year
 # or mining variance).
-#   [SMOKE=1] [NBOOT=2000] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/refit/refit_fit_score.R
-# Writes methods/included_rules_vote/refit/: refit_by_state.csv, refit_summary.csv, refit_by_year_seed.csv,
+#   [SMOKE=1] [NBOOT=2000] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/refit/refit_fit_score.R
+# Writes research/methods/included_rules_vote/refit/: refit_by_state.csv, refit_summary.csv, refit_by_year_seed.csv,
 # scorer_A.rds, scorer_B.rds, scorer_A_issued.rds (window A on the issued benefit: the shipping candidate).
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2022")
@@ -21,7 +21,7 @@ suppressMessages({source("research/methods/v270_seed_replicates/common.R")
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 VOTE_CAP <- 7L; BUD <- c(0.05, 0.10); NB <- as.integer(Sys.getenv("NBOOT", "2000"))
 SEEDS <- if (SMOKE) 117L else 117:119
-D <- "methods/included_rules_vote/refit"; say <- function(...) cat(sprintf(...), "\n")
+D <- "research/methods/included_rules_vote/refit"; say <- function(...) cat(sprintf(...), "\n")
 sfx <- if (SMOKE) "_smoke" else ""
 s0 <- readRDS("research/methods/case_predictions/s46/out_f1109_wb/wb/scorer_W3.rds")
 stopifnot(identical(s0$rule_years, c("2017", "2018", "2019")), s0$fit_year == "2022", s0$min_bin == 150L,
@@ -61,7 +61,7 @@ fit_scorer <- function(year, add_list = TRUE, ben = "ben") {
 rel_of <- function(s) unlist(lapply(HH_LEVELS, function(l) s$curve[[l]]$rate / s$national))
 a0i <- fit_scorer("2022", add_list = FALSE, ben = "ben_issued")   # the shipped pair, refit (check 1 below)
 if (!SMOKE) {   # check 1: national votes alone reproduce the shipped curve and both size models
-  shipped <- read.csv("methods/vote_scoring/deploy/vote_table.csv"); sc_ship <- read.csv("methods/vote_scoring/deploy/size_coefs.csv")
+  shipped <- read.csv("research/methods/vote_scoring/deploy/vote_table.csv"); sc_ship <- read.csv("research/methods/vote_scoring/deploy/size_coefs.csv")
   a0 <- fit_scorer("2022", add_list = FALSE)
   stopifnot(length(rel_of(a0)) == nrow(shipped), isTRUE(all.equal(unname(rel_of(a0)), shipped$rel_rate, tolerance = 1e-9)),
             isTRUE(all.equal(unname(rel_of(a0i)), shipped$rel_rate, tolerance = 1e-9)),

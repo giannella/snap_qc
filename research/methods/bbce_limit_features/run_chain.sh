@@ -4,13 +4,13 @@
 # both; E: + income as a percent of poverty + the limit), each mined on
 # FY2017-19 with ranger alone at seed 117 and scored on FY2022, then the
 # readout. See design_note.md.
-#   bash methods/bbce_limit_features/run_chain.sh
+#   bash research/methods/bbce_limit_features/run_chain.sh
 # Two workers at most. A pool or state file on disk is kept, so a relaunch
 # resumes. At 06:00 a sentinel stops this chain's R processes.
 ROOT=/c/Users/ericg/snap_qc_v27
 cd "$ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
-D=methods/bbce_limit_features
+D=research/methods/bbce_limit_features
 [ "$SMOKE" = "1" ] && OD=$D/smoke || OD=$D
 L=$OD/logs; mkdir -p "$L"
 LOG=$L/chain.log; SENT=$L/CUTOFF; PIDS=$L/pids

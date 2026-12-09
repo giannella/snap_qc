@@ -6,8 +6,8 @@
 # recipe (screen: support >= 10, raw >= 0.05, above base rate; coverage +
 # dominance dedup), checkpoints the vocabulary, and reproduces the
 # three-column figure scored on 2024.
-# Output: presentation_figures/floor_definitions_educational_2024.png
-#         methods/yearswap_vocab/unearned_income_rules_2223.csv
+# Output: research/presentations/presentation_figures/floor_definitions_educational_2024.png
+#         research/methods/yearswap_vocab/unearned_income_rules_2223.csv
 
 suppressMessages({library(dplyr); library(ggplot2)})
 source("shared/rule_mining_helpers.R")
@@ -22,7 +22,7 @@ MIN_TRAIN_FLAGGED <- 10
 SIGNIF_DIGITS <- 3
 XGB <- list(nrounds = 1000, max_depth = 4, eta = 0.02, subsample = 0.20)
 RF  <- list(num_trees = 1000, max_depth = 4, mtry = 2, min_node_size = 20)
-VOCAB_DIR <- "methods/yearswap_vocab"
+VOCAB_DIR <- "research/methods/yearswap_vocab"
 dir.create(VOCAB_DIR, showWarnings = FALSE, recursive = TRUE)
 
 HH_SIZE_COL <- "cert_HH_size_FS_n"
@@ -167,11 +167,11 @@ for (i in seq_len(length(panel_cols) - 1)) {
     t = panel_rows[1], b = panel_rows[2], l = gap_col, r = gap_col,
     name = sprintf("divider-%d", i))
 }
-png("presentation_figures/floor_definitions_educational_2024.png",
+png("research/presentations/presentation_figures/floor_definitions_educational_2024.png",
     width = 13, height = 9.5, units = "in", res = 300)
 grid::grid.draw(g)
 dev.off()
-cat("wrote presentation_figures/floor_definitions_educational_2024.png\n")
+cat("wrote research/presentations/presentation_figures/floor_definitions_educational_2024.png\n")
 
 cat("\ndelivered union precision vs floor (any-error scoring, 2024):\n")
 print(sw %>% filter(scoring == "any error type",

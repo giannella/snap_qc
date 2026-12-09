@@ -70,9 +70,9 @@ if (!exists("TARGETS")) TARGETS <- c(
   "District of Columbia", "Tennessee")
 
 OUT_DIR <- if (exists("OUT_DIR")) OUT_DIR else
-  "methods/state_similarity_v2/crossfit_ranking_train2223_test24"
+  "research/methods/state_similarity_v2/crossfit_ranking_train2223_test24"
 CACHE   <- file.path(OUT_DIR, "mines")
-RAWDIR  <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab"
+RAWDIR  <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab"
 dir.create(CACHE, showWarnings = FALSE, recursive = TRUE)
 
 HH_LEVELS <- c("1", "2-3", "4+")

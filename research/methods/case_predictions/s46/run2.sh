@@ -2,7 +2,7 @@
 # §46 Run 2: real mode, phases in order, stop on first failure.
 set -e
 unset S46_SMOKE
-cd /c/Users/ericg/snap_qc_v27/methods/case_predictions/s46
+cd /c/Users/ericg/snap_qc_v27/research/methods/case_predictions/s46
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 mkdir -p out
 for p in "fit GC,E,D,F" "score"; do

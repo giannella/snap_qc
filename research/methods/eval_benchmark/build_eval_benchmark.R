@@ -13,7 +13,7 @@
 # results map. check_eval_benchmark.R confirms that the file reproduces the published tables.
 #
 # Run from the repository root:
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/eval_benchmark/build_eval_benchmark.R [TAG] [FRAME]
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/eval_benchmark/build_eval_benchmark.R [TAG] [FRAME]
 # TAG defaults to f1109 and FRAME to additional_data/reg_model_data.rds. Writes additional_data/eval_benchmark_<TAG>.rds.
 # A rebuilt frame needs a new benchmark under a new tag; results stay tied to the file they were scored on.
 args <- commandArgs(TRUE)
@@ -64,7 +64,7 @@ attr(bench, "flag_rule") <- paste(
   "At budget b, a state flags max(1, round(b x all of its cases in the score year)) cases (R's round, halves to",
   "even), filled with its highest-scored kept cases, ties broken by frame_row. Errors and error dollars are summed",
   "over flagged cases; the denominators (errors_all, dollars_all) are over the state's kept cases. See",
-  "methods/eval_benchmark/score_ranking.R.")
+  "research/methods/eval_benchmark/score_ranking.R.")
 saveRDS(bench, OUTF)
 
 cat(sprintf("[%s] wrote %s: %d cases (frame %s, sha256 %s)\n", format(Sys.time(), "%H:%M:%S"), OUTF, nrow(bench), TAG,

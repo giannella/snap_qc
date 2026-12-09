@@ -10,7 +10,7 @@
 #      a material gap -> add a dedicated elderly-target vocabulary (additive,
 #      like the typed frames), NOT a carve-out stratum.
 #
-# Expects `reg_model_data`. Reads inclusion_rules_by_hh_size_v2/
+# Expects `reg_model_data`. Reads research/inclusion_rules_by_hh_size_v2/
 # final_rules_highprecision_all_frames.csv.
 # ──────────────────────────────────────────────────────────────────────────────
 
@@ -33,7 +33,7 @@ features <- c(
   "months_since_cert_n", "count_divisible_by_100"
 )
 
-rules <- read.csv("inclusion_rules_by_hh_size_v2/final_rules_highprecision_all_frames.csv",
+rules <- read.csv("research/inclusion_rules_by_hh_size_v2/final_rules_highprecision_all_frames.csv",
                   stringsAsFactors = FALSE)
 cat(sprintf("shortlist: %d rules\n\n", nrow(rules)))
 

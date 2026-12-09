@@ -26,8 +26,8 @@ shipped 19 features alone?
 | Mining years / test year | FY2017-19 / FY2022 (three years ahead, the deployment gap) |
 | Strata | household size 1 / 2-3 / 4+ |
 | Admission / ordering | one BH pass at FDR 10% against the stratum base rate and n >= 30 / 99% Wilson LCB (the benchmark's `admit_rank`, by name) |
-| Artifact handling | the shipped national-only builder's two gates (`methods/build_national_only_lists_v2.R`): the mismatch-share tag at 0.25 and the income-pile tag at 0.25 (a rule with a quarter or more of its training flags or errors on reconstruction income-pile rows); tagged rules dropped before the walk. The pile gate matters here in particular: the one-person pile ($589 / $622 / $663 earned, FY2022-24) sits at 54.6-54.9% of poverty every year, so the new features line the piles up across years. |
-| Scoring | every list scored twice on FY2022: on all cases, and on the cases that are not pile cases (427 pile rows with 135 errors removed, the budget a share of the rest), as `methods/reconstruction_income_piles/gate_removal_test.R` does. The non-pile reading stands in for a state's own file, which has no piles. |
+| Artifact handling | the shipped national-only builder's two gates (`research/methods/build_national_only_lists_v2.R`): the mismatch-share tag at 0.25 and the income-pile tag at 0.25 (a rule with a quarter or more of its training flags or errors on reconstruction income-pile rows); tagged rules dropped before the walk. The pile gate matters here in particular: the one-person pile ($589 / $622 / $663 earned, FY2022-24) sits at 54.6-54.9% of poverty every year, so the new features line the piles up across years. |
+| Scoring | every list scored twice on FY2022: on all cases, and on the cases that are not pile cases (427 pile rows with 135 errors removed, the budget a share of the rest), as `research/methods/reconstruction_income_piles/gate_removal_test.R` does. The non-pile reading stands in for a state's own file, which has no piles. |
 | State lists | national pool only, the shipped fill walk (fresh-share 0.50, buffer to 3x), 5% and 10% budgets |
 
 The features, computed in `common.R` from review-year amounts (the frame's
@@ -81,7 +81,7 @@ Nothing is split beyond the shipped recipe.
   135.
 - Seed yardstick in this window: the three-seed range of errors caught on
   xgboost + ranger pools was 25 / 6 (CPI-off frame), 18 / 57 (09-29) and
-  21 / 43 (final) at 5% / 10% (`methods/v270_seed_replicates/fy2022/readout.md`);
+  21 / 43 (final) at 5% / 10% (`research/methods/v270_seed_replicates/fy2022/readout.md`);
   none was measured on f1016 or on ranger alone. The thresholds are the
   largest of these, 25 at 5% and 57 at 10%, or arm A's own seed-118 minus
   seed-117 difference if that is larger.

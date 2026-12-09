@@ -14,7 +14,7 @@ overlapping. Everything below serves that metric.
 
 ## Architecture: one shared helpers file + thin driver scripts
 
-All logic lives in `rule_mining_helpers.R`; every script (INCL, EXCL, parameter
+All logic lives in `shared/rule_mining_helpers.R`; every script (INCL, EXCL, parameter
 tuning, strata comparison) becomes a short driver: config block, data prep,
 calls into the helpers, outputs. This is what makes the system readable — the
 pipeline is visible in ~60 lines per script, and a fix lands everywhere at once.
@@ -111,9 +111,9 @@ workload cut and error dollars lost at each train clean-rate floor
 
 | Script | Change |
 |---|---|
-| `INCL_find_inclusion_rules_multi_model_by_hh_size.R` | rewrite as thin driver (per error type x stratum: generate ranger + xgboost, dedup, evaluate, sweep, shortlist). c50/xrf variants likely retire — xgboost engine subsumes xrf; C50 can become an engine later if wanted. |
-| `EXCL_find_exclusion_rules_by_hh_size.R` | same driver with inverted target |
-| `optimize_rulefit_params.R` (methods/parameter_tuning/) | sweeps engine params (ranger: num.trees, max.depth, mtry, min.node.size; xgboost: eta, nrounds, depth) and compares sweep curves instead of net PR curves |
+| `archive/v1_scripts/INCL_find_inclusion_rules_multi_model_by_hh_size.R` | rewrite as thin driver (per error type x stratum: generate ranger + xgboost, dedup, evaluate, sweep, shortlist). c50/xrf variants likely retire — xgboost engine subsumes xrf; C50 can become an engine later if wanted. |
+| `archive/v1_scripts/EXCL_find_exclusion_rules_by_hh_size.R` | same driver with inverted target |
+| `optimize_rulefit_params.R` (research/methods/parameter_tuning/) | sweeps engine params (ranger: num.trees, max.depth, mtry, min.node.size; xgboost: eta, nrounds, depth) and compares sweep curves instead of net PR curves |
 | `compare_hh_size_strata_schemes_model_performance.R`, `compare_HHsplit_vs_separate_ESAP_model.R` | swap `mine_rules()` internals for `generate_rules()`; the sweep evaluation is already in place |
 | `compare_optimal_vs_plus_RF_mtry1_rules.R` | becomes an engine comparison (xgboost-only vs xgboost+ranger-mtry1) on the new stack |
 | `INCL/EXCL_optimize_*` grid-search scripts | mostly untouched — they consume rule CSVs; minor column-name updates |

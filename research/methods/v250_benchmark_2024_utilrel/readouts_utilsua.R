@@ -12,15 +12,15 @@ suppressMessages(library(dplyr))
 # null bound reported beside the era-1 package-noise figure.
 ERA <- Sys.getenv("ERA", "1")
 if (ERA == "2") {
-  VAR_DIR  <- "methods/v250_benchmark_2024_utilrel/era2_variant"
+  VAR_DIR  <- "research/methods/v250_benchmark_2024_utilrel/era2_variant"
   VAR_CSV  <- file.path(VAR_DIR, "v250_benchmark_2024.csv")
-  BASE_CSV <- "methods/v250_benchmark_2024_utilrel/era2_baseline/v250_benchmark_2024.csv"
+  BASE_CSV <- "research/methods/v250_benchmark_2024_utilrel/era2_baseline/v250_benchmark_2024.csv"
   TEST_YR  <- "2019"
   HARM_BOUND <- c(`0.05` = 15L, `0.1` = 12L)   # independent-sampling null, FY2019 caseloads
 } else {
-  VAR_DIR  <- "methods/v250_benchmark_2024_utilrel"
+  VAR_DIR  <- "research/methods/v250_benchmark_2024_utilrel"
   VAR_CSV  <- file.path(VAR_DIR, "v250_benchmark_2024.csv")
-  BASE_CSV <- "methods/v250_benchmark_2024/v250_benchmark_2024.csv"
+  BASE_CSV <- "research/methods/v250_benchmark_2024/v250_benchmark_2024.csv"
   TEST_YR  <- "2024"
   HARM_BOUND <- NULL
 }

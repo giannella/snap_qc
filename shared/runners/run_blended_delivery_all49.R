@@ -8,7 +8,7 @@
 # (the rebuilt lists differ from the prior committed ones by ~10-15% of rows).
 # Also, 14 of the previously-committed 19 were still on the pre-v2.3.0
 # raw-precision admission and are migrated to fdr10 here.
-# Delete methods/delivery_pools_2022_2024_v3 before running (national
+# Delete research/methods/delivery_pools_2022_2024_v3 before running (national
 # re-mines ~once, then each state mines only its own small pool).
 MINING_FRAMES <- "any_error"
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")

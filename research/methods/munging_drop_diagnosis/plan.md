@@ -4,7 +4,7 @@ Agreed with Eric 2026-10-31. Staging only, uncommitted.
 
 ## What fell
 
-The FY2023 vote check (`methods/vote_scoring/deploy_table.R`: rules mined on
+The FY2023 vote check (`research/methods/vote_scoring/deploy_table.R`: rules mined on
 FY2017-19, curve and size model fitted on FY2022, scored on FY2023, top 5% and
 10% of each state's cases):
 
@@ -77,7 +77,7 @@ with 5 alongside to interpret.
 
 Plan drafted 2026-10-31; Eric wants to review the modeling choices before it
 starts. FY2022-23 training for both sides (blended lists re-mined on FY2022-23
-following `methods/anyerror_blended_holdout_2024`), each state's FY2024 cases,
+following `research/methods/anyerror_blended_holdout_2024`), each state's FY2024 cases,
 top 5% and 10% per state. Arms: stack and xgboost alone, each by P(error) and by
 expected $; blended list; national-only list. Per-state precision, $ per flag,
 dollar recall; median state, states better/worse, paired bootstrap CIs.

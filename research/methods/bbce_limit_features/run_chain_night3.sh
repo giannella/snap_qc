@@ -4,13 +4,13 @@
 # FY2017-19 and score FY2022 (seven new units; the other five are on disk from
 # nights 1-2), and mine FY2022-23 and score FY2024 (all twelve new, outputs in
 # fy2024/). Then readout_night3.R. See design_note.md, "Night 3".
-#   bash methods/bbce_limit_features/run_chain_night3.sh
+#   bash research/methods/bbce_limit_features/run_chain_night3.sh
 # Two workers at most. A pool or state file on disk is kept, so a relaunch
 # resumes. At 06:00 a sentinel stops this chain's R processes.
 ROOT=/c/Users/ericg/snap_qc_v27
 cd "$ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
-D=methods/bbce_limit_features
+D=research/methods/bbce_limit_features
 [ "$SMOKE" = "1" ] && OD=$D/smoke || OD=$D
 L=$OD/logs_night3; mkdir -p "$L"
 LOG=$L/chain.log; SENT=$L/CUTOFF; PIDS=$L/pids

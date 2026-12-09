@@ -1,8 +1,8 @@
 # Bridge arm + second-era replication of the fresh-share floor.
 #
-# BINDING SPEC: methods/era2_freshshare_replication_plan_2026-08-06.md
+# BINDING SPEC: research/methods/era2_freshshare_replication_plan_2026-08-06.md
 # (approved). Where any comment here and the plan disagree, the plan wins.
-# Follows methods/freshshare_rewalk_v2.R (stage 2, findings section 33); the
+# Follows research/methods/freshshare_rewalk_v2.R (stage 2, findings section 33); the
 # walk machinery (walk2, the certificate rule, the capacity assertion) is
 # copied VERBATIM from that reviewed script - the committed stage-2 script is
 # not modified, so the shared functions are duplicated here with their review
@@ -61,11 +61,11 @@
 # difference, branch or verdict is computed to disk or printed. The full run
 # is launched separately after the senior-statistician review (routing rule).
 #
-# Outputs (full run) -> methods/freshshare_rewalk_era2/ :
+# Outputs (full run) -> research/methods/freshshare_rewalk_era2/ :
 #   support_reconciliation.csv (first output), bridge/per_state_paired.csv,
 #   bridge/sensitivity_grid.csv, per_state_paired.csv, sensitivity_grid.csv,
 #   summary.txt
-# Read-only on state_delivery_lists/, the bench directory, the delivery pool
+# Read-only on archive/state_delivery_lists/, the bench directory, the delivery pool
 # caches and the era cache; no CHANGELOG entry, no version bump.
 
 suppressMessages({ library(dplyr) })
@@ -74,15 +74,15 @@ source("shared/rule_mining_helpers.R")
 t0 <- Sys.time()
 SMOKE <- Sys.getenv("SMOKE", "0") == "1"
 
-OUT_ROOT   <- "methods/freshshare_rewalk_era2"
+OUT_ROOT   <- "research/methods/freshshare_rewalk_era2"
 BRIDGE_DIR <- file.path(OUT_ROOT, "bridge")
 if (!SMOKE) for (d in c(OUT_ROOT, BRIDGE_DIR))
   dir.create(d, showWarnings = FALSE, recursive = TRUE)
 
-BENCH_DIR   <- "methods/anyerror_blended_holdout_2024"
-BRIDGE_POOL <- "methods/delivery_pools_2022_2023_anyerror/filtered_national_any_error_fdr10.rds"
-ERA2_POOL   <- "methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/raw_national.rds"
-STAGE2_CSV  <- "methods/freshshare_rewalk/per_state_paired.csv"
+BENCH_DIR   <- "research/methods/anyerror_blended_holdout_2024"
+BRIDGE_POOL <- "research/methods/delivery_pools_2022_2023_anyerror/filtered_national_any_error_fdr10.rds"
+ERA2_POOL   <- "research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/raw_national.rds"
+STAGE2_CSV  <- "research/methods/freshshare_rewalk/per_state_paired.csv"
 
 E1_BUILD <- c("2022", "2023"); E1_SCORE <- "2024"
 E2_BUILD <- c("2017", "2018"); E2_SCORE <- "2019"
@@ -97,7 +97,7 @@ F_PRIMARY   <- 0.50
 F_CHALLENGER<- 0.60
 F_GRID      <- c(0.25, 0.40, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75)
 # extended 2026-08-07 per the pre-stated fine-grid step in
-# methods/remine_proposal_2026-08.md; previously recorded cells must reproduce
+# research/methods/remine_proposal_2026-08.md; previously recorded cells must reproduce
 WINDOW_TOPK <- 12000
 BAR_BRIDGE  <- 0.005      # proceed/re-scope floor (plan)
 ERA1_BLENDED<- 0.0118     # Eric's hypothesis reference (stage 2, section 33)
@@ -201,7 +201,7 @@ flags_from_index <- function(ci, hh, data, strata_idx) {
 
 # the shipped fill (INCL_build_blended_delivery_list_v2.R semantics, section
 # 27 windowed form with the slack certificate; verbatim from
-# methods/certified_fill_check_v2.R)
+# research/methods/certified_fill_check_v2.R)
 fill_windowed <- function(idx, n_rows, budget) {
   cap <- floor(budget * n_rows); cap_buf <- floor(BUFFER_MULT * budget * n_rows)
   un <- rep(FALSE, n_rows); n_in <- 0L
@@ -215,7 +215,7 @@ fill_windowed <- function(idx, n_rows, budget) {
   list(core = core, buffer = buffer, slack = cap_buf - n_in, n_in = n_in)
 }
 
-# two-pass walk, VERBATIM from methods/freshshare_rewalk_v2.R (reviewed):
+# two-pass walk, VERBATIM from research/methods/freshshare_rewalk_v2.R (reviewed):
 # phase 1 fills the core to exactly c_core, phase 2 the buffer to exactly
 # c_tot; priority scan (f >= fmin) then, only if short, a completion scan.
 walk2 <- function(idx, nfl, n_rows, c_core, c_tot, fmin) {
@@ -430,7 +430,7 @@ if (!SMOKE) {
 
 summary_lines <- function(era2_ran, pr_e2 = NULL) {
   L <- c("BRIDGE + ERA-2 FRESH-SHARE REPLICATION: verdicts",
-         sprintf("Plan: methods/era2_freshshare_replication_plan_2026-08-06.md | run %s",
+         sprintf("Plan: research/methods/era2_freshshare_replication_plan_2026-08-06.md | run %s",
                  format(Sys.time(), "%Y-%m-%d %H:%M")),
          sprintf("Anchors: support reconciliation PASS; era-2 cache determinism PASS (%d rules); bridge LCB anchor PASS (%d rows); baseline identity %d walks; capacity assertions %d, all exact; window redos %d (+%d baseline)",
                  length(det_idx), n_lcb_checked, n_f0_identity, n_cap_assert,

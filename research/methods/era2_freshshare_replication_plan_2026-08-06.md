@@ -1,12 +1,12 @@
 # Pre-registration: bridge arm and second-era replication of the fresh-share floor
 
 **Written 2026-08-06, before any bridge or era-2 number existed.** Follows
-`methods/stage2_freshshare_rewalk_plan_2026-08-06.md` and its result (findings
+`research/methods/stage2_freshshare_rewalk_plan_2026-08-06.md` and its result (findings
 section 33): on the blended 49-state harness, the f >= 0.50 floor cleared the
 pre-registered bar (median paired precision +0.0118 at the 5% budget vs bar
 +0.010; dollar guard +0.0000; secondary +0.0061; 29/16/4 states
 better/worse/tied; all anchors and 588 capacity assertions exact,
-`methods/freshshare_rewalk/summary.txt`). That plan's consequence clause
+`research/methods/freshshare_rewalk/summary.txt`). That plan's consequence clause
 requires second-era replication before any shipping decision. This document
 pre-states the whole of that replication: a bridge arm, one confirmatory
 threshold, one challenger under a compound rule, bars, guards, eligibility,
@@ -30,7 +30,7 @@ carries a single difference.
 
 Re-run the stage-2 re-walk with the state pools removed from the blend: the
 cached FY2022-23 national admitted pool
-(`methods/delivery_pools_2022_2023_anyerror/filtered_national_any_error_fdr10.rds`,
+(`research/methods/delivery_pools_2022_2023_anyerror/filtered_national_any_error_fdr10.rds`,
 the source of the bench lists' national slots), 99%-LCB order, budgets 5%/10%
 of the state's FY2022-23 caseload, buffer to 3x, core-only scoring on FY2024,
 all 49 states, f = 0.50 vs f = 0 baseline.
@@ -64,7 +64,7 @@ only job is to make era 2's single-difference comparison valid.
 ## Arm B: era-2 confirmatory, f = 0.50 (the shipping gate)
 
 **Pool.** The cached national FY2017-18 mine:
-`methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/raw_national.rds`,
+`research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/raw_national.rds`,
 verified this session as 145,313 rules with FY2017-18 train n/k (columns hh,
 rule, engines, mined_frames, n, k). No state mines are used or needed.
 Admission is recomputed from the cached n/k with the SHIPPED recipe (pooled BH
@@ -92,7 +92,7 @@ state, one paired difference (re-walk minus baseline, core-list any-error
 precision on FY2019 at the 5% budget). Bar: **median across the 47 states
 >= +0.005**, plus the dollar guard below. Why +0.005 and not +0.010: the SD
 of the stage-2 per-state paired differences is 0.0589
-(`methods/freshshare_rewalk/per_state_paired.csv`, f = 0.50, 5% budget), so
+(`research/methods/freshshare_rewalk/per_state_paired.csv`, f = 0.50, 5% budget), so
 the median's SE is about 1.2533 x 0.0589 / sqrt(47) = 0.0108 (era-2 flag
 counts are like era 1's, median 42 vs ~44, so the era-1 SD is the best
 available estimate). Against a true effect equal to the era-1 point estimate
@@ -134,7 +134,7 @@ defaults' prior exposure to FY2019 cancels in the difference.
 
 The era-1 sensitivity grid showed 0.60 at +0.0261 (5% budget) but with a
 warning signature at 10%: precision +0.0000 with dollar recall -0.0158
-(`methods/freshshare_rewalk/sensitivity_grid.csv`). The challenger is
+(`research/methods/freshshare_rewalk/sensitivity_grid.csv`). The challenger is
 evaluated ONLY if the confirmatory arm clears its bar, and it changes the
 shipping threshold only if ALL four conditions hold:
 
@@ -177,7 +177,7 @@ Checked before any counterfactual number is read; any failure aborts.
 - **Bridge baseline identity.** No committed national-only era-1 lists exist,
   so the anchor is algorithmic: the F_MIN = 0 two-pass walk on the national
   pool must reproduce, rule for rule, the output of the shipped fill logic
-  (`INCL_build_blended_delivery_list_v2.R`) run national-only on identical
+  (`research/INCL_build_blended_delivery_list_v2.R`) run national-only on identical
   inputs, all 49 states x 2 budgets; and every national rule's
   `precision_train_lcb` must match its value on the committed bench lists.
   The blended machinery itself is already anchored (98/98 rebuilds, stage 2).
@@ -196,7 +196,7 @@ Checked before any counterfactual number is read; any failure aborts.
 
 - **Bridge held and confirmatory cleared (guards held):** the fresh-share
   floor is validated on two eras and goes to the project lead as a MINOR-bump promotion
-  decision for `INCL_build_blended_delivery_list_v2.R`. The shipping
+  decision for `research/INCL_build_blended_delivery_list_v2.R`. The shipping
   threshold is 0.50 unless the challenger's four-condition compound rule was
   met, in which case 0.60 goes forward as the proposed threshold. Either way
   the decision, the CHANGELOG entry, and the version bump are the project
@@ -210,8 +210,8 @@ Checked before any counterfactual number is read; any failure aborts.
 
 ## Constraints
 
-Outputs to `methods/freshshare_rewalk_era2/` (bridge outputs in a `bridge/`
-subfolder); read-only on `state_delivery_lists/`, the bench directory, the
+Outputs to `research/methods/freshshare_rewalk_era2/` (bridge outputs in a `bridge/`
+subfolder); read-only on `archive/state_delivery_lists/`, the bench directory, the
 delivery pool caches, and the era cache; no CHANGELOG entry, no version bump.
 Routing rule applies: fresh senior-statistician review of the run script
 before launch.

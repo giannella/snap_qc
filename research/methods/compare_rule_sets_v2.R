@@ -20,11 +20,11 @@
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 
-OLD_CSV <- "inclusion_rules_by_hh_size_v2/run3_singleelement_frame/final_rules_highprecision_all_frames.csv"
-NEW_CSV <- "inclusion_rules_by_hh_size_v2/final_rules_highprecision_all_frames.csv"
+OLD_CSV <- "research/inclusion_rules_by_hh_size_v2/run3_singleelement_frame/final_rules_highprecision_all_frames.csv"
+NEW_CSV <- "research/inclusion_rules_by_hh_size_v2/final_rules_highprecision_all_frames.csv"
 EVAL_YEARS <- c("2023")
 JACCARD_MATCH <- 0.5
-OUT_CSV <- "inclusion_rules_by_hh_size_v2/rule_diff_old_vs_new.csv"
+OUT_CSV <- "research/inclusion_rules_by_hh_size_v2/rule_diff_old_vs_new.csv"
 
 HH_SIZE_COL <- "cert_HH_size_FS_n"
 hh_group_of <- function(n) {

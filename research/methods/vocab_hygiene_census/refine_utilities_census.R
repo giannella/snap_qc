@@ -8,7 +8,7 @@
 suppressMessages(library(dplyr))
 
 MAX_TIERS <- 6
-OUT_DIR <- "methods/vocab_hygiene_census"
+OUT_DIR <- "research/methods/vocab_hygiene_census"
 
 d <- readRDS("additional_data/reg_model_data.rds")
 tiers <- d %>%

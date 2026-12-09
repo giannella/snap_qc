@@ -47,7 +47,7 @@ Held fixed, in both arms:
 - the evaluation: kept cases (the s46 keep rule), flags = max(1, round(budget x the state's cases)), ranked by
   expected error $ within state, at 5% and 10%.
 
-Baseline arm, window A: the shipped curve (`methods/vote_scoring/deploy/vote_table.csv`) with §52's size model
+Baseline arm, window A: the shipped curve (`research/methods/vote_scoring/deploy/vote_table.csv`) with §52's size model
 (`scorer_W3.rds`) applied to the combined votes. This is the v2.8.1 design.
 Baseline arm, window B: a national-only table fit on FY2023 by the same rules, so that in each window the two arms
 differ only in whether the table was fit on combined or national votes. The shipped table's curve is printed beside it.
@@ -56,12 +56,12 @@ Counting correction (fresh statistician review, 2026-11-12). The first draft add
 national votes. On the seed-117 FY2017-19 pool, 64-74% of a state's core rules are also vote rules and carry
 54-72% of the core rules' training flags (Vermont, Maine, California, Texas), so the draft double-counted them.
 §52's each_core10 has the same double count: its vote rules and lists came from one pool in every setting. A
-corrected §52 run (`methods/included_rules_vote/dedup/`) re-scores it with each rule counted once.
+corrected §52 run (`research/methods/included_rules_vote/dedup/`) re-scores it with each rule counted once.
 
 ## 3. Data and rules
 
 - Frame f1109 (`reg_model_data.rds`, sha256 08e0e825...).
-- Pools: `methods/v270_seed_replicates/fy2022/pools/admitted_f1109_seed{117,118,119}.rds`, mined on FY2017-19
+- Pools: `research/methods/v270_seed_replicates/fy2022/pools/admitted_f1109_seed{117,118,119}.rds`, mined on FY2017-19
   (2026-11-10). No mining in this study.
 - National lists only: no FY2017-19 state pools exist on f1109. In §52 part 1, national-only and blended lists
   were within 0.02 times random of each other.
@@ -146,7 +146,7 @@ change at 10%. That look refit on FY2023 and scored FY2024, so window B's FY2024
 
 ## 9. Run plan
 
-Scripts in `methods/included_rules_vote/refit/`:
+Scripts in `research/methods/included_rules_vote/refit/`:
 1. `refit_votes.R SEED`: the 300 national vote rules' votes on every FY2022-24 case and their keys (minutes). It
    must finish before `refit_lists.R` for the same seed, which stops if the key file is missing.
 2. `refit_lists.R SEED`: the gate script's head (window w1719 on f1109, national only) and its per-state walk,

@@ -1,7 +1,7 @@
-# Generating script for presentation_figures/states_two_regimes.png.
+# Generating script for research/presentations/presentation_figures/states_two_regimes.png.
 # Three frozen lists per state, all 49 states - the state's own pool, the
 # national pool, and the blend - from the three-arm evaluation of the
-# v2.5.0 recipe (methods/threearm_lists_2024_v2.R): pools mined FY2022-23
+# v2.5.0 recipe (research/methods/threearm_lists_2024_v2.R): pools mined FY2022-23
 # (seed 117, corrected frame, 19-feature vocabulary, artifact gates),
 # lists frozen on the state's FY2022-23 caseload with the shipped
 # fresh-share walk, walked on the state's FY2024 cases. Design: option B
@@ -13,14 +13,14 @@
 # base rates. South Dakota and Wyoming have no own-pool list (their
 # FY2022-23 state pools admit no rules); they show national/blended only.
 # Supersedes the 18-state version drawn from the July (pre-v2.5.0) study
-# artifacts in methods/state_similarity_v2/.
+# artifacts in research/methods/state_similarity_v2/.
 #
-#   Rscript methods/draw_states_two_regimes.R
+#   Rscript research/methods/draw_states_two_regimes.R
 suppressMessages({library(ggplot2); library(dplyr)})
 source("shared/rule_mining_helpers.R")
 
 BUDGET <- 0.05
-ta <- read.csv("methods/threearm_2024/threearm_results_2024.csv") %>%
+ta <- read.csv("research/methods/threearm_2024/threearm_results_2024.csv") %>%
   filter(budget == BUDGET) %>%
   select(state, arm, precision) %>%
   tidyr::pivot_wider(names_from = arm, values_from = precision,
@@ -64,6 +64,6 @@ p <- ggplot(w, aes(y = y)) +
         panel.grid.major.y = element_blank(),
         plot.caption = element_text(hjust = 0, size = 9.5, colour = "grey30"))
 
-save_png(p, "presentation_figures/states_two_regimes.png", 8.0, 12.5)
+save_png(p, "research/presentations/presentation_figures/states_two_regimes.png", 8.0, 12.5)
 cat(sprintf("wrote states_two_regimes.png (%d states, %s budget)\n",
             nrow(w), scales::percent(BUDGET)))

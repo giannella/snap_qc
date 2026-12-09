@@ -1,7 +1,7 @@
 """
 One-off for v2.8.1 (2026-11-12). Eric's wording for the comparison block's note on 5.2.b, its last row's label,
 and the line under the "Start Here" figures (make_vote.py: COMPARISON_NOTE, SAME_N_LABEL, START_NOTE) reached
-make_vote.py while the v2.8.1 batch (methods/vote_scoring/run_f1109_v281_all.cmd) was running, at 10:00 with
+make_vote.py while the v2.8.1 batch (research/methods/vote_scoring/run_f1109_v281_all.cmd) was running, at 10:00 with
 Montana starting. This script puts it into the workbooks built before then: in each state's delivered
 custom_one_off/<state>/SNAP_flagging_rules_<ABBR>_vote.xlsx it replaces the old note and label (stopping
 unless both are the old text) and writes the Start Here line into the empty row under the figures. Nothing else
@@ -100,7 +100,7 @@ def patch(state):
 if __name__ == '__main__':
     args = [a.upper() for a in sys.argv[1:]]
     if args == ['ALL']:
-        args = [line.split()[2] for line in open(os.path.join(REPO, 'methods', 'vote_scoring', 'run_f1109_v281_all.cmd'))
+        args = [line.split()[2] for line in open(os.path.join(REPO, 'research', 'methods', 'vote_scoring', 'run_f1109_v281_all.cmd'))
                 if line.startswith('call :one ')]
     res = {}
     for st in args:

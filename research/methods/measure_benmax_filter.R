@@ -12,9 +12,9 @@
 # years, and whether BENMAX/rawbenmax is the 1.15 pandemic ratio (recoverable by
 # using the file's own BENMAX) or something else (not recoverable).
 #
-#   Rscript methods/measure_benmax_filter.R
+#   Rscript research/methods/measure_benmax_filter.R
 
-SCRIPT <- "1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R"
+SCRIPT <- "shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R"
 if (!file.exists(SCRIPT)) stop("run from the snap_qc repo root")
 txt <- paste(readLines(SCRIPT, warn = FALSE), collapse = "\n")
 

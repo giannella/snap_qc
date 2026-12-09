@@ -4,17 +4,17 @@
 # companions (median, mean, states worse / better by more than 0.05); arm A
 # at seed 118 as the direct reading of ranger-only seed noise. Descriptive:
 # the trigger for a second night is a screen, not evidence (see section 0).
-#   Rscript methods/bbce_limit_features/readout.R
+#   Rscript research/methods/bbce_limit_features/readout.R
 suppressMessages(library(dplyr))
 options(width = 220)
 setwd(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"))
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
-D <- if (SMOKE) "methods/bbce_limit_features/smoke" else "methods/bbce_limit_features"
+D <- if (SMOKE) "research/methods/bbce_limit_features/smoke" else "research/methods/bbce_limit_features"
 LAB <- c(A = "A: shipped 19", A_seed118 = "A at seed 118 (seed noise)", B = "B: + distance to limit", C = "C: + BBCE limit",
          D = "D: + distance + limit", E = "E: + income % of poverty + limit")
 # the largest three-seed range of errors caught in this window, over the three
 # frames measured (CPI-off 25 / 6, 09-29 18 / 57, final 21 / 43; xgboost +
-# ranger pools; methods/v270_seed_replicates/fy2022/readout.md)
+# ranger pools; research/methods/v270_seed_replicates/fy2022/readout.md)
 YARD <- c(`0.05` = 25, `0.1` = 57)
 out <- character(0); say <- function(...) { s <- sprintf(...); cat(s, "\n", sep = ""); out <<- c(out, s) }
 tab <- function(df) { x <- capture.output(print(as.data.frame(df), row.names = FALSE)); cat(x, sep = "\n"); out <<- c(out, "```", x, "```") }

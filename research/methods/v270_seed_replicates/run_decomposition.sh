@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # v2.7 seed replicates, night 2 (2026-10-03): the decomposition. See design_note.md.
-#   bash methods/v270_seed_replicates/run_decomposition.sh          (full: about 7 h)
-#   SMOKE=1 bash methods/v270_seed_replicates/run_decomposition.sh  (40-round ensembles, 4 states)
+#   bash research/methods/v270_seed_replicates/run_decomposition.sh          (full: about 7 h)
+#   SMOKE=1 bash research/methods/v270_seed_replicates/run_decomposition.sh  (40-round ensembles, 4 states)
 # 1. Mines and scores the two intermediate frames at seeds 117, 118, 119, one
 #    worker per frame: f0928 (CPI keyed on fiscal year, annual-average values,
 #    and the SUA tier on review-year amounts: step 1 carries both) and f0929
@@ -20,7 +20,7 @@
 # the cut-off watcher (the night-1 stall).
 cd /c/Users/ericg/snap_qc || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
-D=methods/v270_seed_replicates
+D=research/methods/v270_seed_replicates
 OUT=$D; [ "$SMOKE" = "1" ] && OUT=$D/smoke
 mkdir -p "$OUT/logs" "$OUT/pools"
 LOG=$OUT/logs/chain.log

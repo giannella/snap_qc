@@ -1,6 +1,6 @@
-# Smoke test of the f1027 list builder (40-tree models; methods/f1027_lists/smoke/)
+# Smoke test of the f1027 list builder (40-tree models; research/methods/f1027_lists/smoke/)
 setwd("C:/Users/ericg/snap_qc_v27")
-Sys.setenv(SMOKE = "1", V250_OUT_DIR = "methods/f1027_lists")
+Sys.setenv(SMOKE = "1", V250_OUT_DIR = "research/methods/f1027_lists")
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 source("research/methods/v250_build_staged_lists_utilsua_v2.R")

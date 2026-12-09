@@ -1,10 +1,10 @@
 # Head-to-head: the typed five-frame vocabulary against the any-error
 # vocabulary, both trained 2022-23 and tested on 2024.
 #
-#   Rscript methods/compare_typed_vs_anyerror_v2.R
+#   Rscript research/methods/compare_typed_vs_anyerror_v2.R
 #
 # THE BASELINE. Use the `fdr10f` arm of
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv
 # It matches this run on every axis except the mining vocabulary: same BH FDR
 # 10% admission, same n >= 30 floor, same 99% Wilson LCB ranking, same
 # core/buffer budget fill, same era. Its targets_of() is byte-identical to the
@@ -23,8 +23,8 @@
 # compared; the rest are reported as not comparable.
 suppressMessages(library(jsonlite))
 
-BASE <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv"
-MINE <- "methods/typed_blended_holdout_2024/holdout_metrics.json"
+BASE <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv"
+MINE <- "research/methods/typed_blended_holdout_2024/holdout_metrics.json"
 for (f in c(BASE, MINE)) if (!file.exists(f)) stop("missing: ", f)
 
 base <- subset(read.csv(BASE), arm == "fdr10f")

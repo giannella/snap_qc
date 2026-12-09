@@ -1,5 +1,5 @@
 setwd("C:/Users/ericg/snap_qc_v27")
-src <- readLines("methods/munging_review_2026-10-30/b2_mask_amounts.R")
+src <- readLines("research/methods/munging_review_2026-10-30/b2_mask_amounts.R")
 invisible(capture.output(eval(parse(text = src[5:34]))))
 ev <- ev_rw; sub <- mydata[ev, ]
 E <- el[ev, , drop = FALSE]; P <- pres[ev, , drop = FALSE]; k <- rowSums(P)

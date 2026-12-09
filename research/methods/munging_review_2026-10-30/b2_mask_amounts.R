@@ -1,9 +1,9 @@
 # B2 (pre-registered in b2_mask_amounts_prereg.txt): mask AMOUNTs in report-well state-years and compare
 # the greedy fallback (F0, current code) and two alternatives (F1 proportional split, F2 typical-largest-first)
 # with the AMOUNT-guided reconstruction. Uses the pre-Step-7 snapshot's function copies. Writes only to scratch/.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/munging_review_2026-10-30/b2_mask_amounts.R
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/munging_review_2026-10-30/b2_mask_amounts.R
 setwd("C:/Users/ericg/snap_qc_v27")
-out <- "methods/munging_review_2026-10-30/scratch/"
+out <- "research/methods/munging_review_2026-10-30/scratch/"
 load(paste0(out, "pre7_env.RData"))
 mydata <- calculate_raw_benefits(mydata)
 mydata$amount_pattern <- amount_pattern(mydata)

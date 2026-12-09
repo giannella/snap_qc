@@ -1,18 +1,18 @@
 # Vote-table refit, step 1 (2026-11-12; design note ../design_note_table_refit_2026-11-12.md). For one seed: the
-# 300 national vote rules allotted from that seed's FY2017-19 pool (methods/v270_seed_replicates/fy2022/pools/
+# 300 national vote rules allotted from that seed's FY2017-19 pool (research/methods/v270_seed_replicates/fy2022/pools/
 # admitted_f1109_seed<SEED>.rds), exactly as wb_ref_f1109.R and deploy_table.R allot them, and each FY2022,
 # FY2023 and FY2024 case's vote count. Also keeps each case's kept flag (s46 keep rule, as votes_cases_y2y.R), the
 # recreated benefit (raw_benefit_amount, the evaluation basis) and the issued benefit (rawben, the workbook's).
 # Check: seed 117's FY2022 votes equal research/methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/refit/refit_votes.R 117
-# Writes methods/included_rules_vote/refit/votes_seed<SEED>.rds: one row per FY2022-24 case, frame order by year.
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/refit/refit_votes.R 117
+# Writes research/methods/included_rules_vote/refit/votes_seed<SEED>.rds: one row per FY2022-24 case, frame order by year.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 SEED <- as.integer(commandArgs(TRUE)[1]); stopifnot(SEED %in% 117:119)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2022")
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 stopifnot(identical(TRAIN_YEARS, c("2017", "2018", "2019")))
-OUTD <- "methods/included_rules_vote/refit"; dir.create(OUTD, showWarnings = FALSE)
+OUTD <- "research/methods/included_rules_vote/refit"; dir.create(OUTD, showWarnings = FALSE)
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]
 kept_of <- function(a) {   # s46 keep_of(filter = "gap"), as votes_cases_y2y.R
   gap <- abs(a$rawben - a$raw_benefit_amount); gap[is.na(gap)] <- 0

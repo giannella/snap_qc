@@ -5,7 +5,7 @@
 # many states each deployed rule serves.
 #
 # Expects `reg_model_data`. Outputs:
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     contributing_rules_by_state.csv     (rule x state incidence, long form)
 #     contributing_overlap_jaccard_budget10.csv
 #     contributing_overlap_summary.csv
@@ -19,7 +19,7 @@ TARGETS <- c("Louisiana", "Washington", "Virginia", "Arizona", "Connecticut",
              "Maine", "Maryland", "Missouri", "Massachusetts",
              "District of Columbia", "Tennessee")
 BUDGETS <- c(0.05, 0.10)
-out_dir <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 features <- c(
   "HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",

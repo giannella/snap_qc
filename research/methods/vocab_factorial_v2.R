@@ -1,8 +1,8 @@
 # National vocabulary factorial, 2x2: {16-feature baseline, adopted
 # 26-feature package} x {without, with shelter_expenses_p}. Design note:
-# methods/design_note_vocab_factorial_2026-08-09.md (it wins over this script
+# research/methods/design_note_vocab_factorial_2026-08-09.md (it wins over this script
 # where they could disagree). Machinery identical to
-# methods/vocab_attribution_v2.R (the 2026-08-08 two-arm study), which is the
+# research/methods/vocab_attribution_v2.R (the 2026-08-08 two-arm study), which is the
 # findings-31 mine -> score -> admit -> rank -> budget-walk path; the base and
 # cand arms RESUME from that study's cached mines and scored pools (identical
 # frame, config, vocabulary, seeds - documented in the design note), so
@@ -18,8 +18,8 @@
 # not enough (results review, 2026-08-09).
 #
 # SMOKE=1: plumbing check with its own cache; tiny ensembles, one seed, two
-# panel states. Expects `reg_model_data`. Outputs -> methods/vocab_factorial_v2/.
-# No writes to state_delivery_lists/, no CHANGELOG entry, no version bump.
+# panel states. Expects `reg_model_data`. Outputs -> research/methods/vocab_factorial_v2/.
+# No writes to archive/state_delivery_lists/, no CHANGELOG entry, no version bump.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -98,8 +98,8 @@ PCT_MAP <- c(rawgrinc_p  = "rawgross",
              shelter_expenses_p = "shelter_expenses",
              total_deductions_p = "total_deductions")
 
-OUT_DIR   <- "methods/vocab_factorial_v2"
-CACHE_DIR <- "methods/vocab_attribution_v2/cache"   # shared: base/cand resume
+OUT_DIR   <- "research/methods/vocab_factorial_v2"
+CACHE_DIR <- "research/methods/vocab_attribution_v2/cache"   # shared: base/cand resume
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 
 if (SMOKE) {
@@ -270,7 +270,7 @@ write.csv(run_info, file.path(OUT_DIR, "factorial_run_info.csv"),
 # resume anchor (review flag 5): the resumed base/cand pools must reproduce
 # the 2026-08-08 study's admitted counts and top rules exactly
 if (!SMOKE) {
-  prev <- read.csv("methods/vocab_attribution_v2/vocab_attribution_run_info.csv",
+  prev <- read.csv("research/methods/vocab_attribution_v2/vocab_attribution_run_info.csv",
                    stringsAsFactors = FALSE)
   chk <- merge(run_info[run_info$arm %in% c("base", "cand"), ],
                prev, by = c("arm", "seed"), suffixes = c("", "_prev"))

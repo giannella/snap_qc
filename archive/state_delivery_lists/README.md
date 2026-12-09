@@ -2,27 +2,27 @@
 
 One ranked rule list per state and review budget (5% and 10% of caseload).
 This is the default deployment deliverable described in the README and
-`methods/modeling_findings.md` (sections 14-16). The current lists are the
-v2.8 build (2026-11-09, `runners/run_f1109_build.R`), mined on frame f1109
+`research/methods/modeling_findings.md` (sections 14-16). The current lists are the
+v2.8 build (2026-11-09, `shared/runners/run_f1109_build.R`), mined on frame f1109
 (`additional_data/reg_model_data.rds`, sha256 `08e0e825`: Ben's
 reconstruction fixes and AMTERR error amounts). The method is the v2.7
-build's (`runners/run_v270_build.R`, which runs the v2.5.0 staged builder
-`methods/v250_build_staged_lists_utilsua_v2.R` verbatim): dollar fields in 2026
+build's (`shared/runners/run_v270_build.R`, which runs the v2.5.0 staged builder
+`research/methods/v250_build_staged_lists_utilsua_v2.R` verbatim): dollar fields in 2026
 dollars, converted by each case's fiscal year with the October CPI, 2026
 deduction and utility-allowance anchors for every year, and the standard
 and homeless deductions counted in total deductions. `utilities_sua` (a
 three-level standard utility allowance tier with a $10 tolerance, defined in
-[the data dictionary](../DATA_DICTIONARY.md)) replaces raw `utilities`
+[the data dictionary](../../DATA_DICTIONARY.md)) replaces raw `utilities`
 dollars among the mined features, as since v2.6.0. Filenames, columns,
 walk, and gates are unchanged. How the CPI conversion and the frame
 refinements perform one and three years ahead is section 41 of
-`methods/modeling_findings.md`.
+`research/methods/modeling_findings.md`.
 
 The national pool artifact in this folder,
-`national_rule_pool_2022_2024_v270.rds`, is the admitted candidate pool
+`../../2_blend_with_national/national_rule_pool_2022_2024_v270.rds`, is the admitted candidate pool
 behind these lists (rules test `utilities_sua`; it carries the artifact
 and income-pile tags, `artifact_i` and `pile_i`), and is what
-`INCL_mine_internal_and_optionally_blend_with_national_v2.R` blends against. The
+`2_blend_with_national/INCL_mine_internal_and_optionally_blend_with_national_v2.R` blends against. The
 v2.5.0 pool (raw `utilities` dollars) is kept at
 `archive/national_rule_pool_2022_2024_v250.rds`.
 
@@ -57,7 +57,7 @@ v2.5.0 pool (raw `utilities` dollars) is kept at
   own case file. A rule with at least 25% of its training flags or caught
   errors on pile cases is removed, and every remaining rule carries the
   audit columns `pile_share_flags` and `pile_share_errors`. The
-  diagnostic is in `methods/reconstruction_income_piles/`.
+  diagnostic is in `research/methods/reconstruction_income_piles/`.
 - The ranked pool is filled against the state's own 2022-24 caseload until
   the review budget (5% or 10% of caseload) is reached (those rules are
   `role = "core"`) and then to 3x that depth as substitutes
@@ -123,7 +123,7 @@ was at or above the blended list's in 42 and 41 of 49 states at the 5%
 budget, and in 37 and 38 at 10%. The blend won both tests in four cells,
 all at the 10% budget: the District of Columbia, Maine, Maryland, and
 Oklahoma. Results by state and budget, with the list each cell's tests
-favored, are in `methods/v270_national_only_selection/`
+favored, are in `research/methods/v270_national_only_selection/`
 (`paired_by_window.csv`, `selection_v270.csv`; scored by
 `score_windows.R`). Each test rests on one mining draw. Where a blended
 list contains no state rule (18 of the 98), the two files list the same
@@ -143,7 +143,7 @@ full 49-state frame. Each column below names its scope.
 |---|---|---|
 | `rank` | this list | position in the delivered walk order (1 = activate first); only rules that added new cases at build time are listed, so ranks count kept rules, not the underlying pool |
 | `role` | this list | `core` (fills the budget on the 2022-24 caseload) or `buffer` (substitutes, to 3x depth) |
-| `rule` | - | the flag condition, in public QC variable vocabulary (see [the data dictionary](../DATA_DICTIONARY.md)); indicator variables render as `>= 1` (present) or `<= 0` (absent) |
+| `rule` | - | the flag condition, in public QC variable vocabulary (see [the data dictionary](../../DATA_DICTIONARY.md)); indicator variables render as `>= 1` (present) or `<= 0` (absent) |
 | `hh` | - | household-size stratum the rule applies to (`1`, `2-3`, `4+`, from `cert_HH_size_FS_n`) |
 | `pool` | - | which pool the rule came from: `national` or `state` |
 | `engines` | - | which tree engine(s) produced the rule: `xgboost`, `ranger`, or `ranger+xgboost` |
@@ -195,5 +195,5 @@ in this folder, joinable on (`hh`, `rule`); its support column is named
   inflate these numbers.
 - The public files show a state only 43% (New Jersey) to 91% of its own
   error cases (ineligible determinations are excluded; see
-  `methods/state_error_accounting/`). A state's own internal validation
+  `research/methods/state_error_accounting/`). A state's own internal validation
   on FY25/26 files is the deciding test before relying on any list.

@@ -28,10 +28,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-REPO_ROOT = os.path.dirname(ROOT)
-DEPLOY = os.path.join(ROOT, "methods", "vote_scoring", "deploy")
-LISTS = os.path.join(ROOT, os.environ.get("SNAP_LIST_DIR", os.path.join("methods", "f1109_lists")))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+REPO_ROOT = ROOT
+DEPLOY = os.path.join(ROOT, "research", "methods", "vote_scoring", "deploy")
+LISTS = os.path.join(ROOT, os.environ.get("SNAP_LIST_DIR", os.path.join("research", "methods", "f1109_lists")))
 SRC = os.environ.get("VOTE_RULES_IN", os.path.join(DEPLOY, "vote_rules_fy2022_2024.csv"))
 OUT = os.environ.get("VOTE_RULES_OUT", SRC.replace(".csv", "_char.csv"))
 WORK = os.path.join(DEPLOY, "vote_char")
@@ -78,7 +78,7 @@ def main():
     vr[["hh", "rule"]].to_csv(os.path.join(WORK, "vote_rules_for_char.csv"), index=False)
     env = dict(os.environ, V250_STAGE_DIR=WORK, V250_LIST_GLOB="vote_rules_for_char.csv",
                V250_UTIL_FEATURE="utilities_sua")
-    subprocess.run([sys.executable, os.path.join(ROOT, "methods", "v250_characterize_lists.py")],
+    subprocess.run([sys.executable, os.path.join(ROOT, "research", "methods", "v250_characterize_lists.py")],
                    env=env, check=True)
     prof = pd.read_csv(os.path.join(WORK, "rule_characterization_v250.csv"), dtype={"hh": str})
     os.remove(os.path.join(WORK, "frame_for_profiles.csv"))

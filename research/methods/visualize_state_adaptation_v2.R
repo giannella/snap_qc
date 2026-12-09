@@ -7,7 +7,7 @@
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
 source("shared/rule_mining_helpers.R")
-out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 d <- read.csv(file.path(out, "deployment_state_adaptation.csv"),
               stringsAsFactors = FALSE)

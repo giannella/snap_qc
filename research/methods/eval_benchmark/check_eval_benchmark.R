@@ -5,10 +5,10 @@
 #      B_f1109_by_state_5_10pct.csv (findings §51) for all three years, every state, 5% and 10%;
 #   3. score_ranking() on the workbook vote score reproduces out_f1109_wb/WB_f1109_by_state_5_10pct.csv (FY2024);
 #   4. on FY2022-24, the kept flag, error and error dollars equal those of the rule-list runs (the gate script's
-#      KEPT_BLOCK, as stored in methods/included_rules_vote/refit/lists_seed118.rds).
+#      KEPT_BLOCK, as stored in research/methods/included_rules_vote/refit/lists_seed118.rds).
 # Nothing is refit; check 1-3 read stored scores. Run from the repository root:
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/eval_benchmark/check_eval_benchmark.R
-REPO <- getwd(); stopifnot(file.exists(file.path(REPO, "methods/eval_benchmark/score_ranking.R")))
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/eval_benchmark/check_eval_benchmark.R
+REPO <- getwd(); stopifnot(file.exists(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R")))
 source(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"), nrow(bench) == 237557L)
@@ -54,7 +54,7 @@ for (wn in names(WINDOWS)) {
   rm(D); invisible(gc())
 }
 
-L <- readRDS(file.path(REPO, "methods/included_rules_vote/refit/lists_seed118.rds"))$cases
+L <- readRDS(file.path(REPO, "research/methods/included_rules_vote/refit/lists_seed118.rds"))$cases
 b <- bench[bench$fiscal_year %in% c("2022", "2023", "2024"), ]; b <- b[order(b$frame_row), ]
 stopifnot(nrow(L) == nrow(b), all(as.character(L$year) == b$fiscal_year), all(L$st == b$state), all(L$ie == b$error),
           all(abs(L$ed - b$error_dollars) < 1e-9), all(L$kept == b$kept))

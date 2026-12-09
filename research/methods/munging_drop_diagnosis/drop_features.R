@@ -4,9 +4,9 @@
 # each changed feature (or group) is instead dropped from both frames, which
 # keeps each frame internally consistent. If the f1027-f1030 gap closes when a
 # feature is dropped, that feature carried what f1027 had.
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/drop_features.R
+#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/drop_features.R
 source("research/methods/munging_drop_diagnosis/probe_lib.R")
-OUT <- "methods/munging_drop_diagnosis"
+OUT <- "research/methods/munging_drop_diagnosis"
 A <- probe_frame(FRAMES[["f1027"]]); B <- probe_frame(FRAMES[["f1030"]])
 A <- A[A$fiscal_year %in% 2022:2024, ]; B <- B[B$fiscal_year %in% 2022:2024, ]
 A <- A[match(B$key, A$key), ]

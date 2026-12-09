@@ -10,10 +10,10 @@
 #      rows we do not yet carry; this census reports the training-era part)?
 #   C. How narrow are two-sided dollar intervals in the pool and the
 #      delivered lists (candidate "fishing" rules)?
-# Outputs: printed summary + CSVs in methods/vocab_hygiene_census/.
+# Outputs: printed summary + CSVs in research/methods/vocab_hygiene_census/.
 suppressMessages(library(dplyr))
 
-OUT_DIR <- "methods/vocab_hygiene_census"
+OUT_DIR <- "research/methods/vocab_hygiene_census"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 DOLLAR_VARS <- c("medical_deductions", "utilities", "earned_by_hh_size",
@@ -34,7 +34,7 @@ parse_conds <- function(txt) {
 pool <- readRDS("archive/national_rule_pool_2022_2024_v250.rds")   # the v2.5.0 pool this census was run on (moved 2026-09-24)
 cat(sprintf("pool: %d rules\n", nrow(pool)))
 
-files <- Sys.glob("state_delivery_lists/blended_delivery_*_budget10.csv")
+files <- Sys.glob("archive/state_delivery_lists/blended_delivery_*_budget10.csv")
 lists <- bind_rows(lapply(files, function(f) {
   st <- sub("blended_delivery_(.*)_2022_2024_budget10\\.csv", "\\1", basename(f))
   read.csv(f, stringsAsFactors = FALSE) %>%

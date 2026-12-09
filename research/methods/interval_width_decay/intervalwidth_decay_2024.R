@@ -1,11 +1,11 @@
 # Held-out decay by dollar-interval width (design_note.md, 2026-08-21).
 # One fixed 2022-2023-era any-error pool evaluated as-is on the held-out
 # FY2024 frame; rules bucketed post hoc by relative interval width on dollar
-# variables. No mining, no tuning, no writes outside methods/.
+# variables. No mining, no tuning, no writes outside research/methods/.
 suppressMessages(library(dplyr))
 
-POOL <- "methods/v250_benchmark_2024/cache/bench_national_117.rds"
-OUT_DIR <- "methods/interval_width_decay"
+POOL <- "research/methods/v250_benchmark_2024/cache/bench_national_117.rds"
+OUT_DIR <- "research/methods/interval_width_decay"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 DOLLAR_VARS <- c("medical_deductions", "utilities", "earned_by_hh_size",

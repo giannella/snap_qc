@@ -1,6 +1,6 @@
 # Frame identity gate for the CPI-inflation test: what did cpi_inflate()
 # change, column by column? Run from the worktree root after build_frames.R.
-#   Rscript methods/cpi_inflate_test/frame_diff.R
+#   Rscript research/methods/cpi_inflate_test/frame_diff.R
 # Writes frame_diff_<target>.csv (one row per frame column) and
 # frame_diff_vocab_<target>.csv (the mined features, by fiscal year), and
 # stops if rows, row order, error flags or error dollars differ between the
@@ -10,8 +10,8 @@
 # 2026-08-30 SMD changes to the munging script).
 
 suppressMessages(library(dplyr))
-FR  <- "methods/cpi_inflate_test/frames"
-OUT <- "methods/cpi_inflate_test/out"
+FR  <- "research/methods/cpi_inflate_test/frames"
+OUT <- "research/methods/cpi_inflate_test/out"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 VOCAB19 <- c("HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",
              "expedited_i", "bbce_state_i", "rawben_rel_max", "medical_deductions",

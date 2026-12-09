@@ -11,7 +11,7 @@
 #   ranger:  1000 trees, mtry 2, min.node.size 20
 #
 # Frame: any_error; strata 1 / 2-3 / 4+; z = 2.326 (production filter).
-# Expects `reg_model_data`. Outputs -> methods/compare_engines_v2/.
+# Expects `reg_model_data`. Outputs -> research/methods/compare_engines_v2/.
 # ──────────────────────────────────────────────────────────────────────────────
 
 library(dplyr)
@@ -54,7 +54,7 @@ MIN_TRAIN_FLAGGED <- 10
 PRUNE_MIN_PRECISION <- min(THRESHOLD_GRID)
 MIN_PRECISION <- 0.20
 
-out_dir <- "methods/compare_engines_v2"
+out_dir <- "research/methods/compare_engines_v2"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## ── 1. Data (any_error frame) ─────────────────────────────────────────────────

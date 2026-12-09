@@ -1,11 +1,11 @@
-# Reconstructed generating script for presentation_figures/esap_error_mix.png
+# Reconstructed generating script for research/presentations/presentation_figures/esap_error_mix.png
 # (the original was never committed). This one COMPUTES the error-type mix from the
 # modelling frame rather than hardcoding shares, so it always reflects the current
 # frame (the original PNG's 64/18/11/6 split predates the 2026-07-07 rebuild and may
 # be stale, the same way other_error counts are under review).
 #
 # NOTE: not run in this environment because reg_model_data.rds is not present here.
-# Run it on a machine that has the frame:  Rscript methods/draw_esap_error_mix.R
+# Run it on a machine that has the frame:  Rscript research/methods/draw_esap_error_mix.R
 # If a column name below differs in your frame, adjust the three config lines.
 suppressMessages({library(ggplot2); library(dplyr)})
 source("shared/rule_mining_helpers.R")
@@ -64,5 +64,5 @@ p <- ggplot(mix, aes(group, share, fill = etype)) +
   theme_minimal(base_size = 14) +
   theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank())
 
-save_png(p, "presentation_figures/esap_error_mix.png", 10.8, 6.0)
+save_png(p, "research/presentations/presentation_figures/esap_error_mix.png", 10.8, 6.0)
 cat("wrote esap_error_mix.png\n")

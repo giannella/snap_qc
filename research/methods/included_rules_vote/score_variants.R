@@ -20,11 +20,11 @@
 # Compared with the rule lists and the vote score: the files the map and the year-to-year check use, each checked
 # for the same kept cases, errors and flag counts, and the vote score re-ranked here must equal its file.
 # Pooled as sums across the 49 states.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/score_variants.R
-# Writes methods/included_rules_vote/variants_by_state.csv (every setting, state, budget and ranking) and
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/score_variants.R
+# Writes research/methods/included_rules_vote/variants_by_state.csv (every setting, state, budget and ranking) and
 # IR_f1109_by_state_5_10pct.csv (map FY2024, each_core10, in the columns of the map's vote and model files).
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
-A <- "methods/included_rules_vote"
+A <- "research/methods/included_rules_vote"
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "stab24")
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
@@ -74,7 +74,7 @@ L <- readRDS(file.path(A, "list_votes_f1109_fy2024.rds")); b0 <- L$ben; b0[is.na
 stopifnot(nrow(L) == nrow(v), all(L$st == v$st), all(L$ie == v$ie), all(abs(b0 - v$ben) < 1e-6), all(w$st == v$st))
 d <- cbind(v, score = w$score, kept = L$kept, L[, unname(SETS)])
 x1 <- run_setting(d, "map FY2024")
-R <- read.csv("methods/f1109_list_bench/gate_scores_w2224_kept.csv"); R <- R[R$scoring == "kept" & R$gate == "on" & R$list == "blended", ]
+R <- read.csv("research/methods/f1109_list_bench/gate_scores_w2224_kept.csv"); R <- R[R$scoring == "kept" & R$gate == "on" & R$list == "blended", ]
 V <- read.csv(file.path(WB, "WB_f1109_by_state_5_10pct.csv"))
 m1 <- attach_refs(x1, data.frame(state = R$state, budget = R$budget, rules_e = R$n_errors, rules_d = R$dollars_caught,
                                  r_flags = R$n_cap, r_kept = R$n_te, r_eall = R$n_err_te),
@@ -84,8 +84,8 @@ stopifnot(all(m1$cases == V$cases[match(paste(m1$state, m1$budget), paste(V$stat
 
 # --- year-to-year FY2023 and FY2024
 C <- readRDS(file.path(A, "votes_cases_y2y.rds")); LS <- readRDS(file.path(A, "list_votes_y2y.rds"))
-RS <- read.csv("methods/stability_fy2324/gate_scores_w1719_rules.csv"); RS <- RS[RS$scoring == "kept" & RS$gate == "on" & RS$list == "national", ]
-VS <- read.csv("methods/stability_fy2324/votes_by_state.csv")
+RS <- read.csv("research/methods/stability_fy2324/gate_scores_w1719_rules.csv"); RS <- RS[RS$scoring == "kept" & RS$gate == "on" & RS$list == "national", ]
+VS <- read.csv("research/methods/stability_fy2324/votes_by_state.csv")
 ms <- list()
 for (y in c("2023", "2024")) {
   cc <- C[C$year == y, ]; l <- LS[LS$year == y, ]; b0 <- l$ben; b0[is.na(b0)] <- 0

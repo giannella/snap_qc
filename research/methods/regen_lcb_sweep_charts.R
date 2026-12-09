@@ -5,8 +5,8 @@
 suppressMessages({library(dplyr); library(ggplot2)})
 source("shared/rule_mining_helpers.R")
 
-FOLDERS <- c("inclusion_rules_by_hh_size_v2",
-             "inclusion_rules_by_hh_size_v2/run3_singleelement_frame")
+FOLDERS <- c("research/inclusion_rules_by_hh_size_v2",
+             "research/inclusion_rules_by_hh_size_v2/run3_singleelement_frame")
 TRAIN_LABEL   <- "2022/2024"
 HOLDOUT_LABEL <- "2023"
 

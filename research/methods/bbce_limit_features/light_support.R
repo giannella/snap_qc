@@ -2,7 +2,7 @@
 # for each flag level x household-size group in training (FY2017-19), the
 # range of smd_gap_dollars, and the two Tier 1 subgroups the night-2 readout
 # reads (written to light_subgroups.csv with their FY2022 rows and errors).
-#   Rscript methods/bbce_limit_features/light_support.R
+#   Rscript research/methods/bbce_limit_features/light_support.R
 source(file.path(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"), "research/methods/bbce_limit_features/common.R"))
 suppressMessages(library(dplyr))
 options(width = 200)
@@ -27,4 +27,4 @@ sg <- rbind(data.frame(subgroup = "light_option_changed", state = changed), data
 sg <- sg %>% rowwise() %>% mutate(rows_fy2022 = sum(te & F$st == state), errors_fy2022 = sum(te & F$st == state & F$ie)) %>% ungroup()
 cat("\nSubgroups, FY2022 rows / errors:\n"); print(as.data.frame(sg %>% group_by(subgroup) %>% summarise(states = n(), rows = sum(rows_fy2022), errors = sum(errors_fy2022))), row.names = FALSE)
 print(as.data.frame(sg), row.names = FALSE)
-write.csv(sg, file.path("methods/bbce_limit_features", "light_subgroups.csv"), row.names = FALSE)
+write.csv(sg, file.path("research/methods/bbce_limit_features", "light_subgroups.csv"), row.names = FALSE)

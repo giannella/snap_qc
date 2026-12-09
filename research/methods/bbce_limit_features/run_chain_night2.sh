@@ -4,13 +4,13 @@
 # (the regimes plan's six light state options, mtry 2), each mined on FY2017-19
 # with ranger alone and scored on FY2022, then readout_night2.R. Night 1's
 # mtry-2 arms are read from disk. See design_note.md, "Night 2".
-#   bash methods/bbce_limit_features/run_chain_night2.sh
+#   bash research/methods/bbce_limit_features/run_chain_night2.sh
 # Two workers at most. A pool or state file on disk is kept, so a relaunch
 # resumes. At 06:00 a sentinel stops this chain's R processes.
 ROOT=/c/Users/ericg/snap_qc_v27
 cd "$ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
-D=methods/bbce_limit_features
+D=research/methods/bbce_limit_features
 [ "$SMOKE" = "1" ] && OD=$D/smoke || OD=$D
 L=$OD/logs_night2; mkdir -p "$L"
 LOG=$L/chain.log; SENT=$L/CUTOFF; PIDS=$L/pids

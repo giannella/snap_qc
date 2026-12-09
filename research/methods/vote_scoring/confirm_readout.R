@@ -1,7 +1,7 @@
 # Readout of the case-scoring-by-rule-votes confirmation (design_note.md,
-# "Readout and bars"). Reads methods/vote_scoring/confirm/<window>/*.csv written
+# "Readout and bars"). Reads research/methods/vote_scoring/confirm/<window>/*.csv written
 # by confirm_window.R and applies the bars. VS_SMOKE=1 reads the smoke folders.
-#   Rscript methods/vote_scoring/confirm_readout.R  > methods/vote_scoring/confirm/readout.txt
+#   Rscript research/methods/vote_scoring/confirm_readout.R  > research/methods/vote_scoring/confirm/readout.txt
 # Pooling rules, as declared in the note or fixed here before any reading:
 # - primary gain: the seed mean over 117-119; its variance is the mean
 #   within-seed bootstrap variance plus (1 + 1/3) times the between-seed
@@ -17,7 +17,7 @@
 suppressMessages(library(dplyr))
 setwd("C:/Users/ericg/snap_qc")
 SM <- identical(Sys.getenv("VS_SMOKE"), "1")
-dir_of <- function(w) file.path("methods/vote_scoring/confirm", w, if (SM) "smoke" else "")
+dir_of <- function(w) file.path("research/methods/vote_scoring/confirm", w, if (SM) "smoke" else "")
 rd <- function(w, stem) bind_rows(lapply(list.files(dir_of(w), sprintf("^%s_seed[0-9]+\\.csv$", stem), full.names = TRUE), read.csv))
 W <- c(fy2022 = "three years ahead (FY2017-19 rules -> FY2022; decides)", fy2024 = "one year ahead (FY2022-23 rules -> FY2024; must agree)")
 out <- character(0); say <- function(...) { x <- sprintf(...); out <<- c(out, x); cat(x, "\n") }
@@ -88,4 +88,4 @@ if (length(R) == 2) {
   say("Trend z by window x size group: %s; p = %.2g, Holm %.2g", paste(sprintf("%s %s %.1f", zt$window, zt$hh, zt$z), collapse = "; "), p_tr, holm[["trend"]])
   say("Vote in the error-size model: %s; p = %.2g, Holm %.2g", paste(sprintf("%s z %.1f (coef %.3f)", zs$window, zs$z, zs$coef), collapse = "; "), p_sz, holm[["size"]])
 }
-writeLines(out, file.path("methods/vote_scoring/confirm", if (SM) "readout_smoke.txt" else "readout.txt"))
+writeLines(out, file.path("research/methods/vote_scoring/confirm", if (SM) "readout_smoke.txt" else "readout.txt"))

@@ -4,14 +4,14 @@
 # nationally on FY2022-23 at seeds 117 / 118 / 119, score each pool on FY2024
 # (49 national-only state lists at 5% / 10%, and the top rules), then the
 # readout against the final frame's results on record. See design_note_f1016.md.
-#   bash methods/v270_seed_replicates/run_f1016.sh
+#   bash research/methods/v270_seed_replicates/run_f1016.sh
 # Two mine workers at most (about 13 GB each). A pool on disk is not re-mined,
 # so a relaunch resumes; SKIP_REBUILD=1 skips the munging step. At 06:00 a
 # sentinel stops this chain's R processes and no further step starts.
 ROOT=/c/Users/ericg/snap_qc_v27
 cd "$ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
-D=methods/v270_seed_replicates
+D=research/methods/v270_seed_replicates
 L=$D/logs_f1016; mkdir -p "$L" "$D/pools"
 LOG=$L/chain.log; SENT=$L/CUTOFF; PIDS=$L/pids
 FRAME_COPY=/c/Users/ericg/snap_qc/archive_data/reg_model_data_f1016_2026-10-16.rds
@@ -51,7 +51,7 @@ finish() { kill $WATCH 2>/dev/null; stamp "=== f1016 chain $1"; exit 0; }
 # 1. frame rebuild (writes additional_data/reg_model_data.rds)
 if [ "$SKIP_REBUILD" != "1" ]; then
   touch "$L/rebuild_start"
-  step "frame rebuild" "$L/munging.log" SR_DUMMY=1 -- 1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R || finish "STOPPED (rebuild failed)"
+  step "frame rebuild" "$L/munging.log" SR_DUMMY=1 -- shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R || finish "STOPPED (rebuild failed)"
   grep -A1 "CHECK" "$L/munging.log" | head -20 >> "$LOG"
   [ additional_data/reg_model_data.rds -nt "$L/rebuild_start" ] || finish "STOPPED (additional_data/reg_model_data.rds was not rewritten)"
   cp additional_data/reg_model_data.rds "$FRAME_COPY" || finish "STOPPED (frame copy failed)"
@@ -75,7 +75,7 @@ unit() { step "mine f1016 seed $1" "$L/mine_seed$1.log" SR_FRAME=f1016 SR_SEED=$
 # 10-02 run used the then-untracked study scripts)
 ( unit 118
   if [ -f "$D/states_final_rescore117.csv" ]; then stamp "re-score final seed 117 already on disk"
-  else step "re-score final seed 117 (reproduction check)" "$L/rescore_final117.log" SR_FRAME=final SR_TAG=final_rescore117 SR_SKIP_RULES=1 SR_POOL=C:/Users/ericg/snap_qc/methods/v270_seed_replicates/pools/admitted_final_seed117.rds -- $D/score_pool.R; fi ) & W2=$!
+  else step "re-score final seed 117 (reproduction check)" "$L/rescore_final117.log" SR_FRAME=final SR_TAG=final_rescore117 SR_SKIP_RULES=1 SR_POOL=C:/Users/ericg/snap_qc/research/methods/v270_seed_replicates/pools/admitted_final_seed117.rds -- $D/score_pool.R; fi ) & W2=$!
 wait $W1 $W2   # never a bare wait: it would also wait for the cut-off watcher
 
 # 4. readout

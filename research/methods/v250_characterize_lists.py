@@ -23,13 +23,13 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO_ROOT = os.path.dirname(ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO_ROOT = ROOT
 sys.path.insert(0, REPO_ROOT)
 import research.methods.rule_error_profiles as rep  # noqa: E402
 
 STAGE_DIR = os.environ.get(
-    "V250_STAGE_DIR", os.path.join(ROOT, "methods", "v250_candidate_lists"))
+    "V250_STAGE_DIR", os.path.join(ROOT, "research", "methods", "v250_candidate_lists"))
 YEARS = ["2022", "2023", "2024"]
 # the CURRENT mining vocabulary (do not reuse rep.FEATURES: that constant
 # describes the shipped v2.4.0 lists, which still carried cat_elig; the

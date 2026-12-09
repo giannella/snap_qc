@@ -9,12 +9,12 @@
 #   workshop_national_dotplot_budget05/10.png
 #   workshop_own_vs_national_budget05/10.png
 #
-# Reads methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+# Reads research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #   deployment_menu_train2223_test24.csv + deployment_menu_workshop_extension.csv
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
 source("shared/rule_mining_helpers.R")
-out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 d <- bind_rows(
   read.csv(file.path(out, "deployment_menu_train2223_test24.csv"),

@@ -1,6 +1,6 @@
 # Do rules that lean on income piles hold up on held-out years? (2026-10-07)
 # Pool: the v2.7 benchmark's national pool mined on FY2017-19 (seed 117, final
-# frame; methods/v270_cpi_benchmark/fy2022_cpi/cache), artifact-tagged rules
+# frame; research/methods/v270_cpi_benchmark/fy2022_cpi/cache), artifact-tagged rules
 # dropped. A rule is pile-tagged when >= 25% of its training flags or errors
 # are pile rows (income_pile_rows(), defined within each fiscal year). Every
 # tagged rule and an equal-sized comparison sample of untagged rules with the
@@ -9,7 +9,7 @@
 # not pile cases. The test years carry the same reconstruction, so the
 # all-cases reading still includes the piles; the non-pile reading is the one
 # that shows whether a rule's precision rests on them.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/reconstruction_income_piles/pile_rules_heldout.R
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/reconstruction_income_piles/pile_rules_heldout.R
 setwd("C:/Users/ericg/snap_qc_v27")
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -28,7 +28,7 @@ n_ <- suppressWarnings(as.numeric(as.character(d$cert_HH_size_FS_n)))
 hh <- ifelse(n_ <= 1, "1", ifelse(n_ <= 3, "2-3", "4+"))
 tr <- yr <= 2019; te <- yr >= 2022
 stopifnot(sum(tr) == 116060L, sum(ie[tr]) == 10920L)
-p <- readRDS("C:/Users/ericg/snap_qc/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds")
+p <- readRDS("C:/Users/ericg/snap_qc/research/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds")
 p <- p[!(round(p$mm_n / p$n, 4) >= 0.25 | round(ifelse(p$k > 0, p$mm_k / p$k, 0), 4) >= 0.25), ]
 st_of <- function(rows) lapply(setNames(nm = c("1", "2-3", "4+")), function(h) which(hh[rows] == h))
 
@@ -64,5 +64,5 @@ for (lab in c("pile-tagged", "untagged, matched")) {
               sum(lift_np < 1, na.rm = TRUE), 100 * mean(lift_np < 1, na.rm = TRUE)))
 }
 write.csv(both[, c("hh", "rule", "n", "k", "lcb", "pile_n", "pile_k", "tag", "n_te", "k_te", "n_np", "k_np")],
-          "methods/reconstruction_income_piles/pile_rules_heldout_fy2022_2024.csv", row.names = FALSE)
+          "research/methods/reconstruction_income_piles/pile_rules_heldout_fy2022_2024.csv", row.names = FALSE)
 cat("PILE RULES HELD-OUT DONE\n")

@@ -24,7 +24,7 @@ TARGETS <- c("Louisiana", "Washington", "Virginia", "Arizona", "Connecticut",
              "District of Columbia", "Tennessee")
 BUDGETS <- c(0.05, 0.10)
 BUFFER_MULT <- 3
-out_dir <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 list_dir <- file.path(out_dir, "frozen_lists")
 
 features <- c(

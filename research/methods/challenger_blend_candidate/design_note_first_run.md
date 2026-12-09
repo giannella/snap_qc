@@ -10,7 +10,7 @@ Does any of six other learners rank cases by expected error dollars better than 
 
 ## 2. What varies
 
-One component: the learner that fits P (error over tolerance) and the learner that fits size (error dollars given an error). Held as B had them (findings 46, 48, 51; `methods/case_predictions/s46/`, outputs in `out_f1109_eval`):
+One component: the learner that fits P (error over tolerance) and the learner that fits size (error dollars given an error). Held as B had them (findings 46, 48, 51; `research/methods/case_predictions/s46/`, outputs in `out_f1109_eval`):
 
 - Frame f1109 (sha256 08e0e825), the evaluation benchmark `additional_data/eval_benchmark_f1109.rds`, and `score_ranking()`.
 - The three tests: FY2017-18 scored on FY2019 (W1); FY2017-19 on FY2022 (W2); FY2017-19 + FY2022-23 on FY2024 (W3).

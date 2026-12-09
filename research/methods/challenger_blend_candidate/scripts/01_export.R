@@ -1,12 +1,12 @@
 # Challenger benchmark, step 1: export model B's data, frozen settings and stored scores (2026-11-12).
-# Reuses the frozen s46 code the way methods/eval_benchmark/check_eval_benchmark.R does, so every challenger
+# Reuses the frozen s46 code the way research/methods/eval_benchmark/check_eval_benchmark.R does, so every challenger
 # trains and is scored on exactly the rows and columns B used. Reads the staging checkout; writes only to
 # this folder's data/. say() is never called, so nothing is appended to the s46 logs.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" 01_export.R
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
 OUTD <- file.path(HERE, "data"); dir.create(OUTD, showWarnings = FALSE)
 REPO <- "C:/Users/ericg/snap_qc_v27"
-here <- file.path(REPO, "methods/case_predictions/s46")
+here <- file.path(REPO, "research/methods/case_predictions/s46")
 Sys.setenv(S46_OUT = "out_f1109_eval")
 source(file.path(here, "s46_lib.R")); source(file.path(here, "s46_models.R"))   # sets the working directory to ROOT
 stopifnot(!SMOKE, basename(OUT) == "out_f1109_eval")

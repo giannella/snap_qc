@@ -13,7 +13,7 @@
 # Primary metric: cosine on sqrt(fire rates) — damps the dominance of a few
 # broad rules. Cosine on raw rates is reported as a stability check.
 #
-# Expects `reg_model_data`. Outputs -> methods/state_similarity_v2/.
+# Expects `reg_model_data`. Outputs -> research/methods/state_similarity_v2/.
 # ──────────────────────────────────────────────────────────────────────────────
 
 suppressMessages(library(dplyr))
@@ -21,7 +21,7 @@ source("shared/rule_mining_helpers.R")
 
 YEARS      <- c("2017", "2018", "2019", "2022", "2023", "2024")  # all available
 FOCAL      <- "Louisiana"
-RULES_CSV  <- "inclusion_rules_by_hh_size_v2/final_rules_highprecision_all_frames.csv"
+RULES_CSV  <- "research/inclusion_rules_by_hh_size_v2/final_rules_highprecision_all_frames.csv"
 STATE_COL  <- "state"
 HH_SIZE_COL <- "cert_HH_size_FS_n"
 hh_group_of <- function(n) {
@@ -37,7 +37,7 @@ features <- c(
   "months_since_cert_n", "count_divisible_by_100"
 )
 
-out_dir <- "methods/state_similarity_v2"
+out_dir <- "research/methods/state_similarity_v2"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## ── 1. Data + rules ───────────────────────────────────────────────────────────

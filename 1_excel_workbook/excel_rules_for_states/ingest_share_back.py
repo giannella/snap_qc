@@ -34,7 +34,7 @@ PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(PKG))
 sys.path.insert(0, PKG)
 import states as STATE_REGISTRY                     # noqa: E402
-CHAR_CSV = os.path.join(REPO, 'methods', 'v250_candidate_lists_utilsua',
+CHAR_CSV = os.path.join(REPO, 'research', 'methods', 'v250_candidate_lists_utilsua',
                         'rule_characterization_v250.csv')
 
 FDR_ALPHA = 0.10

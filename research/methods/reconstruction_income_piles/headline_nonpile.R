@@ -5,7 +5,7 @@
 # union (workbook_headline_comparison.csv); the non-pile figures drop the
 # income-pile cases from the caseload, which is the closer stand-in for a
 # state's own case file.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/reconstruction_income_piles/headline_nonpile.R
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/reconstruction_income_piles/headline_nonpile.R
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -23,7 +23,7 @@ pile <- income_pile_rows(adf0)
 ie <- !is.na(adf$over_threshold) & adf$over_threshold != 0
 n <- suppressWarnings(as.numeric(as.character(adf$cert_HH_size_FS_n)))
 hh <- ifelse(n <= 1, "1", ifelse(n <= 3, "2-3", "4+"))
-cmp <- read.csv("methods/reconstruction_income_piles/workbook_headline_comparison.csv")
+cmp <- read.csv("research/methods/reconstruction_income_piles/workbook_headline_comparison.csv")
 name_of <- c(setNames(state.name, state.abb), DC = "District of Columbia")
 union_of <- function(eff_fn, rows) {
   e <- read.csv(eff_fn, check.names = FALSE)
@@ -55,7 +55,7 @@ bad <- chk %>% filter(flagged_old != flagged_old_wb | errors_old != errors_old_w
                       flagged_new != flagged_new_wb | errors_new != errors_new_wb)
 cat(sprintf("reproduces the workbooks' static union in %d of %d states\n", nrow(chk) - nrow(bad), nrow(chk)))
 if (nrow(bad)) print(as.data.frame(bad))
-write.csv(r, "methods/reconstruction_income_piles/workbook_headline_nonpile.csv", row.names = FALSE)
+write.csv(r, "research/methods/reconstruction_income_piles/workbook_headline_nonpile.csv", row.names = FALSE)
 w <- r %>% mutate(p_all = errors / pmax(flagged, 1), p_np = errors_nonpile / pmax(flagged_nonpile, 1)) %>%
   select(state, version, p_all, p_np, pile_flagged, pile_errors) %>%
   tidyr::pivot_wider(names_from = version, values_from = c(p_all, p_np, pile_flagged, pile_errors)) %>%

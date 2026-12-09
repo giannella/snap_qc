@@ -1,12 +1,12 @@
 # 49-state with/without narrow-interval-floor re-walk (design note:
-# methods/width_floor_rewalk/design_note.md, 2026-08-21). Three arms over the
+# research/methods/width_floor_rewalk/design_note.md, 2026-08-21). Three arms over the
 # cached FY2022-23 benchmark pools: the blended list as shipped (unfiltered;
 # must reproduce the committed benchmark), and the same blend with rules
 # dropped whose narrowest two-sided dollar interval has relative width below
 # 0.02 / 0.05 (the section-40 fragile tail), applied BEFORE the fill so the
 # buffer refill replaces them. Evaluation only, no mining; walk and scoring
 # are the threearm/benchmark implementations verbatim. Expects
-# `reg_model_data`. Run via runners/run_width_floor_rewalk.R.
+# `reg_model_data`. Run via shared/runners/run_width_floor_rewalk.R.
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 
@@ -28,9 +28,9 @@ VOCAB19 <- c(
 MM_TAG_SHARE <- 0.25
 MM_TOP40_MAX <- 1L; MM_TOP10_MAX <- 0L
 
-CACHE_DIR <- "methods/v250_benchmark_2024/cache"
-BENCH_CSV <- "methods/v250_benchmark_2024/v250_benchmark_2024.csv"
-OUT_DIR   <- "methods/width_floor_rewalk"
+CACHE_DIR <- "research/methods/v250_benchmark_2024/cache"
+BENCH_CSV <- "research/methods/v250_benchmark_2024/v250_benchmark_2024.csv"
+OUT_DIR   <- "research/methods/width_floor_rewalk"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 HH_LEVELS <- c("1", "2-3", "4+")

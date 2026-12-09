@@ -6,7 +6,7 @@ and wants to know why this is shaped the way it is. It is the expanded companion
 pipeline figure in the [README](../README.md); that figure shows the same
 flow but collapses each filter into the phrase "passed the filter".
 
-Source: `INCL_build_blended_delivery_list_v2.R`, `rule_mining_helpers.R`. Counts are from
+Source: `INCL_build_blended_delivery_list_v2.R`, `shared/rule_mining_helpers.R`. Counts are from
 the any-error 2022-24 build. Numbers cite the findings section they come from; the
 findings docs own every number and this document restates rather than originates them.
 
@@ -64,9 +64,9 @@ source of the second open question at the bottom of this document.
 Both pools then run stages 1 to 6 below, independently.
 
 A state that wants the internal-data version without the public frame runs
-`INCL_mine_internal_and_optionally_blend_with_national_v2.R` (added 2026-08-18): it mines the state's
+`2_blend_with_national/INCL_mine_internal_and_optionally_blend_with_national_v2.R` (added 2026-08-18): it mines the state's
 internal case file with this same recipe and blends against the published national pool
-artifact (`archive/national_rule_pool_2022_2024_v270.rds`); validity is
+artifact (`2_blend_with_national/national_rule_pool_2022_2024_v270.rds`); validity is
 judged only by the state's held-out internal period.
 
 ---
@@ -233,7 +233,7 @@ the walk), the measurement-artifact audit shares behind the gate above, and sinc
 seven curated characterization columns: what elements and natures the rule's national
 error cases involve, who caused them, whether the reviewer found them in the case record,
 the overissuance share, and the timing (findings 29; the full sheet with intervals ships
-alongside as `state_delivery_lists/rule_characterization.csv`).
+alongside as `archive/state_delivery_lists/rule_characterization.csv`).
 
 The lists also ship as a per-state Excel workbook
 (`1_excel_workbook/excel_rules_for_states/`, one `SNAP_flagging_rules_<ST>.xlsx` per state): the
@@ -374,7 +374,7 @@ mined features, so utility rules keep meaning the same thing when SUA levels res
 October. The one-year-ahead benchmark that cleared the swap is
 `methods/v250_benchmark_2024_utilrel/result_2026-08-22.md`: the utility-rule family's
 held-out reach-collapse fell from about 3.0x the non-utilities reference to 0.16x with
-list medians non-inferior at both budgets. The tier is defined once, in `features.R`
+list medians non-inferior at both budgets. The tier is defined once, in `shared/features.R`
 (`add_sua_tier`). On 2026-08-23 its anchor changed from a modal value computed from the
 data to the state's published heating/cooling standard
 (`additional_data/state_sua.csv`); the benchmark above was run under the earlier

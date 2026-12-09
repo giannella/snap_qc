@@ -7,12 +7,12 @@ years: errors caught / cases flagged).
 Writes paired_by_window.csv (one row per window x state x budget) and prints
 the counts, pooled precision, and the within-state companions (mean, median,
 harmed tail = national worse than blended by more than 0.05).
-    python methods/v270_national_only_selection/readout_windows.py
+    python research/methods/v270_national_only_selection/readout_windows.py
 """
 import glob
 import pandas as pd
 
-D = 'methods/v270_national_only_selection'
+D = 'research/methods/v270_national_only_selection'
 s = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{D}/scores_w*_[ab].csv'))])
 assert s.groupby('window').state.nunique().eq(49).all(), s.groupby('window').state.nunique()
 print('cells with a core fill gap:', s[s.fill_gap_core > 0][['window', 'state', 'budget', 'arm']].drop_duplicates().shape[0])

@@ -42,8 +42,8 @@ FDR_ALPHA   <- 0.10
 MIN_N       <- 30
 TOPK        <- 20000
 REPS        <- 5
-MINES   <- "methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines"
-OUT_DIR <- "methods/national_only_xfit"
+MINES   <- "research/methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines"
+OUT_DIR <- "research/methods/national_only_xfit"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 HH_LEVELS <- c("1", "2-3", "4+")

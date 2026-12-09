@@ -795,7 +795,7 @@ FEAT_TYPE = {
 # the Step 3 tab's columns, one dictionary row each (feedback 2026-08-22:
 # a per-column dictionary instead of a long box at the top of the chart;
 # the headers on Step 3 hyperlink to these rows). Characterization
-# definitions follow state_delivery_lists/README.md.
+# definitions follow archive/state_delivery_lists/README.md.
 STEP3_COLS = [
     ('Rule', 'text', 'Rule 42',
      'The rule\'s id: its rank in the delivery list it came from. Stable across '

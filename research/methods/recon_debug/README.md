@@ -7,7 +7,7 @@ cannot explain a recreated-vs-recorded discrepancy. All scripts read
 written or mined.
 
 Run from the repo root:
-`"C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/recon_debug/<script>`
+`"C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/recon_debug/<script>`
 
 | script | what it measures |
 |---|---|

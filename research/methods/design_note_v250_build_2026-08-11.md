@@ -42,14 +42,14 @@ onto every list.
   crash; the shipped builder's assertion is an empirical property of
   large pools). Outcome-free.
 - Characterization: step 2 reuses the validated §29 machinery
-  (methods/rule_error_profiles.py maps, load_variances, characterize) on
-  the new rules via methods/v250_characterize_lists.py, reading a fresh
+  (research/methods/rule_error_profiles.py maps, load_variances, characterize) on
+  the new rules via research/methods/v250_characterize_lists.py, reading a fresh
   full-precision frame export (the top-level reg_model_data.csv is STALE:
   it predates the 2026-08-08 rebuild and lacks the per-size features;
   reg_model_data.rds is the source of truth). Era: all_2022_24 pooled,
   as the shipped characterization sheet reports. Step 3 joins the full
   characterization row onto every list CSV by (hh, rule).
-- Destination: methods/v250_candidate_lists/ - STAGED. No writes to
+- Destination: research/methods/v250_candidate_lists/ - STAGED. No writes to
   state_delivery_lists/, no CHANGELOG entry, no version bump; promotion
   is decided after reviewing the lists (ask-before-user-facing
   rule).
@@ -100,5 +100,5 @@ exists), §29 (characterization fields and their reliability), §§35-37
 acknowledged above), OOM constraint (chunked reducer for the national
 pool). Estimated 4-5h: national mine + admit ~1-1.5h, 49 state mines
 ~2h, blending/fill ~30min, characterization ~45-60min. Runner:
-runners/run_v250_build.R, launched 22:00 via Task Scheduler; mines
+shared/runners/run_v250_build.R, launched 22:00 via Task Scheduler; mines
 checkpoint per unit and RESUME_FROM_CHECKPOINT is on.

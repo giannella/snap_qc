@@ -1,5 +1,5 @@
 # Step 2 of plan.md: xgboost probe on both frames (2026-10-31).
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/xgb_probe.R
+#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/xgb_probe.R
 # The miners' xgboost settings (XGB) on VOCAB19, one model per household-size
 # group. Two windows: FY2017-19 -> FY2023 (the vote check's mining and scoring
 # years) and FY2022-23 -> FY2024. Models trained on each frame are scored on
@@ -8,7 +8,7 @@
 # 10% within each state (pooled over states, and the median state).
 source("research/methods/v270_seed_replicates/common.R")
 suppressMessages(library(xgboost))
-OUT <- "methods/munging_drop_diagnosis"
+OUT <- "research/methods/munging_drop_diagnosis"
 FRS <- c("f1027", "f1030"); THREADS <- 4L
 WINDOWS <- list(fy2023 = list(train = 2017:2019, test = 2023), fy2024 = list(train = 2022:2023, test = 2024))
 

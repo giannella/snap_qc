@@ -1,6 +1,6 @@
 # ANY-ERROR blended delivery lists + a 2024 holdout scorecard.
 #
-# Same two builds as methods/build_typed_blended_delivery_v2.R, on the shipped
+# Same two builds as research/methods/build_typed_blended_delivery_v2.R, on the shipped
 # any-error vocabulary instead of the typed five-frame one:
 #
 #   BENCH  mine on 2022-2023, fill each state's list against its 2022-23
@@ -24,9 +24,9 @@
 # substitutes to 3x depth as "buffer".
 #
 # Outputs, all written as each state finishes so a kill loses at most one state:
-#   state_delivery_lists/blended_delivery_<State>_2022_2024_budget{05,10}.csv
-#   methods/anyerror_blended_holdout_2024/holdout_metrics.json  (+ .jsonl, .csv)
-#   methods/anyerror_blended_holdout_2024/bench_list_<State>_budget{05,10}.csv
+#   archive/state_delivery_lists/blended_delivery_<State>_2022_2024_budget{05,10}.csv
+#   research/methods/anyerror_blended_holdout_2024/holdout_metrics.json  (+ .jsonl, .csv)
+#   research/methods/anyerror_blended_holdout_2024/bench_list_<State>_budget{05,10}.csv
 #
 # Expects `reg_model_data` in the environment. Mined pools are cached per
 # (pool x frame x era); with both eras' any-error mines already on disk this
@@ -64,10 +64,10 @@ FRAME_TAG     <- "anyerror"
 # vocabulary-neutral and were copied over). The merged pool_<pool>_anyerror_*
 # caches exist for 2022-24 only, so this run rebuilds them for 2022-23 -- dedup,
 # not mining.
-if (!exists("CACHE_BENCH")) CACHE_BENCH <- "methods/delivery_pools_2022_2023_anyerror"
-if (!exists("CACHE_FINAL")) CACHE_FINAL <- "methods/delivery_pools_2022_2024_v3"
-if (!exists("LIST_DIR"))    LIST_DIR    <- "state_delivery_lists"
-if (!exists("BENCH_DIR"))   BENCH_DIR   <- "methods/anyerror_blended_holdout_2024"
+if (!exists("CACHE_BENCH")) CACHE_BENCH <- "research/methods/delivery_pools_2022_2023_anyerror"
+if (!exists("CACHE_FINAL")) CACHE_FINAL <- "research/methods/delivery_pools_2022_2024_v3"
+if (!exists("LIST_DIR"))    LIST_DIR    <- "archive/state_delivery_lists"
+if (!exists("BENCH_DIR"))   BENCH_DIR   <- "research/methods/anyerror_blended_holdout_2024"
 for (d in c(CACHE_BENCH, CACHE_FINAL, LIST_DIR, BENCH_DIR))
   dir.create(d, showWarnings = FALSE, recursive = TRUE)
 

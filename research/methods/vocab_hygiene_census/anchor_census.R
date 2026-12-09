@@ -35,6 +35,6 @@ for (t in c(TRUE, FALSE)) {
               sum(abs(s$mx - s$md) < 1), 100 * mean(abs(s$mx - s$md) < 1),
               median(s$mode_share)))
 }
-write.csv(a, "methods/vocab_hygiene_census/utilities_anchor_census.csv",
+write.csv(a, "research/methods/vocab_hygiene_census/utilities_anchor_census.csv",
           row.names = FALSE)
-cat("written: methods/vocab_hygiene_census/utilities_anchor_census.csv\n")
+cat("written: research/methods/vocab_hygiene_census/utilities_anchor_census.csv\n")

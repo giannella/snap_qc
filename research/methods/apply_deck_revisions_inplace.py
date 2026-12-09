@@ -7,17 +7,17 @@
 #   revB only:  condense wordy slides to one-point bullets (originals to
 #               notes) and reorder for logical flow per the slide-2 outline
 #
-#   python methods/apply_deck_revisions_inplace.py
+#   python research/methods/apply_deck_revisions_inplace.py
 import copy
 import csv
 import os
 from pptx import Presentation
 from pptx.util import Inches, Pt
 
-REV_A = "slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
-REV_B = "slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
-DEPLOY = "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
-STRATA = "methods/compare_hh_strata_v2/yearswap_train2223_test24"
+REV_A = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
+REV_B = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
+DEPLOY = "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+STRATA = "research/methods/compare_hh_strata_v2/yearswap_train2223_test24"
 
 
 def find_slide(p, substr):

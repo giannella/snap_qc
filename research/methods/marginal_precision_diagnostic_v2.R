@@ -1,4 +1,4 @@
-# Marginal precision diagnostic for the delivered lists (descriptive, methods/ only).
+# Marginal precision diagnostic for the delivered lists (descriptive, research/methods/ only).
 #
 # QUESTION (Eric, 2026-08-06): the delivery fill walk admits any rule that adds
 # at least one new case, regardless of the quality of its marginal slice. How
@@ -8,12 +8,12 @@
 # overstates its marginal precision.
 #
 # Two bases, each anchored to a committed artifact by a hard assertion:
-#   TRAIN   -- the 98 shipped lists (state_delivery_lists/, built and walked on
+#   TRAIN   -- the 98 shipped lists (archive/state_delivery_lists/, built and walked on
 #              all public years 2022-24). Assertion: the recomputed new-case
 #              count at every rank equals the CSV's n_new_at_rank.
-#   HOLDOUT -- the 98 bench lists (methods/anyerror_blended_holdout_2024/,
+#   HOLDOUT -- the 98 bench lists (research/methods/anyerror_blended_holdout_2024/,
 #              built on FY2022-23), walked against the FY2024 caseload with the
-#              capacity-capped refill walk of methods/add_refill_metrics_v2.R.
+#              capacity-capped refill walk of research/methods/add_refill_metrics_v2.R.
 #              Assertions: the frozen-core union reproduces
 #              n_cases_flagged_holdout / n_errors_flagged_holdout, and the
 #              refill walk reproduces n_rules_deployed_refill /
@@ -24,13 +24,13 @@
 #   (asserted against their n_new_at_rank) to obtain each bench rule's TRAIN
 #   marginal precision for the honest reordering variant.
 #
-# Outputs (methods/marginal_precision_diagnostic/):
+# Outputs (research/methods/marginal_precision_diagnostic/):
 #   per_rule_marginal.csv              one row per delivered/deployed rule
 #   adverse_selection_by_decile.csv    pooled decile curve (own vs marginal)
 #   adverse_selection_by_state_decile.csv  the per-state medians (small cells)
 #   scenario_shares.csv                Eric's scenario counted
 #   headroom_oracle.csv                ORACLE re-walk + honest variant
-# plus a one-screen printed summary. Read-only on state_delivery_lists/ and on
+# plus a one-screen printed summary. Read-only on archive/state_delivery_lists/ and on
 # the bench dir; no CHANGELOG, no version bump.
 #
 # ORACLE is an upper bound, not achievable: it reorders by REALIZED marginal
@@ -43,9 +43,9 @@ source("shared/rule_mining_helpers.R")
 
 t0 <- Sys.time()
 
-DELIV_DIR    <- "state_delivery_lists"
-BENCH_DIR    <- "methods/anyerror_blended_holdout_2024"
-OUT_DIR      <- "methods/marginal_precision_diagnostic"
+DELIV_DIR    <- "archive/state_delivery_lists"
+BENCH_DIR    <- "research/methods/anyerror_blended_holdout_2024"
+OUT_DIR      <- "research/methods/marginal_precision_diagnostic"
 ALL_YEARS    <- c("2022", "2023", "2024")
 BENCH_YEARS  <- c("2022", "2023")
 HOLDOUT_YEAR <- "2024"
@@ -108,7 +108,7 @@ walk_all <- function(idx, err, n_rows) {
   list(n_new = n_new, k_new = k_new, hit = un)
 }
 
-# Capacity-capped refill walk (mirrors methods/add_refill_metrics_v2.R exactly:
+# Capacity-capped refill walk (mirrors research/methods/add_refill_metrics_v2.R exactly:
 # take a rule when it adds cases and the running total fits the cap).
 refill_walk <- function(idx, err, n_rows, cap) {
   un <- rep(FALSE, n_rows); n_in <- 0L

@@ -3,8 +3,8 @@
 # (A) raw values at the Step 7 stop points (corrected.rds), (B) raw values after smoothing (final.rds).
 # Writes nothing.
 setwd("C:/Users/ericg/snap_qc_v27")
-load("methods/munging_review_2026-10-30/scratch/pre7_env.RData")
-src <- readLines("1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R")
+load("research/methods/munging_review_2026-10-30/scratch/pre7_env.RData")
+src <- readLines("shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R")
 s <- grep("^el_m <- slot_matrix\\(mydata, \"ELEMENT\"\\)", src); e <- grep("^mydata\\$no_action_partial_i <- no_action_partial", src) - 1
 block <- src[s:e]
 qc_elements <- read.csv("additional_data/qc_elements.csv"); qc_natures <- read.csv("additional_data/qc_natures.csv")

@@ -10,7 +10,7 @@
 #       the pool at a fixed rank as policy").
 # No state pools: the question is about the national mine. Results therefore do
 # not carry to the blended benchmark's numbers.
-#   SR_FRAME=final SR_SEED=118 Rscript methods/v270_seed_replicates/score_pool.R
+#   SR_FRAME=final SR_SEED=118 Rscript research/methods/v270_seed_replicates/score_pool.R
 # SR_POOL=<path> scores another admitted pool file (the three-seed pooled pool,
 # or the benchmark's cached seed-117 pool for the anchor); SR_TAG names its
 # outputs; SR_STATES limits the states (comma-separated); SR_SKIP_RULES=1 skips (a).

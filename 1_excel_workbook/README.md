@@ -10,9 +10,9 @@ python 1_excel_workbook/excel_rules_for_states/make_state.py WA --refresh  # re-
 ```
 
 Every state with a blended delivery list in the repo's tracked
-`state_delivery_lists/` folder resolves automatically from the naming
+`archive/state_delivery_lists/` folder resolves automatically from the naming
 convention (`blended_delivery_<State>_2022_2024_budget10.csv`, the 10%
-review-budget list). Nothing needs adding to `states.py` for a new state;
+review-budget list). Nothing needs adding to `excel_rules_for_states/states.py` for a new state;
 `OVERRIDES` there is for deviations, and `EXCLUDE` holds states withheld
 from batch builds (currently none). The one override is Illinois
 (2026-09-15): the munging subtracts an Illinois-specific offset from the
@@ -28,7 +28,7 @@ vocabulary with at most 4 conditions per rule (checked 2026-08-15;
 `bbce_state_i` replaced `cat_elig` in the 2026-08-13 list rebuild).
 
 The workbook does not carry the delivery CSV verbatim (2026-08-18,
-`rule_selection.py`): rules conditioned on `count_divisible_by_100` are
+`excel_rules_for_states/rule_selection.py`): rules conditioned on `count_divisible_by_100` are
 dropped (it is the one input a state cannot derive from the paste-in
 contract's totals), `bbce_state_i` conjuncts that are trivially true for the
 state are stripped from the rule text (a state's list already applies only
@@ -36,19 +36,19 @@ to that state), and buffer rules are promoted in delivery-rank order to
 refill the freed capacity, up to the original core list's union workload on
 the state frame. The result — the workbook's EFFECTIVE rule list, sorted by
 error dollars caught on the state frame — is written to
-`.build/effective_rules_<ABBR>.csv`, which is also what `crosscheck_rules.py`
+`.build/effective_rules_<ABBR>.csv`, which is also what `excel_rules_for_states/crosscheck_rules.py`
 verifies against. The tracked delivery CSVs are untouched.
 
 ## The deliverable
 
 **One file per state**: `state_workbooks/<ABBR>/SNAP_flagging_rules_<ABBR>.xlsx`.
 Its "Step 2. Import Testing Data" tab (the Data tab; sheet names live in
-`workbook_layout.py`) holds the raw FNS QC-schedule fields as VALUES and every model
+`excel_rules_for_states/workbook_layout.py`) holds the raw FNS QC-schedule fields as VALUES and every model
 feature as an in-workbook FORMULA, so a state pastes the fields it already
 reports to FNS and every figure recomputes. The intermediate stages (the
 plain frame-values build and the LIVE table build) land in
 `.build/out_<ABBR>/`; they exist for verification, not delivery —
-`crosscheck_rules.py` reads the plain build's static values.
+`excel_rules_for_states/crosscheck_rules.py` reads the plain build's static values.
 
 ### The tabs
 
@@ -94,7 +94,7 @@ crosswalk to the SNAP QC technical documentation's variables. A handful of
 names deviate from the feature vocabulary only because Excel table column
 names are case-insensitively unique (an input may not reuse a feature column's
 name — the collision makes Excel reject the file as damaged, and
-`make_input_workbook.py` asserts against it).
+`excel_rules_for_states/make_input_workbook.py` asserts against it).
 
 The demo fills every input column with the research frame's RECONSTRUCTED
 (pre-QC-review) values — never the QC-corrected `FS*` values from the public
@@ -103,8 +103,8 @@ data is effectively the reconstructed scale (as-reported, no QC corrections),
 and the rules were mined on that scale, so demoing against corrected values
 would have states selecting rules that flag corrected case data — the
 measured v1 failure mode (21 of 114 WA rules never fired; held-out precision
-0.255 vs 0.318). `export_state_frame.R` ships the reconstructed input-level
-fields and `make_input_workbook.py` builds the whole input block from that export; the
+0.255 vs 0.318). `excel_rules_for_states/export_state_frame.R` ships the reconstructed input-level
+fields and `excel_rules_for_states/make_input_workbook.py` builds the whole input block from that export; the
 `.sav` files are not read anywhere in the pipeline. The blue feature columns
 are formulas over the amber block — including the benefit recomputation chain
 (standard deduction, max allotment, shelter cap and minimum allotment looked
@@ -130,7 +130,7 @@ python 1_excel_workbook/excel_rules_for_states/crosscheck_rules.py WA   # exit 0
 
 Re-implements the workbook's EFFECTIVE rule list
 (`.build/effective_rules_<ABBR>.csv`) independently in R
-(`crosscheck_rules.R`) over the same years of `additional_data/reg_model_data.rds`, with the
+(`excel_rules_for_states/crosscheck_rules.R`) over the same years of `additional_data/reg_model_data.rds`, with the
 miner's own `prep_features()`, and compares per rule (n flagged, errors,
 dollars, precision, recall, dollar recall, workload) plus the all-rules union
 overall and per stratum, recomputed from the workbook's RuleFlags hit
@@ -145,7 +145,7 @@ the same numbers as formulas, verified by the open-in-Excel stage.
 
 The workbook measures the delivered rule lists; it does not modify them
 (decision 2026-08-16). Two measured reasons. First, at public-QC sample sizes
-the guarded tuning in `tuning.py` (research/methods/tuning_principles.md) can never
+the guarded tuning in `excel_rules_for_states/tuning.py` (research/methods/tuning_principles.md) can never
 act: on Washington's 92-rule list the widest rule flags 33 tuning-year cases
 against an n >= 30 support floor, threshold moves were zero at every floor
 swept, and every tuned arm failed its held-out gate — so a tuning tab only
@@ -156,9 +156,9 @@ sample. The unguarded search this replaced (the v1 builder, retired to
 `custom_one_off/legacy_dashboard/`) delivered 0.048 precision where the
 untouched list held 0.364 — CHANGES_AND_RATIONALE.md records the full case.
 
-`tuning.py` stays in the package for pipeline-side use on a state's internal
-data, with its own regression test (`python tuning.py --selfcheck`), and
-`compare_splits.py` / `support_floor_sweep.py` reproduce the studies behind
+`excel_rules_for_states/tuning.py` stays in the package for pipeline-side use on a state's internal
+data, with its own regression test (`python excel_rules_for_states/tuning.py --selfcheck`), and
+`excel_rules_for_states/compare_splits.py` / `excel_rules_for_states/support_floor_sweep.py` reproduce the studies behind
 the removal decision. The builder still writes the hidden Dashboard and Grid
 Search sheets because the case viewer reads from them; their threshold cells
 are not a supported way to change a rule.
@@ -167,11 +167,11 @@ are not a supported way to change a rule.
 
 | Stage | Script | Does |
 |---|---|---|
-| 1 | `build_workbook_v2.py` | Exports the state's rows from `additional_data/reg_model_data.rds` (via `export_state_frame.R` + the miner's `prep_features()`), derives the effective rule list from the blended delivery CSV (`rule_selection.py`: div-100 drop, bbce strip, buffer promotion, dollars-caught sort), scores every rule at its delivered thresholds, writes every sheet. |
-| 2 | `make_live.py` | Data becomes an Excel table; the rules tab and the Dashboard recompute from it by column NAME, so pasted rows flow through. Shares its rule-to-formula translation with stage 3 via `live_formulas.py`. |
-| 3 | `make_input_workbook.py` | Appends the raw FNS block + benefit-chain helpers, turns every feature column into a formula (including the recomputed QC outcome), validates the formulas against the frame, adds Start Here / the Step 1 dictionary / FederalTables / the Step 5 screening tabs / the Step 6 share-back tab. |
-| 4 | `postprocess_workbook.py` | Drops the stale calc chain (its checkbox stage is retired: Include? is plain TRUE/FALSE since 2026-08-18). Applied to every stage's output. |
-| 5 | `verify_workbook.py` (macOS) / `verify_workbook_win.ps1` (Windows) | Opens each workbook in desktop Excel (AppleScript / COM), forces a full recalculation, reads probe cells back, and fails on any formula error cell on any sheet. Needs desktop Excel installed. Formulas written by openpyxl must carry the `_xlfn.` prefix for post-2007 functions (NORM.S.INV, FLOOR.MATH) or Excel renders #NAME? — the verifier's error scan is what catches that class of bug. |
+| 1 | `excel_rules_for_states/build_workbook_v2.py` | Exports the state's rows from `additional_data/reg_model_data.rds` (via `excel_rules_for_states/export_state_frame.R` + the miner's `prep_features()`), derives the effective rule list from the blended delivery CSV (`excel_rules_for_states/rule_selection.py`: div-100 drop, bbce strip, buffer promotion, dollars-caught sort), scores every rule at its delivered thresholds, writes every sheet. |
+| 2 | `excel_rules_for_states/make_live.py` | Data becomes an Excel table; the rules tab and the Dashboard recompute from it by column NAME, so pasted rows flow through. Shares its rule-to-formula translation with stage 3 via `excel_rules_for_states/live_formulas.py`. |
+| 3 | `excel_rules_for_states/make_input_workbook.py` | Appends the raw FNS block + benefit-chain helpers, turns every feature column into a formula (including the recomputed QC outcome), validates the formulas against the frame, adds Start Here / the Step 1 dictionary / FederalTables / the Step 5 screening tabs / the Step 6 share-back tab. |
+| 4 | `excel_rules_for_states/postprocess_workbook.py` | Drops the stale calc chain (its checkbox stage is retired: Include? is plain TRUE/FALSE since 2026-08-18). Applied to every stage's output. |
+| 5 | `excel_rules_for_states/verify_workbook.py` (macOS) / `excel_rules_for_states/verify_workbook_win.ps1` (Windows) | Opens each workbook in desktop Excel (AppleScript / COM), forces a full recalculation, reads probe cells back, and fails on any formula error cell on any sheet. Needs desktop Excel installed. Formulas written by openpyxl must carry the `_xlfn.` prefix for post-2007 functions (NORM.S.INV, FLOOR.MATH) or Excel renders #NAME? — the verifier's error scan is what catches that class of bug. |
 
 The recon stage then becomes the deliverable, copied to
 `state_workbooks/<ABBR>/SNAP_flagging_rules_<ABBR>.xlsx`.
@@ -207,14 +207,14 @@ frame lost 2.4%.
   delivered file vs 193 in the plain build). Per-year aggregates live in
   an array-entered block on FederalTables (`write_sua_mode_block`, written
   after the table is rebound) and each row does a plain `INDEX/MATCH`.
-  The permanent guard: `make_state.py` recomputes the all-rules union
+  The permanent guard: `excel_rules_for_states/make_state.py` recomputes the all-rules union
   from the plain build's static RuleFlags matrix and passes it to the
   verifier as `Sheet!Cell=expected` probes on the delivered file; a live
   union that drifts from the static one fails the build.
 
 - **Close the workbook in Excel before rebuilding.** Writing underneath an
   open session causes OneDrive conflict copies, and Excel's autosave can
-  overwrite the new file. `make_state.py` checks and refuses.
+  overwrite the new file. `excel_rules_for_states/make_state.py` checks and refuses.
 - **Do not repoint an existing workbook at another state by pasting into
   Data.** Rebuild instead.
 - The RuleFlags hit matrices are static (sized to the build's case count) but feed only

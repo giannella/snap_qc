@@ -1,4 +1,4 @@
-# Constraints: see methods/known_constraints.md#munging
+# Constraints: see research/methods/known_constraints.md#munging
 #
 # Key variables generated or derived in this script:
 #
@@ -45,24 +45,24 @@ modeling_target_year <- 2026
 # 1. Load data
 folder <- paste0(here(), "/")
 
-data_2017 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2017.sav"))
-data_2018 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2018.sav"))
-data_2019 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2019.sav"))
+data_2017 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2017.sav"))
+data_2018 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2018.sav"))
+data_2019 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2019.sav"))
 if (exclude_2020_2021) {
   data_2020 <- NULL
   data_2021 <- NULL
 } else {
   # Merge 2020 data which was split into three parts
   data_2020 <- bind_rows(
-    read_sav(paste0(folder, "qc_data/qc_pub_fy2020.sav")),
-    read_sav(paste0(folder, "qc_data/qc_pub_fy2020_per1.sav")),
-    read_sav(paste0(folder, "qc_data/qc_pub_fy2020_per2.sav"))
+    read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2020.sav")),
+    read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2020_per1.sav")),
+    read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2020_per2.sav"))
   )
-  data_2021 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2021.sav"))
+  data_2021 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2021.sav"))
 }
-data_2022 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2022.sav"))
-data_2023 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2023.sav"))
-data_2024 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2024.sav"))
+data_2022 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2022.sav"))
+data_2023 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2023.sav"))
+data_2024 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2024.sav"))
 
 # Merge all years
 mydata <- bind_rows(

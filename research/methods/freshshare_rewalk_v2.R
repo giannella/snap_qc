@@ -1,6 +1,6 @@
 # Stage-2 fresh-share re-walk on the section 32 harness.
 #
-# BINDING SPEC: methods/stage2_freshshare_rewalk_plan_2026-08-06.md (approved).
+# BINDING SPEC: research/methods/stage2_freshshare_rewalk_plan_2026-08-06.md (approved).
 # Where any comment here and the plan disagree, the plan wins. No mining; every
 # input is cached (FY2022-23 pools, bench lists, FY2024 scoring artifacts).
 #
@@ -30,7 +30,7 @@
 #   1. F_MIN = 0 rebuilds all bench lists rule-for-rule (rule, hh, role,
 #      n_flagged_state, n_new_at_rank at every rank).
 #   2. The FY2024 refill walk on the rebuilt list reproduces
-#      methods/marginal_precision_diagnostic/per_rule_marginal.csv's holdout
+#      research/methods/marginal_precision_diagnostic/per_rule_marginal.csv's holdout
 #      n_new / k_new at every rank.
 #   3. The rebuilt core's frozen FY2024 union reproduces the committed
 #      scorecard (holdout_metrics.json cases/errors).
@@ -56,9 +56,9 @@
 # scratch dir deleted at the end. The full run is launched separately after
 # the senior-statistician review (routing rule).
 #
-# Outputs (full run) -> methods/freshshare_rewalk/ :
+# Outputs (full run) -> research/methods/freshshare_rewalk/ :
 #   per_state_paired.csv, sensitivity_grid.csv, summary.txt
-# Read-only on state_delivery_lists/ and the bench directory; no CHANGELOG,
+# Read-only on archive/state_delivery_lists/ and the bench directory; no CHANGELOG,
 # no version bump.
 
 suppressMessages({ library(dplyr); library(jsonlite) })
@@ -67,13 +67,13 @@ source("shared/rule_mining_helpers.R")
 t0 <- Sys.time()
 SMOKE <- Sys.getenv("SMOKE", "0") == "1"
 
-OUT_ROOT <- "methods/freshshare_rewalk"
+OUT_ROOT <- "research/methods/freshshare_rewalk"
 OUT_DIR  <- if (SMOKE) file.path(OUT_ROOT, "SMOKE_SCRATCH") else OUT_ROOT
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
-POOL_DIR   <- "methods/delivery_pools_2022_2023_anyerror"
-BENCH_DIR  <- "methods/anyerror_blended_holdout_2024"
-ANCHOR_CSV <- "methods/marginal_precision_diagnostic/per_rule_marginal.csv"
+POOL_DIR   <- "research/methods/delivery_pools_2022_2023_anyerror"
+BENCH_DIR  <- "research/methods/anyerror_blended_holdout_2024"
+ANCHOR_CSV <- "research/methods/marginal_precision_diagnostic/per_rule_marginal.csv"
 
 ALL_YEARS    <- c("2022", "2023", "2024")
 BENCH_YEARS  <- c("2022", "2023")
@@ -83,7 +83,7 @@ RANK_STAT    <- "precision_train_lcb"
 F_PRIMARY    <- 0.50
 F_GRID       <- c(0.25, 0.40, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75)   # plan: descriptive
 # only; extended 2026-08-07 per the pre-stated fine-grid step in
-# methods/remine_proposal_2026-08.md (dose-finding on the validated mechanism;
+# research/methods/remine_proposal_2026-08.md (dose-finding on the validated mechanism;
 # previously recorded cells must reproduce exactly on the rerun)
 WINDOW_TOPK  <- 12000
 BAR_PRIMARY  <- 0.010     # median paired precision diff, 5% budget
@@ -388,7 +388,7 @@ win <- primary_pass && guard_pass
 
 sum_lines <- c(
   "STAGE-2 FRESH-SHARE RE-WALK: verdict",
-  sprintf("Plan: methods/stage2_freshshare_rewalk_plan_2026-08-06.md | run %s%s",
+  sprintf("Plan: research/methods/stage2_freshshare_rewalk_plan_2026-08-06.md | run %s%s",
           format(Sys.time(), "%Y-%m-%d %H:%M"), if (SMOKE) " [SMOKE - VOID]" else ""),
   sprintf("States %d | mechanism: two-pass walk, fresh-share floor f >= %.2f",
           length(states), F_PRIMARY),

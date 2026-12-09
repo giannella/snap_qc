@@ -25,7 +25,7 @@ commits than on the v2.7 final frame, beyond what a change of seed moves?
 | Artifact handling | the mismatch-share tag at 0.25, tagged rules dropped before the walk (as in the final-frame run; the 2026-10-07 income-pile gate is NOT applied, so both arms match) |
 | State lists | national pool only, the shipped fill walk (fresh-share 0.50, buffer to 3x), 5% and 10% budgets |
 
-Code is the same as the final-frame run: `rule_mining_helpers.R` has gained
+Code is the same as the final-frame run: `shared/rule_mining_helpers.R` has gained
 only an additive 25-line pile helper since 2026-10-02, and the study scripts
 gained an `SR_ROOT` switch and the `f1016` frame entry (absolute frame paths).
 The 2026-10-02 run showed seed-117 pools reproduce exactly at a fixed seed,

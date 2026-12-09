@@ -7,7 +7,7 @@ across the 49 states, or is it removal-invariant, the hygiene claim that
 would let it ship?
 
 **What varies, with exactly one component varying.** Three arms over the SAME
-cached FY2022-23 benchmark pools (methods/v250_benchmark_2024/cache, seed
+cached FY2022-23 benchmark pools (research/methods/v250_benchmark_2024/cache, seed
 117), the SAME artifact gates, the SAME shipped fill (pass-zero + fresh-share
 walk, f_min 0.50, buffer 3x), the SAME held-out FY2024 refill scoring
 (score_2024): the floor level f in {none, 0.02, 0.05}, applied to the blended

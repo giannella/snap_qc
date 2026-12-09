@@ -1,7 +1,7 @@
 # RevC (senior-statistician pass): the evaluation ladder - every number in
 # the talk sits on one of these rungs, and each rung is harder to fool than
 # the one below. Annotated with the measured example from our own runs.
-# Output: presentation_figures/evaluation_ladder.png
+# Output: research/presentations/presentation_figures/evaluation_ladder.png
 
 suppressMessages(library(ggplot2))
 source("shared/rule_mining_helpers.R")
@@ -37,5 +37,5 @@ p <- ggplot(rungs) +
            angle = 90, size = 3.8, fontface = "italic") +
   coord_cartesian(xlim = c(0, 10.4), ylim = c(0.5, 5.6)) +
   theme_void()
-save_png(p, "presentation_figures/evaluation_ladder.png", 9.6, 4.2)
-cat("wrote presentation_figures/evaluation_ladder.png\n")
+save_png(p, "research/presentations/presentation_figures/evaluation_ladder.png", 9.6, 4.2)
+cat("wrote research/presentations/presentation_figures/evaluation_ladder.png\n")

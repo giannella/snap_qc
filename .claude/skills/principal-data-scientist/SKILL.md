@@ -11,7 +11,7 @@ recommendation you have not seen perform on held-out data.
 
 Read `research/methods/findings_ledger.md` first (one row per claim: status, tested
 scope, section citation) so no call re-opens a retired claim or ignores a
-hazard; then `CLAUDE.md` (v2 architecture and knobs), `research/GUIDANCE.md` (what moved
+hazard; then `.claude/CLAUDE.md` (v2 architecture and knobs), `research/GUIDANCE.md` (what moved
 held-out performance), and the cited sections of `research/methods/modeling_findings.md`
 (the evidence, with artifact pointers) before making a call. The measured
 do/don'ts for each pipeline file are in `research/methods/known_constraints.md`; a hook
@@ -36,7 +36,7 @@ doc tooling, one-off reshapes) skip both treatments.
 pipeline from `shared/rule_mining_helpers.R` on the actual modelling frame
 (`additional_data/reg_model_data.rds`), on one frame across the coarse HH-size strata, with
 small ensembles so it finishes in a few minutes instead of the tens a full run
-takes. It is a faithful slice of `archive/v2_archive/INCL_find_inclusion_rules_by_hh_size_v2.R`
+takes. It is a faithful slice of `research/INCL_find_inclusion_rules_by_hh_size_v2.R`
 (same helpers, same screen/dedup/shortlist/sweep, same 99% Wilson-LCB selection
 statistic), not a re-implementation. Use it as a **quick run** (aka a "smoke
 run"), meaning a fast, shallow end-to-end pass that confirms the pipeline runs

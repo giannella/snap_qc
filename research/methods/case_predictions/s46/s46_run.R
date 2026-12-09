@@ -45,7 +45,7 @@ if (PHASE == "tuneB") for (wn in WN) for (meth in c("holdout", "cv")) {
 }
 
 if (PHASE %in% c("freeze", "freeze2")) {
-  files <- c(file.path(here, c("s46_lib.R", "s46_models.R", "s46_run.R")), file.path(ROOT, "methods/modeling_findings_detailed.md"))
+  files <- c(file.path(here, c("s46_lib.R", "s46_models.R", "s46_run.R")), file.path(ROOT, "research/methods/modeling_findings_detailed.md"))
   if (PHASE == "freeze2") files <- c(files, list.files(OUT, "^(S1|S1B|choices|method)_?.*\\.rds$", full.names = TRUE), logf)
   h <- vapply(files, function(f) digest(file = f, algo = "sha256"), "")
   txt <- c(sprintf("%s written %s", PHASE, format(Sys.time())), sprintf("%s  %s", h, sub(paste0(ROOT, "/"), "", files)),

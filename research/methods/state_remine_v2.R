@@ -1,8 +1,8 @@
 # State re-mine: representation runoff on typed mining (stage 1), then the
 # production state pools with the winner (stage 2).
-# Design note: methods/design_note_state_remine_2026-08-09.md (it wins where
+# Design note: research/methods/design_note_state_remine_2026-08-09.md (it wins where
 # this script and the note could disagree). Frame prep and frozen-percentile
-# machinery identical to methods/vocab_factorial_v2.R; walk identical to the
+# machinery identical to research/methods/vocab_factorial_v2.R; walk identical to the
 # findings-31 machinery.
 #
 # Stage 1 (runoff): per state, mine the four typed frames SEPARATELY, pooled
@@ -21,7 +21,7 @@
 # pools saved per state. No delivery lists.
 #
 # SMOKE=1: 3 states, tiny ensembles, own cache.
-# Expects `reg_model_data`. Outputs -> methods/state_remine_v2/.
+# Expects `reg_model_data`. Outputs -> research/methods/state_remine_v2/.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -75,10 +75,10 @@ PCT_MAP <- c(rawgrinc_p  = "rawgross",
              shelter_expenses_p = "shelter_expenses",
              total_deductions_p = "total_deductions")
 
-NATIONAL_DELTAS <- "methods/vocab_factorial_v2/factorial_paired_deltas.csv"
+NATIONAL_DELTAS <- "research/methods/vocab_factorial_v2/factorial_paired_deltas.csv"
 MIN_PAIRED_STATES <- 15
 
-OUT_DIR <- "methods/state_remine_v2"
+OUT_DIR <- "research/methods/state_remine_v2"
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 
 if (SMOKE) {

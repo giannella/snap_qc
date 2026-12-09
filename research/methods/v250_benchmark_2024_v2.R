@@ -9,7 +9,7 @@
 # deltas against the shipped v2.4.0 scorecard.
 #
 # ARTIFACT CHECK + ILLINOIS HOLD: identical to the staged builder
-# (methods/v250_build_staged_lists_v2.R header): mm_share audit columns on
+# (research/methods/v250_build_staged_lists_v2.R header): mm_share audit columns on
 # every rule, tagging at >= 0.25 concentration, DISPLACEMENT HALT at
 # > 2% of a pool / > 1 in national top 40 / any in top 10, tagged rules
 # dropped before the fill. REMOVAL INVARIANCE: any state whose blend
@@ -43,7 +43,7 @@
 #   rebuilt frame (strict == variant: 492), asserted < 1000 at runtime.
 #
 # SMOKE=1: 3 states, tiny ensembles, own output dir.
-# Expects `reg_model_data`. Outputs -> methods/v250_benchmark_2024/.
+# Expects `reg_model_data`. Outputs -> research/methods/v250_benchmark_2024/.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -79,12 +79,12 @@ VOCAB19 <- c(BASE_FEATURES,
 BINARY_FEATURES <- c("children_i", "elderly_disabled_i", "expedited_i",
                      "married", "homeless", "bbce_state_i")
 
-V240_SCORECARD <- "methods/anyerror_blended_holdout_2024/holdout_metrics.json"
+V240_SCORECARD <- "research/methods/anyerror_blended_holdout_2024/holdout_metrics.json"
 MM_TAG_SHARE <- 0.25; MM_POOL_MAX <- 0.02
 MM_TOP40_MAX <- 1L;   MM_TOP10_MAX <- 0L
 HOLD_STATE_POOLS <- character(0)  # Illinois hold LIFTED 2026-08-13 (the IL standard-deduction offset fix landed and is verified by the recon diagnostics)
 
-OUT_DIR <- "methods/v250_benchmark_2024"
+OUT_DIR <- "research/methods/v250_benchmark_2024"
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 if (SMOKE) {
   XGB$nrounds <- 40; RF$num_trees <- 40

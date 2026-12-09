@@ -16,7 +16,7 @@ for 4+) or regional schedules (New York 877 / 988 / 1,062), where the
 variants sit close to each other relative to the lower allowances; any
 state with multiple schedule rows has the pattern (published state SUA
 structures, checked 2026-08-21). Why $200 looked sensible: the band
-census (methods/vocab_hygiene_census/utilities_high_band_census.csv, 147
+census (research/methods/vocab_hygiene_census/utilities_high_band_census.csv, 147
 state-years) shows [mode - 200, mode) is essentially empty in most states
 (median 0.8% of positive cases) and carries 10-47% exactly in the
 multi-schedule states (NY 37-41%; LA, MA, MI, IN, GA, ME, MD, FL over
@@ -47,11 +47,11 @@ viability, not about the tier. If the tier fails its bars, the ratio form
 is the designed fallback, not a post-hoc rescue: it would get its own
 design note and review.
 
-**Motivation, cited.** Census 2026-08-21 (methods/vocab_hygiene_census):
+**Motivation, cited.** Census 2026-08-21 (research/methods/vocab_hygiene_census):
 utilities appears in 1,000 of 3,214 delivered core rules, and ~73% of the
 ~900 in tier-valued states (2-10 distinct positive values per state-year)
 carry a threshold whose tier position changes across FY2022-24. The
-decay-by-variable exploratory cut (methods/interval_width_decay/
+decay-by-variable exploratory cut (research/methods/interval_width_decay/
 decay_by_variable_exploratory.csv): utilities rules show NO excess
 precision decay on either era (excess -0.003 / +0.004) but reach-collapse
 at roughly twice the reference rate on both eras (4.2% vs 2.2% on
@@ -61,11 +61,11 @@ the frame's own rawben_rel_max construction (munging line ~916).
 **Anchor retarget (2026-08-21, same day, BEFORE launch).** The denominator
 is the state-year MODE of positive utilities (the dominant SUA), not the
 max. Two pre-mining assessments decided it: (a) anchor census
-(methods/vocab_hygiene_census/utilities_anchor_census.csv, 294 state-years
+(research/methods/vocab_hygiene_census/utilities_anchor_census.csv, 294 state-years
 across both eras): the mode is well-identified (median modal share 0.88 of
 positive-utilities cases) and stable (year-over-year log-ratio sd 0.077 vs
 0.391 for the max; the max moved >20% in 45 of 196 transitions vs 14);
-(b) translation test (methods/interval_width_decay/
+(b) translation test (research/methods/interval_width_decay/
 anchor_translation_summary_2024.csv, 4,159 in-band utilities rules,
 thresholds re-anchored by each anchor's growth and evaluated on FY2024):
 reach-collapse raw 4.18% -> max-anchored 3.05% -> MODE-ANCHORED 1.35%
@@ -87,9 +87,9 @@ any-error mines, seed 117, joint BH FDR 10% + n >= 30, 99% LCB ordering,
 artifact gates, shipped blend/fill/fresh-share walk, FY2024 cap-walk
 scoring) with `utilities` replaced by `utilities_sua` in the 19-variable
 vocabulary. Nothing else moves. The comparison arm is FREE: the committed
-baseline benchmark (methods/v250_benchmark_2024/v250_benchmark_2024.csv,
+baseline benchmark (research/methods/v250_benchmark_2024/v250_benchmark_2024.csv,
 same recipe, same seed, same frame, raw utilities). The variant mines into
-its own OUT_DIR/cache (methods/v250_benchmark_2024_utilrel/); baseline
+its own OUT_DIR/cache (research/methods/v250_benchmark_2024_utilrel/); baseline
 caches, candidate lists and state_delivery_lists/ are untouched. The
 driver's inherited v2.4.0 paired-delta section is NOT this study's readout
 (it spans many components); it is ignored.

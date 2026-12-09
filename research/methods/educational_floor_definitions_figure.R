@@ -6,7 +6,7 @@
 # Rows: hold-out precision (with a 45-degree "floor delivered exactly" line)
 # and hold-out share of error $ caught. Uses the saved rule vocabulary
 # (unearned_income_rules_all.csv) - no re-mining.
-# Output: presentation_figures/floor_definitions_educational.png
+# Output: research/presentations/presentation_figures/floor_definitions_educational.png
 
 suppressMessages({library(dplyr); library(ggplot2)})
 source("shared/rule_mining_helpers.R")
@@ -48,7 +48,7 @@ strata_h <- lapply(setNames(nm = HH_LEVELS), function(h)
 strata_u <- lapply(setNames(nm = HH_LEVELS), function(h)
   which(hh_group_of(univ[[HH_SIZE_COL]]) %in% h))
 
-rules_df <- read.csv(sprintf("inclusion_rules_by_hh_size_v2/%s_rules_all.csv", FRAME),
+rules_df <- read.csv(sprintf("research/inclusion_rules_by_hh_size_v2/%s_rules_all.csv", FRAME),
                      stringsAsFactors = FALSE)
 cat(sprintf("%d rules in vocabulary\n", nrow(rules_df)))
 idx_h <- flags_for_rules(rules_df, hold, strata_h, label = "holdout")
@@ -121,12 +121,12 @@ for (i in seq_len(length(panel_cols) - 1)) {
     t = panel_rows[1], b = panel_rows[2], l = gap_col, r = gap_col,
     name = sprintf("divider-%d", i))
 }
-dir.create("presentation_figures", showWarnings = FALSE)
-png("presentation_figures/floor_definitions_educational.png",
+dir.create("research/presentations/presentation_figures", showWarnings = FALSE)
+png("research/presentations/presentation_figures/floor_definitions_educational.png",
     width = 13, height = 9.5, units = "in", res = 300)
 grid::grid.draw(g)
 dev.off()
-cat("wrote presentation_figures/floor_definitions_educational.png\n")
+cat("wrote research/presentations/presentation_figures/floor_definitions_educational.png\n")
 
 ## calibration table at key floors
 cat("\ndelivered union precision vs floor (any-error scoring):\n")

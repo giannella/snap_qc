@@ -17,7 +17,7 @@
 # prevents the small-support collapse at state scale (self-calibration works)
 # or reproduces it (the n >= 30 floor stays); which one is the finding.
 #
-# Output: methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+# Output: research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #         fdr_admission_audition.csv
 
 suppressMessages(library(dplyr))
@@ -35,7 +35,7 @@ LCB_Z <- 2.326
 TRAIN_YEARS <- c("2022", "2023")
 TEST_YEAR   <- "2024"
 
-out_dir <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 RAWDIR  <- file.path(out_dir, "fdr_raw_vocab")
 
 features <- c(

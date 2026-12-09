@@ -20,7 +20,7 @@ if (PHASE == "setup") {
   if (SMOKE) saveRDS(list(method = "holdout", Q = NA), f_rds("method"))   # the smoke folder's method; the real one is holdout
   stopifnot(method_of() == "holdout")
   files <- c(file.path(here, c("s46_lib.R", "s46_models.R", "s46_run.R", "s46_a2.R", "wb_ref.R", "s46_post.R", "run_a2.sh")),
-             file.path(ROOT, "methods/modeling_findings_detailed.md"), file.path(OUT, paste0("choices_", WN, ".rds")), file.path(OUT, "method.rds"))
+             file.path(ROOT, "research/methods/modeling_findings_detailed.md"), file.path(OUT, paste0("choices_", WN, ".rds")), file.path(OUT, "method.rds"))
   h <- vapply(files, function(f) digest(file = f, algo = "sha256"), "")
   writeLines(c(sprintf("manifest_a2 written %s", format(Sys.time())), sprintf("%s  %s", h, sub(paste0(ROOT, "/"), "", files))),
              file.path(OUT, "manifest_a2.txt"))

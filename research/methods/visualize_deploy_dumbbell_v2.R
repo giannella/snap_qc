@@ -3,14 +3,14 @@
 # error rate (open dot = what unaided review of the same volume gets) to the
 # precision the national rules delivered at a 10% review budget on 2024.
 #
-# Reads methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+# Reads research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #   deployment_menu_train2223_test24.csv  (12 benchmark states)
 #   deployment_menu_workshop_extension.csv (6 workshop states)
 # Writes deploy_national_dumbbell_budget10.png to the same folder.
 
 suppressMessages({library(dplyr); library(ggplot2)})
 source("shared/rule_mining_helpers.R")
-out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 d <- bind_rows(
   read.csv(file.path(out, "deployment_menu_train2223_test24.csv"),

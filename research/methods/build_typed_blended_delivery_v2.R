@@ -27,9 +27,9 @@
 # depth as "buffer".
 #
 # Outputs, all written as each state finishes so a kill loses at most one state:
-#   state_delivery_lists/blended_delivery_<State>_2022_2024_typed5frame_budget{05,10}.csv
-#   methods/typed_blended_holdout_2024/holdout_metrics.json    (+ .jsonl, + .csv)
-#   methods/typed_blended_holdout_2024/bench_list_<State>_budget{05,10}.csv
+#   archive/state_delivery_lists/blended_delivery_<State>_2022_2024_typed5frame_budget{05,10}.csv
+#   research/methods/typed_blended_holdout_2024/holdout_metrics.json    (+ .jsonl, + .csv)
+#   research/methods/typed_blended_holdout_2024/bench_list_<State>_budget{05,10}.csv
 #
 # Expects `reg_model_data` in the environment. Mined pools are cached per
 # (pool x frame x era), so a re-launch resumes from the last finished frame.
@@ -68,10 +68,10 @@ MINING_FRAMES <- c(TYPED_FRAMES, "any_error")
 # settings, so the any_error frame is reused and only the four typed frames are
 # mined fresh. The merged pool is written under a distinct name because the
 # typed-preferring dedup makes it a different object from the shipped one.
-if (!exists("CACHE_BENCH")) CACHE_BENCH <- "methods/delivery_pools_2022_2023_typed"
-if (!exists("CACHE_FINAL")) CACHE_FINAL <- "methods/delivery_pools_2022_2024_v3"
-if (!exists("LIST_DIR"))    LIST_DIR    <- "state_delivery_lists"
-if (!exists("BENCH_DIR"))   BENCH_DIR   <- "methods/typed_blended_holdout_2024"
+if (!exists("CACHE_BENCH")) CACHE_BENCH <- "research/methods/delivery_pools_2022_2023_typed"
+if (!exists("CACHE_FINAL")) CACHE_FINAL <- "research/methods/delivery_pools_2022_2024_v3"
+if (!exists("LIST_DIR"))    LIST_DIR    <- "archive/state_delivery_lists"
+if (!exists("BENCH_DIR"))   BENCH_DIR   <- "research/methods/typed_blended_holdout_2024"
 for (d in c(CACHE_BENCH, CACHE_FINAL, LIST_DIR, BENCH_DIR))
   dir.create(d, showWarnings = FALSE, recursive = TRUE)
 

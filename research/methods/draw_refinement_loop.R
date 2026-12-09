@@ -2,10 +2,10 @@
 # for the recommended workflow, closed as a loop (the outcome, adopted or
 # retired, is recorded under the versioning policy and informs the next
 # proposal). Grid-aligned boxes, orthogonal connectors.
-# Output: presentation_figures/refinement_loop.png
+# Output: research/presentations/presentation_figures/refinement_loop.png
 
 suppressMessages(library(ggplot2))
-dir.create("presentation_figures", showWarnings = FALSE)
+dir.create("research/presentations/presentation_figures", showWarnings = FALSE)
 
 INK    <- "#1a1a2e"
 MUTED  <- "#6b7280"
@@ -81,6 +81,6 @@ p <- ggplot() +
   lbl(6.1, 4.25, "How we determine what is adopted or retired", 4.6, INK, "bold") +
   coord_cartesian(xlim = c(0.25, 12.15), ylim = c(0.28, 4.45)) +
   theme_void()
-ggsave("presentation_figures/refinement_loop.png", p,
+ggsave("research/presentations/presentation_figures/refinement_loop.png", p,
        width = 12.2, height = 4.3, dpi = 300, bg = "white")
-cat("wrote presentation_figures/refinement_loop.png\n")
+cat("wrote research/presentations/presentation_figures/refinement_loop.png\n")

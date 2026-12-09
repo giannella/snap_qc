@@ -10,7 +10,7 @@
 #
 # Requested by Eric 2026-08-11 alongside the new exploratory study S37
 # (Ben's within-state pooled-years percentiles vs the per_hh_size variables).
-# Output: methods/state_percentile_runoff_v2/percentile_value_map_fy2024.csv
+# Output: research/methods/state_percentile_runoff_v2/percentile_value_map_fy2024.csv
 
 suppressMessages(library(dplyr))
 setwd("C:/Users/ericg/snap_qc")
@@ -63,7 +63,7 @@ for (pv in names(VARS)) {
   }
 }
 out <- bind_rows(rows) %>% arrange(state, as.numeric(hh_size), variable)
-write.csv(out, "methods/state_percentile_runoff_v2/percentile_value_map_fy2024.csv",
+write.csv(out, "research/methods/state_percentile_runoff_v2/percentile_value_map_fy2024.csv",
           row.names = FALSE)
 cat("wrote", nrow(out), "rows (state x size x variable)\n")
 print(head(out[out$state == "Alabama" & out$variable == "rawmedded_p", ], 4))

@@ -1,5 +1,5 @@
 # Add workload-matched "refill" metrics to the any-error 2024 scorecard.
-# Constraints: see methods/known_constraints.md#refill-metrics
+# Constraints: see research/methods/known_constraints.md#refill-metrics
 #
 # The scorecard as built scores the FROZEN CORE list: the list is filled against
 # the state's FY2022-23 caseload, frozen, and scored on FY2024 with no refilling.
@@ -29,7 +29,7 @@
 suppressMessages({ library(dplyr); library(jsonlite) })
 source("shared/rule_mining_helpers.R")
 
-BENCH_DIR    <- "methods/anyerror_blended_holdout_2024"
+BENCH_DIR    <- "research/methods/anyerror_blended_holdout_2024"
 HOLDOUT_YEAR <- "2024"
 BENCH_YEARS  <- c("2022", "2023")
 ALL_YEARS    <- c("2022", "2023", "2024")

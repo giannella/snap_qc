@@ -1,22 +1,22 @@
 # Vote-table refit, step 2 (2026-11-12; design note ../design_note_table_refit_2026-11-12.md). For one seed: each
 # state's national 5% and 10% lists (core + buffer) walked on FY2017-19 from that seed's FY2017-19 pool
-# (methods/v270_seed_replicates/fy2022/pools/admitted_f1109_seed<SEED>.rds), artifact gate and pile gate on, and,
+# (research/methods/v270_seed_replicates/fy2022/pools/admitted_f1109_seed<SEED>.rds), artifact gate and pile gate on, and,
 # for each FY2022, FY2023 and FY2024 case, how many of the 10% list's core rules flag it (lv_core10, the included
 # rules), with lv_all10 and list_votes as in list_flags_y2y.R. Also the rule-list arm: each list walked on each
 # test year's kept cases (the gate script's score_year with the kept runner's flag count).
-# Code: the gate script (methods/reconstruction_income_piles/gate_removal_test.R), window w1719 (FY2017-19 train;
+# Code: the gate script (research/methods/reconstruction_income_piles/gate_removal_test.R), window w1719 (FY2017-19 train;
 # FY2022, FY2023, FY2024 test), read from disk with the f1109 swaps and the kept runner's KEPT_SWAPS; national
 # lists only (no FY2017-19 state pools on f1109); the per-state loop is the script's own, cut to the national list.
-#   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/refit/refit_lists.R 117
+#   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/refit/refit_lists.R 117
 # lv_core10_nv leaves out the core rules that are also among the seed's 300 vote rules (votekeys_seed<SEED>.rds from
 # refit_votes.R): the workbook merges such a rule with its vote rule and counts it once. lv_core10 keeps them.
 # Run refit_votes.R for the seed first.
-# Writes methods/included_rules_vote/refit/lists_seed<SEED>[_smoke].rds: list(cases, rulelist, walk).
+# Writes research/methods/included_rules_vote/refit/lists_seed<SEED>[_smoke].rds: list(cases, rulelist, walk).
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 SEED <- as.integer(commandArgs(TRUE)[1]); stopifnot(SEED %in% 117:119)
-OUTD <- "methods/included_rules_vote/refit"; dir.create(OUTD, showWarnings = FALSE)
+OUTD <- "research/methods/included_rules_vote/refit"; dir.create(OUTD, showWarnings = FALSE)
 OUTF <- file.path(OUTD, sprintf("lists_seed%d.rds", SEED))
-POOLS <- "methods/v270_seed_replicates/fy2022/pools"
+POOLS <- "research/methods/v270_seed_replicates/fy2022/pools"
 VK <- readRDS(file.path(OUTD, sprintf("votekeys_seed%d.rds", SEED)))$key; stopifnot(length(VK) == 300L)
 stopifnot(file.exists(file.path(POOLS, sprintf("admitted_f1109_seed%d.rds", SEED))),
           identical(attr(readRDS(file.path(POOLS, sprintf("admitted_f1109_seed%d.rds", SEED))), "train_years"),
@@ -30,22 +30,22 @@ swap <- function(src, pairs) {
   }
   src
 }
-for (e in parse("runners/run_f1109_list_bench_kept.R"))
+for (e in parse("shared/runners/run_f1109_list_bench_kept.R"))
   if (is.call(e) && identical(e[[1]], as.name("<-")) && as.character(e[[2]]) %in% c("KEPT_BLOCK", "KEPT_SWAPS")) eval(e)
 SW <- c(list(
   c("stopifnot(nrow(reg_model_data) == 231619L)", "stopifnot(nrow(reg_model_data) == 237557L)"),
   c('setwd("C:/Users/ericg/snap_qc")', sprintf('setwd("%s")', ROOT)),
-  c('cache = "methods/v270_cpi_benchmark/fy2022_cpi/cache"', sprintf('cache = "%s"', POOLS)),
+  c('cache = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache"', sprintf('cache = "%s"', POOLS)),
   c("expect_train = c(116060L, 10920L)", "expect_train = c(119310L, 11048L)"),   # f1109 FY2017-19 (EXPECT_F1109 fy2022)
   c('sprintf("bench_national_%d.rds", SEED)', 'sprintf("admitted_f1109_seed%d.rds", SEED)'),
   c("SEED <- 117; BUDGETS", sprintf("SEED <- %dL; BUDGETS", SEED)),
-  c('OUT_DIR <- "methods/reconstruction_income_piles"', sprintf('OUT_DIR <- "%s"', OUTD))),
+  c('OUT_DIR <- "research/methods/reconstruction_income_piles"', sprintf('OUT_DIR <- "%s"', OUTD))),
   KEPT_SWAPS,
   # SMOKE_FAST=1 (code test only): skip the national pool's pile tagging (about 25 minutes), as list_flags_y2y.R does
   if (identical(Sys.getenv("SMOKE_FAST"), "1")) list(c("natl <- pile_tag(natl, adf[tr_rows, , drop = FALSE], strata_tr_nat, pile_all[tr_rows], ie_all[tr_rows])",
     "natl$pile_i <- rep(FALSE, nrow(natl))   # SMOKE_FAST")) else list())
 if (identical(Sys.getenv("SMOKE_FAST"), "1")) stopifnot(nzchar(Sys.getenv("SMOKE_STATES")))
-src <- swap(paste(readLines("methods/reconstruction_income_piles/gate_removal_test.R", warn = FALSE), collapse = "\n"), SW)
+src <- swap(paste(readLines("research/methods/reconstruction_income_piles/gate_removal_test.R", warn = FALSE), collapse = "\n"), SW)
 head_src <- substr(src, 1, regexpr("## ---- per state", src, fixed = TRUE) - 1)
 Sys.setenv(SEL_WINDOW = "w1719")
 eval(parse(text = head_src), envir = globalenv())

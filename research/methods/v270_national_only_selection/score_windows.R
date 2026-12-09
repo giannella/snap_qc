@@ -1,8 +1,8 @@
 # National-only vs blended, per state and budget, re-scored from the cached
 # v2.7 benchmark pools (2026-10-06). No mining: both arms are walked from the
-# same seed-117 pools that methods/v270_cpi_benchmark/ mined on the final
+# same seed-117 pools that research/methods/v270_cpi_benchmark/ mined on the final
 # frame, with the benchmark's admission, artifact gates, fresh-share walk and
-# 5% / 10% budgets copied verbatim from methods/v250_benchmark_2024_utilrel_v2.R.
+# 5% / 10% budgets copied verbatim from research/methods/v250_benchmark_2024_utilrel_v2.R.
 # The question is whether a state's own data adds to the national pool, so
 # the arms differ in one component only: the blended arm walks the national
 # pool merged with the state's pool; the national-only arm walks the national
@@ -14,7 +14,7 @@
 # Built by construction to reproduce the benchmark: the blended arm on FY2024
 # (w2224) and on FY2022 (w1719) must equal the benchmark CSVs cell for cell,
 # and recomputed national train counts must equal the cached ones.
-#   SEL_WINDOW=w1719 "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/v270_national_only_selection/score_windows.R > sel_w1719.log 2>&1
+#   SEL_WINDOW=w1719 "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/v270_national_only_selection/score_windows.R > sel_w1719.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -23,14 +23,14 @@ WINDOW <- Sys.getenv("SEL_WINDOW")
 stopifnot(WINDOW %in% c("w2224", "w1719"))
 W <- switch(WINDOW,
   w2224 = list(train = c("2022", "2023"), test = "2024",
-               cache = "methods/v270_cpi_benchmark/fy2024_cpi/cache",
-               bench = "methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv",
+               cache = "research/methods/v270_cpi_benchmark/fy2024_cpi/cache",
+               bench = "research/methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv",
                bench_year = "2024", expect_train = c(76031L, 8397L)),
   w1719 = list(train = c("2017", "2018", "2019"), test = c("2022", "2023", "2024"),
-               cache = "methods/v270_cpi_benchmark/fy2022_cpi/cache",
-               bench = "methods/v270_cpi_benchmark/fy2022_cpi/v250_benchmark_2024.csv",
+               cache = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache",
+               bench = "research/methods/v270_cpi_benchmark/fy2022_cpi/v250_benchmark_2024.csv",
                bench_year = "2022", expect_train = c(116060L, 10920L)))
-OUT_DIR <- "methods/v270_national_only_selection"
+OUT_DIR <- "research/methods/v270_national_only_selection"
 SEED <- 117; BUDGETS <- c(0.05, 0.10); BUFFER_MULT <- 3; FRESH_MIN <- 0.50
 MM_TAG_SHARE <- 0.25; MM_POOL_MAX <- 0.02; MM_TOP40_MAX <- 1L; MM_TOP10_MAX <- 0L
 

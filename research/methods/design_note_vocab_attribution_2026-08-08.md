@@ -123,12 +123,12 @@ tomorrow.
 
 ## Mechanics
 
-Script `methods/vocab_attribution_v2.R` (adapted from
-`methods/seed_stability_v2.R`, the §31 machinery), runner
-`runners/run_vocab_attribution.R`. Mines checkpoint per arm × seed to
-`methods/vocab_attribution_v2/cache/` (gitignored .rds);
+Script `research/methods/vocab_attribution_v2.R` (adapted from
+`research/methods/seed_stability_v2.R`, the §31 machinery), runner
+`shared/runners/run_vocab_attribution.R`. Mines checkpoint per arm × seed to
+`research/methods/vocab_attribution_v2/cache/` (gitignored .rds);
 `RESUME_FROM_CHECKPOINT` supported. Heavy scoring through
 `reduce_flags_for_rules` (OOM hazard row). Outputs (CSVs) ->
-`methods/vocab_attribution_v2/`. No writes to `state_delivery_lists/`, no
+`research/methods/vocab_attribution_v2/`. No writes to `archive/state_delivery_lists/`, no
 CHANGELOG entry, no version bump. Estimated 6 mines x ~45-60 min + panel
 walks ≈ 7-8 h.

@@ -1,18 +1,18 @@
 # Runner: v2.7 NATIONAL-ONLY delivery lists (2026-09-24), the same four
-# chained steps as runners/run_national_only_build.R, pointed at the v2.7
-# national pool (methods/v270_candidate_lists/cache/national_pool_117.rds,
-# mined by runners/run_v270_build.R, which must have completed) and staged
-# in methods/v270_national_only_lists/. The state x budget selection is the
-# unchanged FY2024 three-arm rule (methods/threearm_2024/). Step 4 ships the
-# lists into state_delivery_lists/ and appends any newly characterized rules
+# chained steps as shared/runners/run_national_only_build.R, pointed at the v2.7
+# national pool (research/methods/v270_candidate_lists/cache/national_pool_117.rds,
+# mined by shared/runners/run_v270_build.R, which must have completed) and staged
+# in research/methods/v270_national_only_lists/. The state x budget selection is the
+# unchanged FY2024 three-arm rule (research/methods/threearm_2024/). Step 4 ships the
+# lists into archive/state_delivery_lists/ and appends any newly characterized rules
 # to the shipped characterization sheet. Nothing is committed.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v270_national_only_build.R > v270_national_only_build.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_national_only_build.R > v270_national_only_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
-STAGE <- "methods/v270_national_only_lists"
-Sys.setenv(NATL_POOL_CACHE = "methods/v270_candidate_lists/cache/national_pool_117.rds",
+STAGE <- "research/methods/v270_national_only_lists"
+Sys.setenv(NATL_POOL_CACHE = "research/methods/v270_candidate_lists/cache/national_pool_117.rds",
            NATL_OUT_DIR = STAGE,
-           NATL_FFP_SRC = "methods/v270_candidate_lists/frame_for_profiles.csv",
+           NATL_FFP_SRC = "research/methods/v270_candidate_lists/frame_for_profiles.csv",
            V250_UTIL_FEATURE = "utilities_sua")
 stopifnot(file.exists(Sys.getenv("NATL_POOL_CACHE")),
           file.exists(Sys.getenv("NATL_FFP_SRC")))
@@ -24,7 +24,7 @@ cat(sprintf("[%s] step 2: characterization sheet ...\n",
             format(Sys.time(), "%H:%M:%S")))
 Sys.setenv(V250_STAGE_DIR = normalizePath(STAGE),
            V250_LIST_GLOB = "national_delivery_*.csv")
-rc <- system2("python", c("methods/v250_characterize_lists.py"),
+rc <- system2("python", c("research/methods/v250_characterize_lists.py"),
               stdout = "", stderr = "")
 Sys.unsetenv(c("V250_STAGE_DIR", "V250_LIST_GLOB"))
 if (!identical(rc, 0L)) {
@@ -61,14 +61,14 @@ for (fn in lists) {
 cat(sprintf("[%s] step 3 done: %d lists joined\n",
             format(Sys.time(), "%H:%M:%S"), n_joined))
 
-## ---- step 4: ship into state_delivery_lists/ --------------------------------
+## ---- step 4: ship into archive/state_delivery_lists/ --------------------------------
 # the v2.6.0 national-only lists (83 files, v2.5.0 pool) are removed first so
 # a state x budget cell no longer selected does not linger as a stale file
-old <- Sys.glob("state_delivery_lists/national_delivery_*.csv")
+old <- Sys.glob("archive/state_delivery_lists/national_delivery_*.csv")
 invisible(file.remove(old))
 ship <- Sys.glob(file.path(STAGE, "national_delivery_*.csv"))
-stopifnot(all(file.copy(ship, "state_delivery_lists/", overwrite = TRUE)))
-full_fn <- "state_delivery_lists/rule_characterization.csv"
+stopifnot(all(file.copy(ship, "archive/state_delivery_lists/", overwrite = TRUE)))
+full_fn <- "archive/state_delivery_lists/rule_characterization.csv"
 full <- read.csv(full_fn, check.names = FALSE)
 new_prof <- prof[!paste(prof$hh, prof$rule) %in% paste(full$hh, full$rule), ,
                  drop = FALSE]
@@ -76,6 +76,6 @@ if (nrow(new_prof)) {
   stopifnot(identical(names(full), names(new_prof)))
   write.csv(bind_rows(full, new_prof), full_fn, row.names = FALSE)
 }
-cat(sprintf("[%s] step 4 done: %d old lists removed, %d lists shipped to state_delivery_lists/; %d new rules appended to rule_characterization.csv\n",
+cat(sprintf("[%s] step 4 done: %d old lists removed, %d lists shipped to archive/state_delivery_lists/; %d new rules appended to rule_characterization.csv\n",
             format(Sys.time(), "%H:%M:%S"), length(old), length(ship), nrow(new_prof)))
-cat("V2.7 NATIONAL-ONLY BUILD COMPLETE (shipped into state_delivery_lists/; not committed).\n")
+cat("V2.7 NATIONAL-ONLY BUILD COMPLETE (shipped into archive/state_delivery_lists/; not committed).\n")

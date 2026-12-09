@@ -7,7 +7,7 @@
 > plain-language takeaway for each section and links back here for the detail.
 
 Working notes for the presentation. Each section lists the supporting artifact
-files. Methods details live in `methods/design_drop_pre_architecture.md`. Sections
+files. Methods details live in `research/methods/design_drop_pre_architecture.md`. Sections
 1-13 are hold-out numbers (train 2022+2024, test 2023) unless noted; the
 deployment sections (14-16) train on 2022+2023 and test on 2024, a year that
 never influenced any design decision. Current deployment guidance lives in
@@ -122,16 +122,16 @@ we learned is recoverable. Each points to its numbered section.
   built for CT + 8 more states (custom_one_off/, gitignored).
 - **07-12**: Guidance refreshed (README, CLAUDE.md, this header); chart
   conventions settled (states alphabetical; every results CSV gets a figure
-  via methods/make_all_charts_v2.R); year-swap re-runs of the HH-strata
+  via research/methods/make_all_charts_v2.R); year-swap re-runs of the HH-strata
   study and the floor-definitions figure (this doc, #11 note when done).
   Deck-comment review round: floor-definitions replicated on 2024 (raw
   floors overpromise, LCB floors deliver 0.30 -> 0.336, 0.40 -> 0.475;
-  methods/floor_definitions_2024_figure.R); era change in donor lists
+  research/methods/floor_definitions_2024_figure.R); era change in donor lists
   quantified (top-5 lists keep ~2 of 5 members across eras); LCB entry
   bars tabulated (0.30 floor needs 7/10 at n=10, 41/100 at n=100);
   hardcoded-year axis labels fixed in the anyerror-vs-typed and strata
   figure scripts; mtry frontier chart added
-  (methods/visualize_mtry_frontier_v2.R).
+  (research/methods/visualize_mtry_frontier_v2.R).
 
 - **07-29**: Tested the munging script's row exclusions by relaxing them and
   rebuilding the frame (#24): rejected. The one consequential filter is
@@ -248,7 +248,7 @@ we learned is recoverable. Each points to its numbered section.
   DELETED 2026-08-11: its percentile arm used the frozen train-only
   construction, not the pooled-years design, so the comparison did not
   test his idea. Artifacts removed; surviving pieces: the joint-BH admission catch (its review record,
-  methods/state_remine_review_2026-08-09.md) and the per-size typed-mine
+  research/methods/state_remine_review_2026-08-09.md) and the per-size typed-mine
   caches. The replacement §37 - the as-built within-state pooled-years percentiles
   vs the per-size variables, exploratory, state scale - is queued.
 
@@ -274,7 +274,7 @@ we learned is recoverable. Each points to its numbered section.
   correctness package (BBCE regime flag for the recoded `cat_elig`,
   indicator canonicalization, Illinois fix) priced at zero run-to-run
   (#39). Production lists built on all of FY2022-24 with
-  characterization + audit columns; promoted to `state_delivery_lists/`
+  characterization + audit columns; promoted to `archive/state_delivery_lists/`
   as v2.5.0 on 2026-08-14.
 - **08-21**: Vocabulary-hygiene census (utilities / SMD / narrow
   intervals), then the interval-width decay diagnostic on two eras:
@@ -286,7 +286,7 @@ we learned is recoverable. Each points to its numbered section.
   studies (census + translation test) retargeted the planned utilities
   encoding to the state-year MODE; the mode-anchored variant mine
   launched overnight (design note in
-  methods/v250_benchmark_2024_utilrel/).
+  research/methods/v250_benchmark_2024_utilrel/).
 - **09-24 to 10-06**: The v2.7 CPI frame measured (#41): the CPI step
   alone (final frame against the same code with CPI switched off) and the
   three frame refinements, at three seeds, one year and three years ahead.
@@ -330,7 +330,7 @@ we learned is recoverable. Each points to its numbered section.
   two windows and two workloads; no workload clears the +0.05 bar; not
   shipped. Same day, `additional_data/eval_benchmark_f1109.rds` puts the
   kept-case rule and the error labels in one file, with a scorer that
-  reproduces the §51 and §52 tables exactly (`methods/eval_benchmark/`).
+  reproduces the §51 and §52 tables exactly (`research/methods/eval_benchmark/`).
 - **11-12 to 11-14**: Other learners and changes to model B's structure on
   B's three tests (#54): LightGBM, CatBoost, BART, EBM, TabNet and a
   re-tuned xgboost are within two standard errors of B on the national
@@ -344,7 +344,7 @@ we learned is recoverable. Each points to its numbered section.
 
 Charting/documentation conventions (2026-07-12): state-by-state charts list
 states alphabetically; every benchmark CSV has a visualize_*_v2.R script
-registered in methods/make_all_charts_v2.R so figures regenerate in one
+registered in research/methods/make_all_charts_v2.R so figures regenerate in one
 command; findings sections carry explicit supersession notes rather than
 silent rewrites.
 
@@ -375,7 +375,7 @@ instead of the point estimate. At matched deployed precision (~0.20), LCB
 selection catches 12.8% of all errors vs 8.2% for absolute thresholds: strictly
 better ranking, and trained precision became roughly calibrated to test precision.
 
-*Artifacts: methods/compare_models_by_HHsize_vs_pooled/ (rawstat_ vs unprefixed runs).*
+*Artifacts: research/methods/compare_models_by_HHsize_vs_pooled/ (rawstat_ vs unprefixed runs).*
 
 **Calibration of floor definitions (2026-07-07, rebuilt frame, unearned rules):**
 sweeping floors on raw trained precision overpromises even AFTER the LCB gate
@@ -385,8 +385,8 @@ highest raw values among survivors still belong disproportionately to
 luck-inflated estimates). Floors on the LCB itself underpromise: an LCB floor
 of 0.30 delivers 0.381, 0.40 delivers 0.509. The LCB is therefore the only
 menu axis whose number reads "at least this". Side-by-side figure:
-`presentation_figures/floor_definitions_educational.png`
-(`methods/educational_floor_definitions_figure.R`).
+`research/presentations/presentation_figures/floor_definitions_educational.png`
+(`research/methods/educational_floor_definitions_figure.R`).
 
 ## 2. Results of dropping {pre} r package in favor of rolling our own
 
@@ -423,10 +423,10 @@ pre() could not run:
   vocabulary complementarity again. So pre's CART engine was competitive but
   not its pipeline's problem; the engines add ~+1pp precision / +7pp dollar
   recall, while stringent filtering and any-error scoring supply the larger gains.
-  *Artifacts: methods/compare_engines_v2/ (engine_ and combo_ sweeps + summaries).*
+  *Artifacts: research/methods/compare_engines_v2/ (engine_ and combo_ sweeps + summaries).*
 
-*Artifacts: rule_mining_helpers.R, methods/test_rule_mining_helpers.R,
-methods/design_drop_pre_architecture.md.*
+*Artifacts: rule_mining_helpers.R, research/methods/test_rule_mining_helpers.R,
+research/methods/design_drop_pre_architecture.md.*
 
 ## 3. Typed frames vs one any-error model (head-to-head)
 
@@ -482,10 +482,10 @@ and selection:
   ordering and the magnitudes on a disjoint test year: at the 0.30 floor,
   typed 26.9% -> combined 35.6% recall (+8.7pp vs +6.3pp in the original); at
   0.20, +4.7pp (vs +4.1pp); matched-recall deltas again within the noise band.
-  Artifacts: methods/compare_anyerror_vs_typed_v2/yearswap_train2223_test24/.
+  Artifacts: research/methods/compare_anyerror_vs_typed_v2/yearswap_train2223_test24/.
 - Robust to ensemble size (300/500 vs 1000/2500 trees: same ordering).
 
-*Artifacts: methods/compare_anyerror_vs_typed_v2/ (dollar- and counts-basis plots,
+*Artifacts: research/methods/compare_anyerror_vs_typed_v2/ (dollar- and counts-basis plots,
 sweep + summary CSVs; small-ensemble run preserved as xgb300rf500_).*
 
 ## 4. Engine tuning: what matters and what doesn't
@@ -528,7 +528,7 @@ precision at matched dollar recall):
   (shortlist size) and frontier quality often DISAGREE: e.g. subsample 0.75
   gives more rules but a worse frontier.
 
-*Artifacts: methods/parameter_tuning_v2/v2_tuning_{ranger,xgboost}.png, summary CSVs,
+*Artifacts: research/methods/parameter_tuning_v2/v2_tuning_{ranger,xgboost}.png, summary CSVs,
 v2_subsample_fine.*
 
 ## 5. "Mine big, filter stringently": the flexible LCB
@@ -561,7 +561,7 @@ Production recipe adopted: xgb 1000 rounds / eta .02 / subsample .20, ranger
 under small ensembles at 90%), with better median hold-out quality per frame
 (e.g. other_error 0.25 vs 0.197; unearned 896 rules at 0.314).
 
-*Artifacts: methods/parameter_tuning_v2/v2_lcbz_sweep.png + v2_lcbz_summary.csv;
+*Artifacts: research/methods/parameter_tuning_v2/v2_lcbz_sweep.png + v2_lcbz_summary.csv;
 inclusion_rules_by_hh_size_v2/ (run1_small_ensembles_z90/ preserved).*
 
 ## 6. Frame-relative vs deployed (any-error) performance
@@ -622,7 +622,7 @@ themselves:
 - The real gap is non-elderly working households (earned-income volatility).
   This could lack of signal issue, but also is an area I'm continuing to explore. 
 
-*Artifacts: methods/check_esap_coverage_v2.R (rerun anytime).*
+*Artifacts: research/methods/check_esap_coverage_v2.R (rerun anytime).*
 
 ## 9. States: a clean two-regime deployment rule
 
@@ -719,7 +719,7 @@ it collapses to a handful of rules (LA and WA: 8 rules each). IMPORTANT
 CAVEAT: the 2023 test year sits BETWEEN the training years. Temporal
 interpolation flatters all options and own-mining most; the year-split
 extrapolation checks (below) are the forward-deployment expectation.
-Artifacts: methods/compare_state_options_v2/.
+Artifacts: research/methods/compare_state_options_v2/.
 
 **Same-era NEIGHBOR TRANSFER, the thin-state recipe (2026-07-06, Louisiana):**
 train on the state's fire-rate-similar neighbors (cosine on sqrt rule fire
@@ -733,7 +733,7 @@ choice, is load-bearing. FY25 adds temporal drift on top, so quote below-0.18
 expectations. Deliverable rule: hand the state the full neighbor-trained list
 ranked by NEIGHBOR-train precision (selecting "rules that held in the state's
 test" would be a fresh winner's curse).
-Artifacts: methods/state_similarity_v2/ (repo) + custom_one_off/louisiana/.
+Artifacts: research/methods/state_similarity_v2/ (repo) + custom_one_off/louisiana/.
 
 **Single-state MINING (2026-07-06, one state, year-split validated):** when
 national rules cover too little of a state's error mix, mining directly on
@@ -781,16 +781,16 @@ INELIGIBLE CASES, which the public file excludes entirely and which are
 AR/MO/UT ~53%. **Guidance: states below ~60% visibility should treat
 national/public rules as a supplement and run the mining pipeline on internal
 data, which contains their ineligible determinations.** Artifacts:
-methods/state_error_accounting/ (per-state-year raw error counts, FYWGT-weighted
+research/methods/state_error_accounting/ (per-state-year raw error counts, FYWGT-weighted
 error dollars, exclusions; visibility_by_state_2022_2024.csv).
 
 Rule-content changes from data revisions are tracked with
-methods/compare_rule_sets_v2.R (exact / threshold-shifted / coverage-overlap /
+research/methods/compare_rule_sets_v2.R (exact / threshold-shifted / coverage-overlap /
 dropped / new classification, plus a check of where new rules' catches
 concentrate). The measured effects of the 2026-07-07 rebuild on the mined
 rules (~3x inventory, old set 93% preserved, higher LCB-floor reach, and the
 finding that the new rules are NOT multi-element specialists) are documented
-in `methods/effects_of_munging_options.md`.
+in `research/methods/effects_of_munging_options.md`.
 
 ## 11. Household-size stratification: split, but split coarsely
 
@@ -822,8 +822,8 @@ The 3-way split still wins where it matters operationally: **reach** (54.8% vs
 809 rules: per-stratum filtering gives rules the within-size support to
 clear the stiff bound). The 5-way split loses either way. 
 
-*Artifacts: methods/compare_models_by_HHsize_vs_pooled/strata_earn_inc_scheme_summary.csv
-(pre-era); methods/compare_hh_strata_v2/ (v2 confirmation).*
+*Artifacts: research/methods/compare_models_by_HHsize_vs_pooled/strata_earn_inc_scheme_summary.csv
+(pre-era); research/methods/compare_hh_strata_v2/ (v2 confirmation).*
 
 **Year-swap re-test (2026-07-13, train 2022+2023, test 2024, PARTIAL
 replication):** the 2023 verdict "pooling matches the split's precision"
@@ -833,8 +833,8 @@ matched recall (0.302 vs 0.262 pooled) while pooling wins reach at the
 the coarse split never loses, so it stays the default. NOT replicated:
 "5-way is worse". On 2024 the 5-way ties the 3-way (0.304 vs 0.302) at
 ~1.6x the compute; the claim softens to "no better, costlier."
-*Artifacts: methods/compare_hh_strata_v2/yearswap_train2223_test24/
-(strata_summary.csv, strata_sweeps.png; methods/run_strata_yearswap.R).*
+*Artifacts: research/methods/compare_hh_strata_v2/yearswap_train2223_test24/
+(strata_summary.csv, strata_sweeps.png; research/methods/run_strata_yearswap.R).*
 
 ## 12. Cross-state transfer vs like-for-like national baselines (2026-07-09)
 
@@ -903,10 +903,10 @@ to the as-is-vs-LOO gap; at moderate budgets (~10%), similarity-picked
 donor pools (fire or NB) are competitive with any national option and are
 the right choice where a state's own data must stay out of training.
 
-*Artifacts: methods/state_similarity_v2/transfer_benchmark/ (benchmark +
-budgeted_menu_results.csv); methods/state_similarity_v2/similarity_*_2022_2024.csv
-and _2017_2019.csv; methods/state_nb_similarity_v2.R; methods/neighbor_transfer_benchmark_v2.R;
-methods/budgeted_transfer_menu_v2.R; overnight_nb_loo_run.log.*
+*Artifacts: research/methods/state_similarity_v2/transfer_benchmark/ (benchmark +
+budgeted_menu_results.csv); research/methods/state_similarity_v2/similarity_*_2022_2024.csv
+and _2017_2019.csv; research/methods/state_nb_similarity_v2.R; research/methods/neighbor_transfer_benchmark_v2.R;
+research/methods/budgeted_transfer_menu_v2.R; overnight_nb_loo_run.log.*
 
 ## 13. Pre-registered year-swap replication of the model-selection studies (2026-07-09)
 
@@ -920,11 +920,11 @@ methods/budgeted_transfer_menu_v2.R; overnight_nb_loo_run.log.*
 Every model-selection decision (engines, subsample, filter stringency,
 ensemble size) had been judged on the same held-out year, 2023, a year that
 sits BETWEEN the training years, so the selection procedure itself risked
-being tuned to one interpolated year (methods/pipeline_critique_2026-07-09.md, V2).
+being tuned to one interpolated year (research/methods/pipeline_critique_2026-07-09.md, V2).
 Guard: the four decisive selection claims were re-run with the year roles
 swapped (train 2022+2023, test 2024, a year that never influenced any
 design decision) with expectations and falsification criteria WRITTEN DOWN
-BEFORE the run (`methods/yearswap_preregistration_2026-07-09.md`). Levels were
+BEFORE the run (`research/methods/yearswap_preregistration_2026-07-09.md`). Levels were
 expected to shift (rebuilt frame, different year); orderings and margins
 were what the original decisions rested on, so orderings and margins were
 what was pre-registered.
@@ -976,10 +976,10 @@ retraction (Claim 2): evidence the selection methodology was not
 2023-luck, and that the pre-registration has teeth. No production setting
 changes.
 
-*Artifacts: methods/yearswap_preregistration_2026-07-09.md (predictions + results);
-methods/compare_engines_v2/yearswap_train2223_test24/;
-methods/parameter_tuning_v2/yearswap_train2223_test24/;
-methods/run_selection_yearswap.R.*
+*Artifacts: research/methods/yearswap_preregistration_2026-07-09.md (predictions + results);
+research/methods/compare_engines_v2/yearswap_train2223_test24/;
+research/methods/parameter_tuning_v2/yearswap_train2223_test24/;
+research/methods/run_selection_yearswap.R.*
 
 ## 14. Time-shifted deployment benchmark: own-state vs NB transfer vs national on 2024 (2026-07-10)
 
@@ -995,7 +995,7 @@ methods/run_selection_yearswap.R.*
 
 Section 12's transfer benchmark scored every pool on the same era it was
 mined from, so its verdicts could lean on same-era correlation
-(methods/pipeline_critique_2026-07-09.md, V6). Guard: the three deployable
+(research/methods/pipeline_critique_2026-07-09.md, V6). Guard: the three deployable
 options were re-run as a state would actually face them: rules mined on
 2022+2023 only, scored on the target state's 2024 cases only, budgets
 filled in descending train-LCB order. Approaches: the target's OWN 2022-23
@@ -1056,11 +1056,11 @@ more tailored pool than the national list. The own_state rows double as
 the per-state own-data appendix table.
 
 *Artifacts:
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/deployment_menu_train2223_test24.csv;
-methods/deployment_benchmark_train2223_test24.R;
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/deployment_benchmark_run.log;
-methods/state_similarity_v2/similarity_nb_2022_2023.csv;
-charts: methods/visualize_deployment_own_vs_national_v2.R ->
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/deployment_menu_train2223_test24.csv;
+research/methods/deployment_benchmark_train2223_test24.R;
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/deployment_benchmark_run.log;
+research/methods/state_similarity_v2/similarity_nb_2022_2023.csv;
+charts: research/methods/visualize_deployment_own_vs_national_v2.R ->
 deploy_national_dotplot_budget05/10.png,
 deploy_own_vs_national_budget05/10.png.*
 
@@ -1111,12 +1111,12 @@ public files see only 43-91% of error cases (section 10), and this
 experiment validates one year ahead only.
 
 *Artifacts:
-methods/frozen_list_experiment_v2.R ->
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/frozen_list_results.csv
+research/methods/frozen_list_experiment_v2.R ->
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/frozen_list_results.csv
 + frozen_lists/frozen_list_<state>.csv (the handable lists);
-methods/contributing_rule_overlap_v2.R -> contributing_rules_by_state.csv,
+research/methods/contributing_rule_overlap_v2.R -> contributing_rules_by_state.csv,
 contributing_overlap_jaccard_budget10.csv, contributing_overlap_summary.csv;
-methods/count_contributing_rules_v2.R -> contributing_rules_summary.csv.*
+research/methods/count_contributing_rules_v2.R -> contributing_rules_summary.csv.*
 
 ## 16. Blending state and national rules on one confidence scale (2026-07-10)
 
@@ -1165,8 +1165,8 @@ this is the only arbiter that settles it. New Jersey's public files show 43% of
 its error cases (section 10), so the public data cannot establish which
 option truly performs better there; the state's internal check decides.
 
-*Artifacts: methods/blended_frozen_lists_v2.R ->
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/blended_frozen_results.csv;
+*Artifacts: research/methods/blended_frozen_lists_v2.R ->
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/blended_frozen_results.csv;
 blended_frozen_run.log (same folder); comparison inputs:
 frozen_list_results.csv, frozen_own_list_results.csv.*
 
@@ -1203,10 +1203,10 @@ a noisy statistic, the enlarged pool's extra small-support, high-raw-
 precision candidates displace genuinely precise rules at the top. Ten five-frame lists
 were briefly published (2.1.x) and replaced in v2.2.0.
 
-*Artifacts: methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+*Artifacts: research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 blended_frozen_results_5frames.csv, stringency_vocabulary_sweep.csv,
 neardup_collapse_sweep.csv (incl. the autopsy columns);
-methods/design_selection_layers_v3.md.*
+research/methods/design_selection_layers_v3.md.*
 
 ## 18. Shrinkage (empirical-Bayes) ranking: refuted on two eras (2026-07-16/17)
 
@@ -1229,9 +1229,9 @@ fill is a tail decision; posterior-mean ordering floods the top with large-
 support, mildly-above-average rules, while quantile-type statistics
 penalize exactly the noise that concentrates there.
 
-*Artifacts: methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+*Artifacts: research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 estimation_admission_sweep.csv;
-methods/state_similarity_v2/era_validation_train1718_test19/
+research/methods/state_similarity_v2/era_validation_train1718_test19/
 era_validation_results.csv (ordering comparison, famEB arm).*
 
 ## 19. Which rules to keep: a false-discovery-rate test plus a minimum-support floor (2026-07-16/17)
@@ -1272,11 +1272,11 @@ involved. Caveat: the first FDR audition (estimation_admission_sweep.csv) was
 invalid because it applied BH on already-filtered pools, a no-op; only the
 raw-vocabulary runs test this filtering.
 
-*Artifacts: methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+*Artifacts: research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 fdr_admission_audition.csv;
-methods/state_similarity_v2/era_validation_train1718_test19/
+research/methods/state_similarity_v2/era_validation_train1718_test19/
 era_validation_results.csv (admission comparison);
-methods/fdr_raw_vocabulary_mine_v2.R (raw caches regenerable, gitignored).*
+research/methods/fdr_raw_vocabulary_mine_v2.R (raw caches regenerable, gitignored).*
 
 ## 20. Ordering stringency: z = 2.326 vindicated across eras; the 2024 bump did not replicate (2026-07-17)
 
@@ -1294,10 +1294,10 @@ formula z(N) = qnorm(1 - 0.01 * 48429 / N) landed within 1pp of the best
 fixed z at both budgets (E3), i.e. safe parity, no gain. Conclusion:
 z = 2.326 stays; the "under-stringent" hint was era noise.
 
-*Artifacts: methods/state_similarity_v2/era_validation_train1718_test19/
+*Artifacts: research/methods/state_similarity_v2/era_validation_train1718_test19/
 era_validation_results.csv (ordering comparison);
-methods/preregistration_era_validation_2026-07.md (E2, E3);
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+research/methods/preregistration_era_validation_2026-07.md (E2, E3);
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 stringency_vocabulary_sweep.csv (the 2024 side).*
 
 ## 21. Dollar-yield ranking: direction consistent, magnitude era-unstable; not adopted (2026-07-16/17)
@@ -1324,10 +1324,10 @@ variant (dpflb) beat the baseline on BOTH metrics at 10% on 2024 (0.278 /
 direction. A structure-anchored dollar statistic (size credited only as
 far as flagged cases' benefit levels justify) is the untested follow-up.
 
-*Artifacts: methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+*Artifacts: research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 dollaryield_audition.csv, dollar_persistence.csv (regenerable, gitignored;
-methods/dollar_persistence_check_v2.R);
-methods/state_similarity_v2/era_validation_train1718_test19/
+research/methods/dollar_persistence_check_v2.R);
+research/methods/state_similarity_v2/era_validation_train1718_test19/
 era_validation_results.csv (dollar comparison).*
 
 ## 22. The winner's curse at the top, demonstrated directly (2026-07-17)
@@ -1352,9 +1352,9 @@ because it confounded selection-free ordering with a half-sized mining
 vocabulary; this equal-footing rerun is the diagnosis required by the
 pre-registration's own decision rule.
 
-*Artifacts: methods/state_similarity_v2/era_validation_train1718_test19/
+*Artifacts: research/methods/state_similarity_v2/era_validation_train1718_test19/
 era_xfit_diagnosis.csv, era_validation_results.csv (xfit comparison);
-methods/era_xfit_mine_v2.R, methods/era_xfit_diagnosis_v2.R.*
+research/methods/era_xfit_mine_v2.R, research/methods/era_xfit_diagnosis_v2.R.*
 
 ## 23. Exclusion rules: cutting a review pile safely
 
@@ -1404,7 +1404,7 @@ EXCL_find_exclusion_rules_by_hh_size_v2.R.*
 > errors exactly, year by year.
 
 The modelling frame `reg_model_data.rds` is built by
-`1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R`, which
+`shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R`, which
 drops rows in four places. The question asked here was whether any of that is
 costing us usable data. Method: re-run the munging script with the exclusions
 relaxed, write the result to a separate file, and compare. The script itself was
@@ -1509,7 +1509,7 @@ reading of this number as evidence of failure was wrong; the residual is what
 separates the groups.
 
 **Exclusion 4 removes FY2021 and nothing else.** Measured by running the pipeline
-only as far as that filter (`methods/measure_benmax_filter.R`), with exclusions 1
+only as far as that filter (`research/methods/measure_benmax_filter.R`), with exclusions 1
 and 3 relaxed so all seven years reach it: 315,410 rows arrive, the filter drops
 9,456 of them (3.0%), carrying 1,683 errors (3.8% of the 43,785 errors present).
 Every one of those 9,456 rows is FY2021, which is 100% of that year, and the filter
@@ -1556,11 +1556,11 @@ FY2020/FY2021 decision is a judgement about data quality and state practice, not
 measurement, and this entry does not test it. Exclusion 2 was reasoned about rather
 than measured.
 
-*Artifacts: `methods/munging_exclusion_check/` (`rebuild_run.log`,
+*Artifacts: `research/methods/munging_exclusion_check/` (`rebuild_run.log`,
 `frame_comparison.log`, `benmax_filter.log`, `verification.log`). Regenerating
-scripts: `methods/test_munging_exclusions_minimal.R` (the ~10-minute rebuild;
+scripts: `research/methods/test_munging_exclusions_minimal.R` (the ~10-minute rebuild;
 writes `reg_model_data_minexcl.rds`, ~60 MB, not committed),
-`methods/measure_benmax_filter.R`, `methods/verify_munging_exclusions.R`
+`research/methods/measure_benmax_filter.R`, `research/methods/verify_munging_exclusions.R`
 (re-derives every number above from the two frames in seconds).*
 
 ## 25. Admission stringency: tightening the false-discovery rate from 10% to 5% changes nothing (2026-08-03)
@@ -1718,7 +1718,7 @@ reported here.
   workload equals the review budget by construction (median 0.0493 at the 5% budget,
   0.0994 at the 10%). That is what makes the arms comparable to each other, and it is
   also why these precision numbers are NOT comparable to the frozen-list scorecard in
-  `methods/anyerror_blended_holdout_2024/`, where a list filled on FY2022-2023 is
+  `research/methods/anyerror_blended_holdout_2024/`, where a list filled on FY2022-2023 is
   scored on FY2024 without refilling and carries a median 0.855 of its budgeted
   workload at the 5% budget. Fill ratios from the two designs measure different
   quantities and must not be quoted against each other.
@@ -1762,15 +1762,15 @@ higher support floors that cost precision there, but the two differ: a floor rem
 rules from the pool and forces the fill deeper, whereas z only reorders and can still
 deploy a thin rule when nothing better competes.
 
-*Regenerating script: `methods/multiplicity_denominator_probe_v2.R` (reads the cached
+*Regenerating script: `research/methods/multiplicity_denominator_probe_v2.R` (reads the cached
 raw vocabulary, no mining, runs in seconds).*
 
 *Artifacts:
-`methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr05f_audition.csv`
+`research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr05f_audition.csv`
 (72 rows: 18 states x 2 budgets x 2 arms). The console log is written beside it as
 `fdr05f_audition_run.log` but is not tracked, since the repo ignores `*.log`.
-Regenerating script: `methods/fdr_admission_alpha05_v2.R` (runner:
-`runners/run_fdr_admission_alpha05.R`), which is `methods/fdr_admission_audition_v2.R`
+Regenerating script: `research/methods/fdr_admission_alpha05_v2.R` (runner:
+`shared/runners/run_fdr_admission_alpha05.R`), which is `research/methods/fdr_admission_audition_v2.R`
 with `adm_fdr05f <- adm_fdr05 & r$n >= 30` added and `ARMS <- c("fdr10f", "fdr05f")`;
 it mines nothing and reads the cached raw vocabularies in
 `.../fdr_raw_vocab/`. Prior arms (prod, fdr10, fdr05, fdr10f):
@@ -1912,10 +1912,10 @@ and it is exactly the pool where raising the floor hurt most.
   here rules out a small improvement from a value between 30 and 66.
 
 *Artifacts:
-`methods/state_similarity_v2/transfer_benchmark_train2223_test24/support_floor_shape_audition.csv`
+`research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/support_floor_shape_audition.csv`
 (252 rows: 18 states x 2 budgets x 7 arms). Regenerating script:
-`methods/support_floor_shape_v2.R` (runner: `runners/run_support_floor_shape.R`), which
-is `methods/fdr_admission_audition_v2.R` with the seven floor arms substituted for the
+`research/methods/support_floor_shape_v2.R` (runner: `shared/runners/run_support_floor_shape.R`), which
+is `research/methods/fdr_admission_audition_v2.R` with the seven floor arms substituted for the
 admission arms; it mines nothing and reads the cached raw vocabularies in
 `.../fdr_raw_vocab/`. The f30 arm is the shipped admission and reproduces the fdr10f
 figures recorded in section 25.*
@@ -2039,7 +2039,7 @@ resting on the rank counting.
 **On the 49 delivered lists.** The real fill was re-run for every state at both review
 budgets, restricted to the top 20,000 rules by the ranking statistic, and the result
 compared rule for rule and role for role against the committed CSV in
-`state_delivery_lists/`.
+`archive/state_delivery_lists/`.
 
 | | result |
 |---|---|
@@ -2081,11 +2081,11 @@ larger buffer multiple, or a pool whose top-ranked rules are much narrower, whic
 the slack certificate is evaluated at run time and a positive value triggers an
 unpruned re-run rather than a warning that can be ignored.
 
-*Artifacts: `methods/anyerror_blended_holdout_2024/certified_fill_check.csv` (98 rows:
+*Artifacts: `research/methods/anyerror_blended_holdout_2024/certified_fill_check.csv` (98 rows:
 pool size, window, core and buffer counts, slack, and whether the rebuild matched the
-shipped list). Regenerating script: `methods/certified_fill_check_v2.R` (runner:
-`runners/run_certified_fill_check.R`), about 15 minutes, no mining. The research-pool
-comparison is `methods/crossfit_ranking_v2.R` run before and after the change; the
+shipped list). Regenerating script: `research/methods/certified_fill_check_v2.R` (runner:
+`shared/runners/run_certified_fill_check.R`), about 15 minutes, no mining. The research-pool
+comparison is `research/methods/crossfit_ranking_v2.R` run before and after the change; the
 unpruned figures come from the 2026-08-03 overnight log.*
 
 ### Addendum (2026-08-05): the certificate over the completed cross-fit study
@@ -2105,13 +2105,13 @@ than 20,000 rules, and we know it rather than assume it. The baseline arm, which
 the shipped full-data vocabulary, ran on pools with a median of 54,260 rules and a
 maximum of 59,477, also fully truncated and also slack zero.
 
-*Artifacts: `methods/state_similarity_v2/crossfit_ranking_train2223_test24/crossfit_ranking.csv`
-(252 rows, `slack` column). Regenerating script: `methods/crossfit_ranking_v2.R` via
-`runners/run_crossfit_ranking.R`, about 2.5 hours when the national mines are cached.*
+*Artifacts: `research/methods/state_similarity_v2/crossfit_ranking_train2223_test24/crossfit_ranking.csv`
+(252 rows, `slack` column). Regenerating script: `research/methods/crossfit_ranking_v2.R` via
+`shared/runners/run_crossfit_ranking.R`, about 2.5 hours when the national mines are cached.*
 
-*Artifacts: `methods/anyerror_blended_holdout_2024/fill_scan_depth.csv` (one row per
+*Artifacts: `research/methods/anyerror_blended_holdout_2024/fill_scan_depth.csv` (one row per
 state and budget: pool size, rules delivered, rank reached for core and for core plus
-buffer, rule width). Regenerating script: `methods/fill_scan_depth_v2.R`, which reads
+buffer, rule width). Regenerating script: `research/methods/fill_scan_depth_v2.R`, which reads
 the delivered lists and the pool caches, evaluates no rules and runs in about a minute.
 The timing figures come from `crossfit_ranking.log`.*
 
@@ -2227,11 +2227,11 @@ the mining vocabulary and requires a full re-mine. Whether smoothing
 `unc_rawben_rel_max` to exactly 1 is the right fix is also open, and it would be a
 change to the reconstruction rather than to the pipeline.
 
-*Artifacts: `methods/at_max_benefit_diagnostic/` (README.md with the full tables,
+*Artifacts: `research/methods/at_max_benefit_diagnostic/` (README.md with the full tables,
 `rule_classification.csv` for all 19,316 instances, `affected_rule_eval.csv` for the
 2,028 distinct exposed rules, `delivered_footprint.csv` per state and budget,
 `ben_examples.csv`, `summary.json`). Regenerated by
-`python runners/run_at_max_benefit_diagnostic.py`.*
+`python shared/runners/run_at_max_benefit_diagnostic.py`.*
 
 ## 29. Characterizing what each delivered rule finds, so a state can choose its own rules (2026-08-04)
 
@@ -2491,10 +2491,10 @@ records the evidence a QC reviewer needed to substantiate a finding after the fa
 which is QC's evidentiary burden rather than what a caseworker could resolve from the
 file.
 
-*Artifacts: [`methods/rule_error_profiles/`](https://github.com/giannella/snap_qc/tree/main/methods/rule_error_profiles) (README.md with the full tables,
+*Artifacts: [`research/methods/rule_error_profiles/`](https://github.com/giannella/snap_qc/tree/main/research/methods/rule_error_profiles) (README.md with the full tables,
 `rule_characterization.csv` as the shippable sheet, `rule_profiles.csv` per era,
 `deployed_rules.csv`, `stage1_checks.csv`, `characterization.md`). Regenerated by
-`python runners/run_rule_error_profiles.py`.*
+`python shared/runners/run_rule_error_profiles.py`.*
 
 ## 30. Out-of-fold ordering does not reproduce at deliverable scale, and how much the mining draw decides (2026-08-05)
 
@@ -2515,7 +2515,7 @@ file.
 > single mine accounts for much of the churn seen here, with the data half and the
 > data volume sharing the remainder in a split this pair of studies cannot separate.
 
-Pre-registered in `methods/preregistration_national_only_xfit_2026-08-05.md` before
+Pre-registered in `research/methods/preregistration_national_only_xfit_2026-08-05.md` before
 any result existed, including both bars and the decision rules.
 
 ### Why national-only
@@ -2633,22 +2633,22 @@ stays shelved. No pipeline change.
 Every number above was re-derived from the artifacts on 2026-08-05 before this
 section was recorded. Notes a reader needs to reproduce them:
 
-- The ordering table reads `methods/national_only_xfit/national_only_xfit.csv`
+- The ordering table reads `research/methods/national_only_xfit/national_only_xfit.csv`
   (49 states x 5 partitions x 2 budgets x 2 admission variants; written by
-  `methods/national_only_xfit_v2.R`, runner `runners/run_national_only_xfit.R`).
+  `research/methods/national_only_xfit_v2.R`, runner `shared/runners/run_national_only_xfit.R`).
   Its `precision` column is rounded to 4 decimals, so within-state mean
   differences carry float residue; the better/worse counts treat |diff| under
   1e-12 as ties. Under common admission both arms share `n_admitted` by
   construction; the 41,443 vs 37,335 admission contrast comes from the
   own-admission rows.
 - The case-overlap table reads
-  `methods/national_only_xfit/partition_case_overlap.csv` (10 states; written
-  by `methods/partition_case_overlap_v2.R`). The chance baseline is f/(2-f)
+  `research/methods/national_only_xfit/partition_case_overlap.csv` (10 states; written
+  by `research/methods/partition_case_overlap_v2.R`). The chance baseline is f/(2-f)
   with f the median errors-caught share per state; it reproduces as
   0.0630 / 0.1261.
 - The signature numbers are logged in
-  `methods/national_only_xfit/partition_signature_overlap.txt` (regenerated
-  2026-08-05 by `methods/partition_signature_overlap_v2.R` against the cached
+  `research/methods/national_only_xfit/partition_signature_overlap.txt` (regenerated
+  2026-08-05 by `research/methods/partition_signature_overlap_v2.R` against the cached
   mines). "Zero signatures common to all five" holds for the out-of-fold
   ranking's top 100; the self-scored top 100 has one. The whole-pool 72.9%
   figure is 486,799 of 667,714 signatures present in all five partitions,
@@ -2662,8 +2662,8 @@ section was recorded. Notes a reader needs to reproduce them:
   self-scored admission at all, consistent with the halved-pool collapse.
 - All rows carry `slack` = 0 with `n_scanned` = 20,000, the section 27
   capacity certificate.
-- Cached mines: `methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines`
-  (gitignored; regenerated by `methods/crossfit_ranking_v2.R`).
+- Cached mines: `research/methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines`
+  (gitignored; regenerated by `research/methods/crossfit_ranking_v2.R`).
 
 ## 31. Seed stability: the deep pool covers the same errors; the top of the ranking does not (2026-08-05)
 
@@ -2773,15 +2773,15 @@ at-max-benefit feature question before the next delivery-list build.
   study only establishes that deep coverage is seed-stable, which is the
   necessary condition.
 
-**Artifacts.** `methods/seed_stability_v2/seed_stability_*.csv` (473d304),
-driver `methods/seed_stability_v2.R`, runner `runners/run_seed_stability.R`
+**Artifacts.** `research/methods/seed_stability_v2/seed_stability_*.csv` (473d304),
+driver `research/methods/seed_stability_v2.R`, runner `shared/runners/run_seed_stability.R`
 (f30ac9c), log `seed_stability_run.log` (untracked), caches in
-`methods/seed_stability_v2/cache/` (gitignored). Review record in commit
+`research/methods/seed_stability_v2/cache/` (gitignored). Review record in commit
 f30ac9c's message.
 
 ### Run record
 
-Pre-registered in `methods/preregistration_seed_stability_2026-08-05.md`
+Pre-registered in `research/methods/preregistration_seed_stability_2026-08-05.md`
 (approved before implementation; both bars, the five-seed extension rule, and
 the expected outcome written down in advance). Implemented under the
 principal-data-scientist skill and reviewed pre-launch by a fresh
@@ -2794,7 +2794,7 @@ detached at high priority, log `seed_stability_run.log` (untracked). The
 seed-A determinism anchor passed both parts before any mining time was spent,
 and the budget readout produced zero slack warnings (the section 27
 certificate held). Every number in this section re-derives from
-`methods/seed_stability_v2/seed_stability_*.csv`; the run configuration is in
+`research/methods/seed_stability_v2/seed_stability_*.csv`; the run configuration is in
 `seed_stability_run_info.csv`. Implementation commit f30ac9c (which carries
 the review record), results commit 473d304.
 
@@ -2882,7 +2882,7 @@ section). A pairwise diagnostic on existing artifacts precedes any arm.
 
 ### Run record and verification
 
-Script `methods/marginal_precision_diagnostic_v2.R` (post-processing only, no
+Script `research/methods/marginal_precision_diagnostic_v2.R` (post-processing only, no
 mining; full run 0.9 minutes). Per the routing rule it was written under the
 principal-data-scientist framing and reviewed by a fresh senior-statistician
 before running; the review's one required fix (the train-basis oracle must vary
@@ -2893,14 +2893,14 @@ expected-zeros benchmark.
 Hard assertions, all passed: 98/98 shipped lists reproduced `n_flagged_state`
 and `n_new_at_rank` exactly at every rank on the 2022-24 caseload; 98/98 bench
 lists reproduced `n_new_at_rank` on the FY2022-23 build caseload AND the
-committed FY2024 scorecard (`methods/anyerror_blended_holdout_2024/holdout_metrics.json`)
+committed FY2024 scorecard (`research/methods/anyerror_blended_holdout_2024/holdout_metrics.json`)
 for every state and budget, including the Michigan reference (19 rules, 86
 cases, 24 errors, precision 0.2791). The capacity-weighted numbers in the
 takeaway are sum(k_new)/sum(n_new) against sum(own_precision x n_new)/sum(n_new)
 over holdout-deployed rules (879 rules at the 5% budget, 1,511 at 10%),
 re-derived independently from `per_rule_marginal.csv` before recording.
 
-Artifacts, all in `methods/marginal_precision_diagnostic/`: `per_rule_marginal.csv`
+Artifacts, all in `research/methods/marginal_precision_diagnostic/`: `per_rule_marginal.csv`
 (21,706 rows: state, budget, basis, rank, role, n_new, k_new, marginal and own
 precision, LCB), `adverse_selection_by_decile.csv` and
 `adverse_selection_by_state_decile.csv` (medians are zero-inflated because the
@@ -2908,7 +2908,7 @@ median slice is 1-2 cases; read the paired within-rule gap and the
 capacity-weighted numbers), `scenario_shares.csv` (the below-base and zero-error
 shares with their binomial expectations), `headroom_oracle.csv` (per state:
 shipped, oracle, and deployable re-walk), `state_base_rates.csv`. Inputs:
-`state_delivery_lists/` (read-only), `methods/anyerror_blended_holdout_2024/`
+`archive/state_delivery_lists/` (read-only), `research/methods/anyerror_blended_holdout_2024/`
 bench lists, `reg_model_data.rds`.
 
 ## 33. A fresh-share floor in the delivery walk clears the pre-registered bar; a candidate pending second-era replication (2026-08-06)
@@ -2935,7 +2935,7 @@ the quality of its marginal slice, costing 3 to 4 points of capacity-weighted
 precision, concentrated on the ~43% of capacity where fresh share falls below
 0.99, and unrecoverable by outcome-based reordering (marginal slices, median
 1-2 cases, support no statistic). A pre-registered six-instrument diagnostic
-(`methods/profile_distance_diagnostic_plan_2026-08-06.md`) then raced
+(`research/methods/profile_distance_diagnostic_plan_2026-08-06.md`) then raced
 outcome-free dissimilarity measures with a split-half stability certificate as
 an eligibility gate and permutation nulls per instrument: flag-overlap fresh
 share was the ONE SIGNAL (tercile gap in realized FY2024 marginal precision
@@ -2945,7 +2945,7 @@ naive-Bayes feature divergence, profile TV distance, signature distance, and a
 consensus all posted large all-capacity gaps that FAILED the pre-stated
 restriction to f < 0.99 capacity: their apparent signal was the fresh-share
 structure itself, not incremental information. The pre-committed consequence
-was this stage-2 re-walk (`methods/stage2_freshshare_rewalk_plan_2026-08-06.md`),
+was this stage-2 re-walk (`research/methods/stage2_freshshare_rewalk_plan_2026-08-06.md`),
 one shot on the section 30 bar.
 
 **The mechanism** is a two-pass walk: a priority pass keeps a rule only if its
@@ -2989,12 +2989,12 @@ threshold was to be tried on this outcome.
 
 ### Run record and verification
 
-Every number above re-derived from `methods/freshshare_rewalk/per_state_paired.csv`
+Every number above re-derived from `research/methods/freshshare_rewalk/per_state_paired.csv`
 and `sensitivity_grid.csv` before recording; the verdict was read only from the
 run's `summary.txt` per the plan's launch conditions. Anchors, all passed
 before any counterfactual number existed: 98/98 bench lists rebuilt
 rule-for-rule at F_MIN = 0; 98/98 FY2024 refills matching
-`methods/marginal_precision_diagnostic/per_rule_marginal.csv` at every rank;
+`research/methods/marginal_precision_diagnostic/per_rule_marginal.csv` at every rank;
 98/98 frozen-core unions matching the committed scorecard. 588/588 capacity
 assertions exact; 54 windowed walks redone unpruned under the corrected
 certificate; the completion pass was never needed on the walks actually used.
@@ -3015,13 +3015,13 @@ certified with completion-composed lists that the full pool fills from the
 priority pass alone. the engineering-artifacts rule (a design-preventable
 outcome is a requirement, never a judged failure mode) was adopted mid-course
 and rebuilt the capacity guard into a construction assertion; it is encoded in
-the fresh-review rubric and `methods/known_constraints.md#new-study`.
+the fresh-review rubric and `research/methods/known_constraints.md#new-study`.
 
-Scripts: `methods/profile_distance_diagnostic_v2.R` +
-`methods/profile_distance_variance_join.py` (the instrument race),
-`methods/freshshare_rewalk_v2.R` (stage 2). Plans:
-`methods/profile_distance_diagnostic_plan_2026-08-06.md`,
-`methods/stage2_freshshare_rewalk_plan_2026-08-06.md`. Full run 26 minutes;
+Scripts: `research/methods/profile_distance_diagnostic_v2.R` +
+`research/methods/profile_distance_variance_join.py` (the instrument race),
+`research/methods/freshshare_rewalk_v2.R` (stage 2). Plans:
+`research/methods/profile_distance_diagnostic_plan_2026-08-06.md`,
+`research/methods/stage2_freshshare_rewalk_plan_2026-08-06.md`. Full run 26 minutes;
 log `freshshare_rewalk_run.log` (untracked).
 
 ## 34. The fresh-share floor replicates on the second era; two-era validated, promotion pending (2026-08-06)
@@ -3042,7 +3042,7 @@ log `freshshare_rewalk_run.log` (untracked).
 > conservative alternative. The floor is now validated on two eras; shipping
 > it is a MINOR version bump and a project-lead call.
 
-Pre-registered in `methods/era2_freshshare_replication_plan_2026-08-06.md`
+Pre-registered in `research/methods/era2_freshshare_replication_plan_2026-08-06.md`
 (approved with a +0.005 era-2 bar whose power arithmetic is in the plan: SE
 ~0.0108 on the 47-state median, 74% power against the era-1 effect, joint
 two-stage false-positive rate ~5.5%; the shipping claim is therefore a
@@ -3104,13 +3104,13 @@ proceed/re-scope branch was machine-read per the plan. Full run 2026-08-06
 19:47 to 21:59 (2h12m), exit 0, zero failures. Verdicts read only from the
 run's summary.txt per the launch conditions; medians re-derived from
 per_state_paired.csv before recording (+0.011781 bridge; +0.006979 era-2 at
-0.50; +0.017512 at 0.60). Scripts: methods/freshshare_rewalk_era2_v2.R.
-Plan: methods/era2_freshshare_replication_plan_2026-08-06.md. Log:
+0.50; +0.017512 at 0.60). Scripts: research/methods/freshshare_rewalk_era2_v2.R.
+Plan: research/methods/era2_freshshare_replication_plan_2026-08-06.md. Log:
 freshshare_era2_run.log (untracked).
 
 ### Addendum (2026-08-07): the fine grid and the threshold selection
 
-The pre-stated fine-grid step (methods/remine_proposal_2026-08.md) added
+The pre-stated fine-grid step (research/methods/remine_proposal_2026-08.md) added
 f in {0.55, 0.65, 0.70} on all three harnesses; every previously recorded
 grid cell reproduced exactly on the rerun (30/30 across the three grids).
 Selection rule, fixed before the grid was read: maximize the minimum of the
@@ -3130,7 +3130,7 @@ state internal testing are in the committed sensitivity grids.
 **Absolute benchmark medians at the selected threshold (recorded 2026-08-07
 for the v2.4.0 release docs; era-1 bench harness, build FY2022-23, score
 FY2024, 49 states, f = 0.60, from
-`methods/freshshare_rewalk/per_state_paired.csv`):** at the 5% budget,
+`research/methods/freshshare_rewalk/per_state_paired.csv`):** at the 5% budget,
 median delivered precision 0.3256 with the floor against 0.3137 without,
 median unweighted dollar recall 0.1179 against 0.1198; at the 10% budget,
 0.2632 against 0.2745 precision and 0.2183 against 0.2448 dollar recall.
@@ -3197,7 +3197,7 @@ consumed by its construction, testing it now would be confirmatory theater.
 > recorded below with its limits.
 
 The question, pre-registered in
-`methods/design_note_vocab_attribution_2026-08-08.md`: does the 26-feature
+`research/methods/design_note_vocab_attribution_2026-08-08.md`: does the 26-feature
 vocabulary change delivered budget-list performance on a true future year
 beyond seed noise? Two arms, everything else fixed:
 
@@ -3205,7 +3205,7 @@ beyond seed noise? Two arms, everything else fixed:
   vectors list 19, but the three `raw*_by_hh_size` names never existed in the
   frame and `prep_features()` dropped them silently - established 2026-08-08
   (the Gate-1 session), an operational hazard now recorded in
-  `methods/known_constraints.md`.
+  `research/methods/known_constraints.md`.
 - **candidate**: those 16 plus `gross_by_hh_size`, `earned_by_hh_size`,
   `unearned_by_hh_size` (per-size income) and `rawgrinc_p`, `rawearn_p`,
   `rawunearn_p`, `rawrent_p`, `rawmedded_p`, `rawcsded_p`, `rawdepded_p`
@@ -3325,11 +3325,11 @@ percentile construction worked as designed and is the template for any
 future percentile feature.
 
 Run 2026-08-08 21:21 to 01:20, no errors. Review: APPROVE WITH FLAGS
-(`methods/vocab_attribution_review_2026-08-08.md`; launch authority
-delegated for the night). Artifacts: `methods/vocab_attribution_v2/` (README.md
+(`research/methods/vocab_attribution_review_2026-08-08.md`; launch authority
+delegated for the night). Artifacts: `research/methods/vocab_attribution_v2/` (README.md
 carries the full record; budget readout, paired deltas, feature usage,
 window usage, seed noise, run info CSVs). Script:
-`methods/vocab_attribution_v2.R` + `runners/run_vocab_attribution.R`.
+`research/methods/vocab_attribution_v2.R` + `shared/runners/run_vocab_attribution.R`.
 
 ## 36. The vocabulary factorial: the percentile representation costs a moderate, sign-consistent amount vs per-size; a one-variable shelter test added nothing (2026-08-09)
 
@@ -3362,7 +3362,7 @@ window usage, seed noise, run info CSVs). Script:
 > night's mining on one variable was not worth a study (the
 > formality-proportionality process rule, 2026-08-11).
 
-Design (`methods/design_note_vocab_factorial_2026-08-09.md`; review
+Design (`research/methods/design_note_vocab_factorial_2026-08-09.md`; review
 approved, launched 18:00, chained into §37's state re-mine): six arms on
 the §35 machinery - same frame, engines, admission, ordering, legacy §31
 walk, ten-state panel, seeds 117 / 20260805 / 31415, budgets 5% / 10%. 360
@@ -3478,11 +3478,11 @@ walk readout of this contrast is an evaluation-only rerun, no mining
 needed; deferred 2026-08-11 as not important enough right now. No
 second era has been run.
 
-Artifacts: `methods/vocab_factorial_v2/` (budget readout with 360 cells,
+Artifacts: `research/methods/vocab_factorial_v2/` (budget readout with 360 cells,
 paired deltas, sign consistency, feature usage, seed noise, run info;
 `run1_4arm/` archives the interim 4-arm pass, identical shared cells).
-Script: `methods/vocab_factorial_v2.R` + `runners/run_vocab_factorial.R`.
-Review: `methods/vocab_factorial_review_2026-08-09.md`.
+Script: `research/methods/vocab_factorial_v2.R` + `shared/runners/run_vocab_factorial.R`.
+Review: `research/methods/vocab_factorial_review_2026-08-09.md`.
 
 
 ## 37. Exploratory: as-built within-state percentiles at state scale - precision a wash, and the miner does not use them as outlier detectors (2026-08-11)
@@ -3506,7 +3506,7 @@ Review: `methods/vocab_factorial_review_2026-08-09.md`.
 > low-side) and as zero/absence flags on the deduction variables, not as
 > outlier detectors.
 
-Design: `methods/design_note_state_pctl_runoff_2026-08-11.md` (with the
+Design: `research/methods/design_note_state_pctl_runoff_2026-08-11.md` (with the
 post-review addendum). Every design decision was made
 interactively 2026-08-11; this replaced the deleted 2026-08-10 state
 re-mine, whose percentile arm used the frozen train-only construction
@@ -3587,11 +3587,11 @@ against the percentile arm. Small-cell degeneracy of the construction at
 public state scale is quantified in the companion map
 (`percentile_value_map_fy2024.csv`, n_distinct column).
 
-Artifacts: `methods/state_percentile_runoff_v2/` (readout, paired table
+Artifacts: `research/methods/state_percentile_runoff_v2/` (readout, paired table
 for both budgets, condition inventory, p-rule catch, per-variable
 profile, incremental catch, README_readout_notes.md, the FY2024
 percentile-to-value map with distinct-value counts). Script:
-`methods/state_percentile_runoff_v2.R` + `runners/run_state_percentile_runoff.R`.
+`research/methods/state_percentile_runoff_v2.R` + `shared/runners/run_state_percentile_runoff.R`.
 Log: pctl_runoff.log (untracked). Review record: in the design note's
 addendum.
 
@@ -3619,7 +3619,7 @@ signature, not a case property, and mined rules keyed on it.
 **The repair.** Diagnosed 2026-08-12 by decomposing the mismatch rows
 into failure families with quantized benefit gaps (the debugging trail,
 per-family signatures, and the post-fix residual audit are in
-`methods/recon_debug/`); repaired in the munging/reconstruction code
+`research/methods/recon_debug/`); repaired in the munging/reconstruction code
 2026-08-12/13 (merge c48448d): the earned-income deduction now floors
 the way the recorded field does, two shelter-deduction floors that did
 not match the files were removed, the child-support deduction and
@@ -3693,12 +3693,12 @@ the deliverable (the re-walk number).
 
 Artifacts: `archive_data/reg_model_data_pre_benfix_2026-08-12.rds` (and
 `_pre_bbce_2026-08-13.rds`, `_pre_ilfix_2026-08-13.rds` for the
-intermediate steps), `methods/recon_debug/` (diagnosis scripts + README
-with post-fix numbers), `methods/v250_candidate_lists/build_summary.csv`,
-`methods/v250_benchmark_2024/invariance_check.csv`, `v250_cycle2.log`
+intermediate steps), `research/methods/recon_debug/` (diagnosis scripts + README
+with post-fix numbers), `research/methods/v250_candidate_lists/build_summary.csv`,
+`research/methods/v250_benchmark_2024/invariance_check.csv`, `v250_cycle2.log`
 (untracked). Scripts: the munging script,
-`methods/v250_build_staged_lists_v2.R`,
-`methods/v250_benchmark_2024_v2.R`.
+`research/methods/v250_build_staged_lists_v2.R`,
+`research/methods/v250_benchmark_2024_v2.R`.
 
 ## 39. v2.5.0: the corrected-frame re-mine beats the shipped v2.4.0 lists a year ahead (2026-08-13)
 
@@ -3716,7 +3716,7 @@ with post-fix numbers), `methods/v250_candidate_lists/build_summary.csv`,
 > (median +0.0092 / +0.0169). This is a package-level comparison
 > (vocabulary + pools + build walk + frame together); the walk alone is
 > worth ~+0.0118 of it at 5% (section 34). Promoted to
-> `state_delivery_lists/` as v2.5.0 on 2026-08-14.
+> `archive/state_delivery_lists/` as v2.5.0 on 2026-08-14.
 
 **Design.** Recipe benchmark, seed 117, single seed: national pool and
 each state's own pool mined fresh on FY2022-23 (any-error frame, coarse
@@ -3760,7 +3760,7 @@ not the difference of medians.)
 **The correctness package priced at zero.** Two full cycles of this
 benchmark ran a day apart: run 1 on the 2026-08-12 frame with the
 case-level `cat_elig` feature and pre-canonicalization rule text
-(archived in `methods/v250_benchmark_2024/run1_catelig_2026-08-13/`),
+(archived in `research/methods/v250_benchmark_2024/run1_catelig_2026-08-13/`),
 run 2 with the `bbce_state_i` swap, binary-condition canonicalization,
 and the Illinois offset fix. Paired per state, run 2 - run 1: median
 precision change **+0.0000** at both budgets (mean -0.0015 at 5%,
@@ -3779,7 +3779,7 @@ categorical eligibility: the state-year share of cases with
 non-BBCE states (Arkansas, Kansas, Mississippi, Missouri, South Dakota,
 Tennessee, Utah, Wyoming), zero states flip across FY2022-24, and it
 agrees with the USDA state-options file in 98 of 98 checkable
-state-years (`methods/state_options_regime/bbce_crosscheck.csv`). 127
+state-years (`research/methods/state_options_regime/bbce_crosscheck.csv`). 127
 of the 2,824 delivered rules use it.
 
 **Illinois**, whose state pool was held in run 1 pending the offset fix
@@ -3795,7 +3795,7 @@ rules to at least one core list (median 2 core state rules when any);
 zero fill gaps across all 98 lists; every list carries the section 29
 characterization columns (national scope, support column
 `n_error_cases_national`) and the section 38 audit columns. Column
-dictionary: `state_delivery_lists/README.md`.
+dictionary: `archive/state_delivery_lists/README.md`.
 
 Caveats: single seed (section 31: budget-depth list membership is
 seed-unstable even when the reachable error set is not); one era; the
@@ -3803,15 +3803,15 @@ package-attribution limit above. The benchmark JSON's `recipe` string
 predates the Illinois hold lift - the per-record `state_pool_held`
 column (FALSE everywhere) is authoritative.
 
-Artifacts: `methods/v250_benchmark_2024/` (scorecard CSV + JSON,
+Artifacts: `research/methods/v250_benchmark_2024/` (scorecard CSV + JSON,
 `v250_vs_v240_paired.csv`, `invariance_check.csv`, run 1 archive; the
-`cache/` pool checkpoints are local-only), `methods/v250_candidate_lists/`
+`cache/` pool checkpoints are local-only), `research/methods/v250_candidate_lists/`
 (build staging: `build_summary.csv` tracked; the per-list CSVs and
 characterization sheet are local-only duplicates of the shipped folder),
-`state_delivery_lists/` (the promoted copy, including
+`archive/state_delivery_lists/` (the promoted copy, including
 `rule_characterization.csv`). Scripts:
-`methods/v250_benchmark_2024_v2.R`, `methods/v250_build_staged_lists_v2.R`,
-`runners/run_v250_cycle.R`. Log: `v250_cycle2.log` (untracked).
+`research/methods/v250_benchmark_2024_v2.R`, `research/methods/v250_build_staged_lists_v2.R`,
+`shared/runners/run_v250_cycle.R`. Log: `v250_cycle2.log` (untracked).
 
 ## 40. Narrow dollar-interval rules: excess held-out decay and reach collapse on two eras; the 99% LCB medians stay non-negative (2026-08-21)
 
@@ -3823,7 +3823,7 @@ multiplicity behind a cherry-picked window. Do narrow intervals carry excess
 held-out decay the LCB does not price in?
 
 **Design (pre-run design note and fresh senior-statistician review,
-2026-08-21: methods/interval_width_decay/design_note.md).** One fixed,
+2026-08-21: research/methods/interval_width_decay/design_note.md).** One fixed,
 already-mined any-error national pool is evaluated once, as-is, on a
 subsequent held-out year; nothing is re-mined or tuned. Each rule is
 bucketed post hoc by the RELATIVE width of its narrowest two-sided interval
@@ -3848,7 +3848,7 @@ mined on the any-error frame, so frame-relative and any-error precision
 coincide by construction.
 
 **Era 1.** Pool: the 2022-2023-trained any-error national pool behind the
-v2.5.0 benchmark (methods/v250_benchmark_2024/cache/bench_national_117.rds,
+v2.5.0 benchmark (research/methods/v250_benchmark_2024/cache/bench_national_117.rds,
 54,641 rules with cached train n / k / 99% LCB). Held-out FY2024: 39,528
 rows, 4,764 errors (12.1% base rate). Bucket counts, all rules: <=2% 193,
 2-5% 443, 5-15% 1,005, 15-50% 2,091, >50% 2,525, reference 48,384.
@@ -3870,7 +3870,7 @@ gradient is not a train-precision artifact.
 
 **Era 2 (replication, mandated by the pre-run review).** Pool: the cached
 FY2017-18 any-error national mine
-(methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
+(research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
 raw_national.rds, 145,313 rules with cached train n / k; training window
 established by the era-2 fresh-share replication plan of 2026-08-06 and the
 cache-determinism check of 2026-08-07). The cache predates the 2026-08-08
@@ -3919,19 +3919,19 @@ medians summarize rules, not caseload: no budget-level readout exists yet,
 and per the review NO width floor ships from these runs; calibrating one
 requires the 49-state with/without-floor budget re-walk carrying the
 within-state median + mean + harmed-tail companions. Delivered-list
-exposure (census, methods/vocab_hygiene_census/): 466 two-sided dollar
+exposure (census, research/methods/vocab_hygiene_census/): 466 two-sided dollar
 intervals among 3,214 delivered core rules, 156 of them <= $10 wide.
 
-**Artifacts.** methods/interval_width_decay/: design_note.md,
+**Artifacts.** research/methods/interval_width_decay/: design_note.md,
 intervalwidth_decay_2024.R and _era2.R (regenerating scripts),
 per_rule_decay_2024.csv / _era2.csv (per-rule),
 decay_by_bucket_2024.csv / _era2.csv (all rules),
 decay_by_bucket_trainband_2024.csv / _era2.csv (the primary tables above).
-Census: methods/vocab_hygiene_census/census_vocab_hygiene.R and its CSVs.
+Census: research/methods/vocab_hygiene_census/census_vocab_hygiene.R and its CSVs.
 
 **Section 40 addendum (2026-08-21, same day): the width floor cleared its
 gate and shipped as delivery hygiene.** The 49-state with/without-floor
-re-walk (methods/width_floor_rewalk/: design_note.md with the
+re-walk (research/methods/width_floor_rewalk/: design_note.md with the
 pre-registered one-sided non-inferiority bar, width_floor_rewalk_v2.R,
 runner; pre-run senior-statistician review APPROVE WITH CHANGES, applied)
 walked three arms over the cached FY2022-23 benchmark pools and scored
@@ -3949,7 +3949,7 @@ companions (paired within state, floor arm minus unfiltered):
 | floor05 | 5% | +0.0000 | +0.0024 | 0 | +0.0000 | +0.0012 | 0 | 634 |
 | floor05 | 10% | +0.0000 | +0.0019 | 0 | +0.0000 | +0.0020 | 0 | 634 |
 
-(every cell re-derived from methods/width_floor_rewalk/
+(every cell re-derived from research/methods/width_floor_rewalk/
 per_state_paired.csv, the artifact of record.) Zero fill gaps in every one
 of the 49 x 2 x 3 cells. The
 pre-registered bar (median >= -0.005, mean >= -0.01, zero harmed, both
@@ -3960,7 +3960,7 @@ workbook delivery transform
 section-40 rel-width definition verbatim, dollar variables only,
 ratio-boundary intervals exempt), with buffer refill at unchanged capacity
 targets. Positive means are one-era observations per the pre-registration,
-not improvement claims. Artifacts: methods/width_floor_rewalk/
+not improvement claims. Artifacts: research/methods/width_floor_rewalk/
 {width_floor_results_2024.csv, per_state_paired.csv, summary.txt
 (recovered from width_floor_rewalk.log; the in-script sink wrote an empty
 file), design_note.md}; log width_floor_rewalk.log (untracked).
@@ -4094,12 +4094,12 @@ seeds per frame, two for steps 1 and 2 in the three-year window; step 1
 bundles the fiscal-year keying with the SUA-tier fix; the steps were
 measured in one order. An earlier exploratory test (national-only, CPI frame
 against the pre-CPI frame, two seeds, 2026-09-21;
-`methods/cpi_inflate_test/findings_draft_2026-09-24.md`) found its clearest
+`research/methods/cpi_inflate_test/findings_draft_2026-09-24.md`) found its clearest
 list-level effect in the same three-year window. The 09-21 frame (no CPI
 step, older code) ran at seed 117 only: 0.2931 at 10% and 0.3279 at 5% one
 year ahead.
 
-**Artifacts.** `methods/v270_seed_replicates/` (`design_note.md`; scripts
+**Artifacts.** `research/methods/v270_seed_replicates/` (`design_note.md`; scripts
 `common.R`, `mine_national_seed.R`, `score_pool.R`, `readout.R`,
 `readout_window.R`, `cpi_summary.R`, `frame_check_cpioff.R`; chains
 `run_seed_replicates.sh`, `run_decomposition.sh`, `run_fy2022.sh`; outputs
@@ -4283,7 +4283,7 @@ test; each night's design note was reviewed (senior-statistician skill)
 before launch. E at mtry 3 seeds 118-119 were scored from their saved pools
 on 2026-10-25 after the restart (`logs_night3/*_resume.log`).
 
-**Artifacts.** `methods/bbce_limit_features/` on staging-v2.7 (worktree
+**Artifacts.** `research/methods/bbce_limit_features/` on staging-v2.7 (worktree
 `snap_qc_v27`, uncommitted as of 2026-10-25): `design_note.md` (all three
 nights and the close), `common.R`, `run_arm.R`, `light_support.R`,
 `light_subgroups.csv`, chains `run_chain.sh`, `run_chain_night2.sh`,
@@ -4317,7 +4317,7 @@ reviewed case than the simple ordering?
 
 This section reports the exploration window. It fixes the score's
 specification and measures how large a gain the confirmation can detect.
-Design note: `methods/vote_scoring/design_note.md` (reviewed 2026-10-27;
+Design note: `research/methods/vote_scoring/design_note.md` (reviewed 2026-10-27;
 plan doc "Case scoring by rule votes: proposed plan", revised 2026-10-22).
 
 **Terms.**
@@ -4467,7 +4467,7 @@ figures come from the exploration run (`explore_gain_by_seed.csv`,
 - **Post-hoc sizes.** Rule counts above 300 were not declared candidates.
   The specification stays at 300.
 
-**Artifacts.** All under `methods/vote_scoring/`:
+**Artifacts.** All under `research/methods/vote_scoring/`:
 - **Design note:** `design_note.md`.
 - **Scripts:** `explore_fy2019.R`, `vote_groups.R`, `posthoc_rules_curve.R`,
   `explore_checks.R`, `noise_check.R`.
@@ -4478,7 +4478,7 @@ figures come from the exploration run (`explore_gain_by_seed.csv`,
   `frozen_seed{117,118,119}.rds`.
 - **Logs:** `fy2019/logs/`.
 - **Pools:** `fy2019/pools/`, mined by
-  `methods/v270_seed_replicates/mine_national_seed.R` with
+  `research/methods/v270_seed_replicates/mine_national_seed.R` with
   `SR_WINDOW=fy2019`, runner `run_fy2019_mines.cmd`.
 
 ## 44. Case scoring by rule votes, confirmation: three years ahead the vote score finds 28% more error dollars per reviewed case at each state's top 5% (95% 6-49%), short of the pre-set bar; one year ahead 42%; shipped by the project lead's decision on the interval above zero (2026-10-29)
@@ -4495,7 +4495,7 @@ figures come from the exploration run (`explore_gain_by_seed.csv`,
 > departs from the pre-set rule, and both readings are recorded here.
 
 **Question and design.** As in section 43 and
-`methods/vote_scoring/design_note.md`: the representative vote over 300
+`research/methods/vote_scoring/design_note.md`: the representative vote over 300
 national rules (100 per household-size group), an isotonic vote curve and a
 gamma error-size model fitted on FY2019 and frozen, at seeds 117-119. The
 deciding window mines FY2017-19 (116,060 cases) and scores FY2022 (36,851
@@ -4637,7 +4637,7 @@ plan (agreed 2026-10-28):
 - **Level.** Carried expected dollars run 37-70% low; the FNS rate
   calibration is required, not cosmetic.
 
-**Artifacts.** All under `methods/vote_scoring/`:
+**Artifacts.** All under `research/methods/vote_scoring/`:
 - **Scripts:** `confirm_window.R`, `confirm_readout.R`, `vote_fit.R`,
   `vote_groups.R`, runner `run_confirmation.cmd`; `top5_profile.R`
   (descriptive, after the readout).
@@ -4664,23 +4664,23 @@ re-mine change what the workbooks deliver?
 **Frame.** eb989fda, built 2026-10-27 on staging-v2.7 from Ben's
 reconstruction fixes (ec4d190), tracked at c058459 as
 additional_data/reg_model_data.rds; FRAMES id `f1027` in
-methods/v270_seed_replicates/common.R. Same 231,619 cases and labels as
+research/methods/v270_seed_replicates/common.R. Same 231,619 cases and labels as
 1dbe8733; household size +1 on 337 rows; FY2022-24 mismatch rows 572 -> 359
 (0.49% -> 0.31% of rows, 3.26% -> 1.66% of errors); income-pile rows 1,399
 (pile-count guard 1399).
 
 **Runs** (one chain, 2026-10-29 21:13 to 2026-10-30 05:42,
-methods/vote_scoring/run_f1027_night.cmd; logs in methods/vote_scoring/deploy/logs/):
-1. Lists: runners/run_f1027_build.R, the v2.7 pile-gate recipe with a fresh
-   FY2022-24 mine at seed 117 (no cached pools), into methods/f1027_lists/,
+research/methods/vote_scoring/run_f1027_night.cmd; logs in research/methods/vote_scoring/deploy/logs/):
+1. Lists: shared/runners/run_f1027_build.R, the v2.7 pile-gate recipe with a fresh
+   FY2022-24 mine at seed 117 (no cached pools), into research/methods/f1027_lists/,
    shipped into staging's state_delivery_lists/. National pool 58,720 rules
    (61 artifact-tagged, 2,712 pile-tagged); 196 lists, 33,376 list rows, no
    fill gaps, no tagged rule on any list; rule sheet 3,445 rules.
-2. Vote rules: methods/v270_seed_replicates/mine_national_seed.R with
+2. Vote rules: research/methods/v270_seed_replicates/mine_national_seed.R with
    SR_WINDOW=deploy, seed 117 (58,720 admitted), then
-   methods/vote_scoring/export_vote_rules.R -> deploy/vote_rules_fy2022_2024.csv.
+   research/methods/vote_scoring/export_vote_rules.R -> deploy/vote_rules_fy2022_2024.csv.
 3. Vote table: FY2017-19 mines at seeds 117-119 (57,204 / 57,426 / 58,046
-   admitted), then methods/vote_scoring/deploy_table.R with SR_FRAME=f1027 ->
+   admitted), then research/methods/vote_scoring/deploy_table.R with SR_FRAME=f1027 ->
    deploy/vote_table.csv, size_coefs.csv, check_fy2023_*.csv. The 1dbe8733
    versions are kept in deploy/v270_1dbe8733/.
 4. WA, DC and MI vote workbooks (make_vote_state.py) into staging's
@@ -4742,7 +4742,7 @@ on, so in-sample; cases / errors / precision / error $ per case):
 
 Most of the Include? drop is the pile gate, not the re-mine. Main's lists
 are v2.7.0 without the gate; the gate's own test on 1dbe8733
-(methods/reconstruction_income_piles/workbook_headline_comparison.csv) took
+(research/methods/reconstruction_income_piles/workbook_headline_comparison.csv) took
 WA from 194 / 67 / 0.345 to 185 / 49 / 0.265. Of the 67, 11 errors came from
 14 flagged pile cases; outside the piles WA went from 56 errors in 180 flags
 (0.311) to 48 in 184 (0.261). The re-mine on eb989fda moved it to 189 / 46 /
@@ -4826,9 +4826,9 @@ arm refitted at each seed.
   inputs and predictions only, as a state would solve them on its caseload.
   Unlike the single offset of the option-D deployment, two offsets change the
   order within a state.
-- **Arms 6 and 7.** The shipped pipeline (`INCL_build_blended_delivery_list_v2.R`,
+- **Arms 6 and 7.** The shipped pipeline (`research/INCL_build_blended_delivery_list_v2.R`,
   default pairing `lcb99_workloadfill`; national-only from
-  `methods/build_national_only_lists_v2.R`) run on FY2022-23 national pools and
+  `research/methods/build_national_only_lists_v2.R`) run on FY2022-23 national pools and
   state mining at seeds 117-119 on f1030. This needs a new mine; no FY2022-23
   f1030 pools exist.
 
@@ -4881,7 +4881,7 @@ distinguishable from noise and are reported as descriptive only.
 **Run order.** (1) Mine FY2022-23 national pools and state lists on f1030 at
 seeds 117-119 (a night run). (2) Fit model arms 1-5 at the three seeds. (3)
 Score all arms and run the bootstrap. Nothing writes to
-`state_delivery_lists/`.
+`archive/state_delivery_lists/`.
 
 ### Amendment 1 (2026-11-01, before any fit): a selection study for the best frozen per-case model
 
@@ -5131,7 +5131,7 @@ year, or cross-validation within the training years, judges the settings.
   leave-one-test-out figure.
 
 **Run plan.**
-- **Where outputs go.** Nothing writes to `state_delivery_lists/`, the
+- **Where outputs go.** Nothing writes to `archive/state_delivery_lists/`, the
   CHANGELOG or the version. Outputs go to `research/methods/case_predictions/s46/` on
   staging.
 - **Order.**
@@ -5597,14 +5597,14 @@ then the WA, DC and MI vote workbooks. The head check logged 47 breaches: the
 national pool and 46 of the 49 state blend heads. Every breach was the same two
 national rules, and both were dropped before the fill. All 196 lists passed the
 runner's checks: 35,427 list rows, no fill gaps, no tagged rule on any list,
-and 3,919 rules on the rule sheet. The lists are in `methods/f1104_lists/`; they
-are not shipped to `state_delivery_lists/`.
+and 3,919 rules on the rule sheet. The lists are in `research/methods/f1104_lists/`; they
+are not shipped to `archive/state_delivery_lists/`.
 
 **Lists, case level.** Both list sets were evaluated on the f1104 frame, on
 each state's FY2022-24 cases. The comparison is in-sample, and it slightly
 favors the f1104 lists: they were mined on this frame, while the f1030 lists
 were also mined on 28 error cases that f1104 no longer has. Output:
-`methods/f1104_lists/stats/list_compare_f1030_f1104.csv`.
+`research/methods/f1104_lists/stats/list_compare_f1030_f1104.csv`.
 
 | List | Cases flagged, f1030 -> f1104 | f1030 flags still flagged | Errors | Error $ | Precision | States more / fewer / same errors |
 |---|---|---|---|---|---|---|
@@ -5758,7 +5758,7 @@ independent recalculation finds them directly.
 
 2. *The check is precise and flags very few cases.* We counted a flag as a
    catch only when the case's errors include element 520. The national
-   estimate (`excel_rules_for_states/benefit_check_national.R`) is:
+   estimate (`../../1_excel_workbook/excel_rules_for_states/benefit_check_national.R`) is:
 
    | Group | Flagged | Element-520 errors | Precision | Error $ per flag |
    |---|---|---|---|---|
@@ -5833,7 +5833,7 @@ by how much from public data.
   one unaltered case (issued $438, recalculated $535).
 
 **Files (staging-v2.7 worktree, uncommitted).**
-- New: `excel_rules_for_states/benefit_check_national.R` and its output,
+- New: `../../1_excel_workbook/excel_rules_for_states/benefit_check_national.R` and its output,
   `benefit_check_national.csv`.
 - Changed: `rule_selection.py`, `build_workbook_v2.py`, `make_live.py`,
   `make_input_workbook.py`, `crosscheck_rules.py`, `workbook_layout.py` and
@@ -5916,7 +5916,7 @@ in the per-case model (§46 candidate B) would need its own pre-registration.
 > record changes the ranking far less filled with 0 than left blank.
 
 **Why this entry.** The state model package
-(`research/methods/case_predictions/snap_case_model/`, commit 8b39309) ships B's deploy
+(`4_prediction_model/snap_case_model/`, commit 8b39309) ships B's deploy
 bundle refit on f1109. Its guide and model card quote held-out figures from a
 run on 2026-11-10 that no section recorded. This entry records that run, the
 deploy refit, the package's checks, and two measurements made for the guide.
@@ -6059,7 +6059,7 @@ scored it on test 3 only:
   `WB_f1109_uncapped_by_state_5_10pct.csv`, `WB_f1109_national.csv`, and
   `s46_log.txt` and `phases.txt` (run 2026-11-11, 14:11 to 15:08; the step
   logs `1_wb_votes_fy2022.log` to `5_states.log` are gitignored). The FY2022-23 rule pool is
-  `methods/v270_seed_replicates/pools/admitted_f1109_seed117.rds`
+  `research/methods/v270_seed_replicates/pools/admitted_f1109_seed117.rds`
   (gitignored).
 
 ### The deploy refit on f1109
@@ -6150,7 +6150,7 @@ year the model was trained on, with every amount in FY2024 dollars:
   (0.74 to 1.83). The cause of this part has not been found.
 - Across states, FNS / model falls as the share of a state's FY2022-24 error
   cases visible in the public file rises (Spearman -0.34; shares from
-  `methods/state_error_accounting/visibility_by_state_2022_2024.csv`). If the
+  `research/methods/state_error_accounting/visibility_by_state_2022_2024.csv`). If the
   missing error cases were the size of the visible ones on average, missing
   cases alone would give a median of 1.37 (100 / share visible). The FNS rate
   is also for FY2025 and weighted by the QC sample design; neither difference
@@ -6162,7 +6162,7 @@ year the model was trained on, with every amount in FY2024 dollars:
 - Test 1 uses within-state percentile inputs, which the deployed model and the
   package do not build.
 - Public QC files omit households found ineligible (each state's file shows
-  43-81% of its error cases, `methods/state_error_accounting/`); the model
+  43-81% of its error cases, `research/methods/state_error_accounting/`); the model
   learns from, and is scored on, the visible errors only.
 - Neither the tests nor the package checks use a state's own case records.
 - Wyoming and Delaware in test 2 and New Hampshire in test 3 rest on 13-32
@@ -6200,7 +6200,7 @@ held-out figures were. The overlap is large because the lists and the vote
 rules come from the same national pool: a median of 37 of a state's 10% core
 rules (range 1-62) are also vote rules in the map setting, and 67 (26-86) in
 the year-to-year setting. The fresh senior-statistician review of the
-vote-table refit (§53) found the double count. `methods/included_rules_vote/dedup/`
+vote-table refit (§53) found the double count. `research/methods/included_rules_vote/dedup/`
 reruns the list counts with the vote rules' keys (each rerun first
 reproduces the stored lists: all 98 map-setting lists and all 196
 year-to-year lists) and rescores every core-rule ranking with each rule
@@ -6248,7 +6248,7 @@ below were seen.
   one of the 300 vote rules counts once, as in the workbook.
 
 **1. The rule lists on f1109, one year ahead.**
-`runners/run_f1109_list_bench.R` runs the benchmark recipe on f1109 (stage
+`shared/runners/run_f1109_list_bench.R` runs the benchmark recipe on f1109 (stage
 `bench`: fresh national and 49 state pools mined at seed 117 on FY2022-23,
 77,750 cases and 8,477 errors; BH at FDR 10% and n >= 30; 99% LCB order;
 artifact gate; fresh-share walk; 3x buffer), then the gate stage
@@ -6264,7 +6264,7 @@ lists reproduce stage 1 in all 98 state-budget cells.
   flags), 1,105 against 1,109 at 10% (4,030 flags each). By state the
   difference runs from -5 to +6 errors at 5% and -7 to +12 at 10%.
 
-On kept cases (`runners/run_f1109_list_bench_kept.R`, which stops unless
+On kept cases (`shared/runners/run_f1109_list_bench_kept.R`, which stops unless
 every state's kept cases, errors, error dollars and flag counts equal the
 vote file's, and they do in all 98 cells), FY2024, 49 states:
 
@@ -6278,7 +6278,7 @@ vote file's, and they do in all 98 cells), FY2024, 49 states:
 The blended lists leave 4 of 2,027 flags unused at 5% and none at 10%.
 
 **2. Does the better of rules and votes in a state stay the better one?**
-`methods/stability_fy2324/` (`run_stability.cmd`). One national mine at seed
+`research/methods/stability_fy2324/` (`run_stability.cmd`). One national mine at seed
 117 on FY2017-19 + FY2022 (156,990 cases, 15,070 errors; 61,077 rules
 admitted). National lists only, built and gated as in part 1. The vote
 score's 300 rules are allotted from the same pool and scored with the v2.8.0
@@ -6300,7 +6300,7 @@ errors (10%: 2.32 against 2.09 in FY2023, 2.33 against 2.16 in FY2024; 5%:
 (10%: 2.60 against 2.53, 2.69 against 2.57; 5%: 3.03 against 2.87, 3.22
 against 2.94). A state has about 800 cases a year, so about 80 flags at 10%.
 
-**3. Letting a workbook's list rules vote.** `methods/included_rules_vote/`
+**3. Letting a workbook's list rules vote.** `research/methods/included_rules_vote/`
 (`run_included_rules_vote.cmd`). Three settings, all on kept cases with the
 flag counts above: the map setting (part 1's blended lists and §51's vote
 rules, FY2022-23, scored on FY2024) and the year-to-year setting (part 2's
@@ -6388,7 +6388,7 @@ cases with a vote, both equal to the counts from the static rule matrix; the
 union of the included rules unchanged at 199 cases and 38 errors; no formula
 errors in the .xlsx or .xlsb. Setting one included rule (Rule 80) to FALSE
 in Excel turned its Vote? to FALSE and cut the counts to 894 votes and 228
-cases. The v2.8.1 batch (`methods/vote_scoring/run_f1109_v281_all.cmd`)
+cases. The v2.8.1 batch (`research/methods/vote_scoring/run_f1109_v281_all.cmd`)
 rebuilt all 49 workbooks with every probe passing. The first 25 in the batch
 (Alabama through Montana) were built before the wording reached
 `make_vote.py`; `patch_v281_text.py` added it, and they passed the same
@@ -6414,25 +6414,25 @@ probes again in .xlsx and .xlsb.
   about 40-90 flags.
 
 **Artifacts.**
-- Part 1: `methods/f1109_list_bench/` (`1_bench.log`, `2_gate.log`,
+- Part 1: `research/methods/f1109_list_bench/` (`1_bench.log`, `2_gate.log`,
   `3_kept.log`, `gate_scores_w2224.csv`, `gate_scores_w2224_kept.csv`,
-  `bench/`); runners `runners/run_f1109_list_bench.R` and
-  `runners/run_f1109_list_bench_kept.R`.
-- Part 2: `methods/stability_fy2324/` (`run_stability.cmd`, `votes_stab.R`,
+  `bench/`); runners `shared/runners/run_f1109_list_bench.R` and
+  `shared/runners/run_f1109_list_bench_kept.R`.
+- Part 2: `research/methods/stability_fy2324/` (`run_stability.cmd`, `votes_stab.R`,
   `rules_stab.R`, `readout_stab.R`, `stability_by_state.csv`,
   `stability_summary.csv`, logs); windows `stab23` and `stab24` in
-  `methods/v270_seed_replicates/common.R`.
-- Part 3: `methods/included_rules_vote/` (`list_flags_f1109.R`,
+  `research/methods/v270_seed_replicates/common.R`.
+- Part 3: `research/methods/included_rules_vote/` (`list_flags_f1109.R`,
   `list_flags_y2y.R`, `votes_cases_y2y.R`, `score_variants.R`,
   `variants_by_state.csv`, `IR_f1109_by_state_5_10pct.csv`, logs). These
   files hold the first scoring, with duplicates counted twice.
-- Counting correction: `methods/included_rules_vote/dedup/`
+- Counting correction: `research/methods/included_rules_vote/dedup/`
   (`vote_keys_s52.R`, `list_flags_dedup.R`, `score_dedup.R`,
   `variants_by_state_dedup.csv` with the `*_core10nv` rankings, and
   `IR_f1109_by_state_5_10pct_dedup.csv`, the adopted ranking by state that
   the results map reads; logs `1_vote_keys_*.log` to `3_score_dedup.log`).
   `vote_keys_s52.R map` and `y2y` run first; `list_flags_dedup.R` and
-  `score_dedup.R` run from `methods/included_rules_vote/refit/run_refit_and_dedup.sh`.
+  `score_dedup.R` run from `research/methods/included_rules_vote/refit/run_refit_and_dedup.sh`.
 
 ## 53. Pre-registered: refitting the vote table with the included rules voting moves error dollars by -0.02 to +0.03 times random and clears no bar; not adopted, the v2.8.1 table stays (2026-11-12)
 
@@ -6460,7 +6460,7 @@ FY2023 scored on FY2024 gave 3.34 against 3.13 times random on dollars at 5%
 decided to refit, with error dollars as the goal ("we want to maximize error
 dollars, not precision"), and to drop a state x household-size term tested
 the same day. The design note
-(`methods/included_rules_vote/design_note_table_refit_2026-11-12.md`) fixed
+(`research/methods/included_rules_vote/design_note_table_refit_2026-11-12.md`) fixed
 the windows, checks and bars before the run; a fresh senior-statistician
 review asked for revisions (among them the double count, which also
 corrected §52) and approved the revised note.
@@ -6480,7 +6480,7 @@ corrected §52) and approved the revised note.
 
 **Design.** Rules: per seed (117, 118, 119), the 300 national vote rules
 allotted from that seed's FY2017-19 pool
-(`methods/v270_seed_replicates/fy2022/pools/`), and each state's national
+(`research/methods/v270_seed_replicates/fy2022/pools/`), and each state's national
 10% list walked from the same pool (core rules; artifact and pile gates on;
 no `rule_selection.py` filters). No FY2017-19 state pools exist on f1109,
 so the lists are national only. Frame f1109; evaluation on the recreated
@@ -6611,12 +6611,12 @@ named states at 10%.
 - One frame (f1109), three seeds of one mining recipe.
 
 **Decision.** Eric, 2026-11-12: "Okay, let's not ship it."
-`methods/vote_scoring/deploy/vote_table.csv` and `size_coefs.csv` stay as
+`research/methods/vote_scoring/deploy/vote_table.csv` and `size_coefs.csv` stay as
 shipped in v2.8.1.
 
-**Artifacts.** `methods/included_rules_vote/design_note_table_refit_2026-11-12.md`
+**Artifacts.** `research/methods/included_rules_vote/design_note_table_refit_2026-11-12.md`
 (design, bars, and the result in its section 10);
-`methods/included_rules_vote/refit/`: `refit_votes.R`, `refit_lists.R`,
+`research/methods/included_rules_vote/refit/`: `refit_votes.R`, `refit_lists.R`,
 `refit_fit_score.R`, runner `run_refit_and_dedup.sh`, logs
 (`votes_seed*.log`, `lists_seed*.log`, `fit_score.log`, `run_progress.txt`),
 `refit_summary.csv`, `refit_by_state.csv`, `refit_by_year_seed.csv`. The

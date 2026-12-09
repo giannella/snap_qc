@@ -54,7 +54,7 @@ hh_group_of <- function(n) {
 FRAME_FLOORS <- c(earned_income = 0.15, unearned_income = 0.20,
                   underissuance = 0.20, other_error = 0.20)
 MAX_RULES_PER_FRAME <- 60
-NATIONAL_RULES_DIR  <- "inclusion_rules_by_hh_size_v2"
+NATIONAL_RULES_DIR  <- "research/inclusion_rules_by_hh_size_v2"
 
 # Threshold grid: each numeric condition's threshold is scaled by these factors
 # (1 = national value). Rules with many conditions get the coarse grid.

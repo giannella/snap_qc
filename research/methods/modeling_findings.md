@@ -3,7 +3,7 @@
 This file is the plain-language version of the findings; the full per-run numbers,
 tables, and artifact paths for every section live in the companion
 **[detailed record](modeling_findings_detailed.md)**. Methods details live in
-`methods/design_drop_pre_architecture.md`. Sections 1-13 are hold-out numbers (train
+`research/methods/design_drop_pre_architecture.md`. Sections 1-13 are hold-out numbers (train
 2022+2024, test 2023) unless noted; the deployment sections (14-16) train on
 2022+2023 and test on 2024, a year that never influenced any design decision.
 Current deployment guidance lives in sections 14-16 (and the README): the blended
@@ -1095,7 +1095,7 @@ Coverage on error-case variances is near total: NATURE 1.000, AGENCY 1.000, DISC
 0.992, TIMEPER 0.990, no state below 0.938. The cause split is agency 54.7% to client
 41.9%.
 
-*Detail: [detailed record](modeling_findings_detailed.md#29-characterizing-what-each-delivered-rule-finds-so-a-state-can-choose-its-own-rules-2026-08-04), §29. Artifacts, including the characterization sheet itself: [`methods/rule_error_profiles/`](https://github.com/giannella/snap_qc/tree/main/methods/rule_error_profiles).*
+*Detail: [detailed record](modeling_findings_detailed.md#29-characterizing-what-each-delivered-rule-finds-so-a-state-can-choose-its-own-rules-2026-08-04), §29. Artifacts, including the characterization sheet itself: [`research/methods/rule_error_profiles/`](https://github.com/giannella/snap_qc/tree/main/research/methods/rule_error_profiles).*
 
 ## 30. Out-of-fold ordering does not reproduce at deliverable scale, and how much the mining draw decides
 
@@ -1116,7 +1116,7 @@ Coverage on error-case variances is near total: NATURE 1.000, AGENCY 1.000, DISC
 > single mine accounts for much of the churn seen here, with the data half and the
 > data volume sharing the remainder in a split this pair of studies cannot separate.
 
-Pre-registered in `methods/preregistration_national_only_xfit_2026-08-05.md` before
+Pre-registered in `research/methods/preregistration_national_only_xfit_2026-08-05.md` before
 any result existed, including both bars and the decision rules.
 
 ### Why national-only
@@ -1228,7 +1228,7 @@ The pre-registered rule fires: section 22 does not generalise to the deliverable
 the line is dropped, K-fold cross-fitting is not warranted, and the blended version
 stays shelved. No pipeline change.
 
-*Detail and artifacts: [detailed record](modeling_findings_detailed.md#30-out-of-fold-ordering-does-not-reproduce-at-deliverable-scale-and-how-much-the-mining-draw-decides-2026-08-05), §30. Artifacts: [`methods/national_only_xfit/`](https://github.com/giannella/snap_qc/tree/main/methods/national_only_xfit).*
+*Detail and artifacts: [detailed record](modeling_findings_detailed.md#30-out-of-fold-ordering-does-not-reproduce-at-deliverable-scale-and-how-much-the-mining-draw-decides-2026-08-05), §30. Artifacts: [`research/methods/national_only_xfit/`](https://github.com/giannella/snap_qc/tree/main/research/methods/national_only_xfit).*
 
 ## 31. Seed stability: the deep pool covers the same errors; the top of the ranking does not
 
@@ -1338,7 +1338,7 @@ at-max-benefit feature question before the next delivery-list build.
   study only establishes that deep coverage is seed-stable, which is the
   necessary condition.
 
-*Detail and artifacts: [detailed record](modeling_findings_detailed.md#31-seed-stability-the-deep-pool-covers-the-same-errors-the-top-of-the-ranking-does-not-2026-08-05), §31. Artifacts: [`methods/seed_stability_v2/`](https://github.com/giannella/snap_qc/tree/main/methods/seed_stability_v2).*
+*Detail and artifacts: [detailed record](modeling_findings_detailed.md#31-seed-stability-the-deep-pool-covers-the-same-errors-the-top-of-the-ranking-does-not-2026-08-05), §31. Artifacts: [`research/methods/seed_stability_v2/`](https://github.com/giannella/snap_qc/tree/main/research/methods/seed_stability_v2).*
 
 ## 32. Marginal precision of delivered rules: the walk's adverse selection is real, about 3 to 4 points, and not recoverable at public scale
 
@@ -1421,7 +1421,7 @@ signal lives in narrow rules; and every ordering intervention tested against the
 plain lower bound has lost or failed to transfer (sections 18, 20, 30, and this
 section). A pairwise diagnostic on existing artifacts precedes any arm.
 
-*Detail and artifacts: [detailed record](modeling_findings_detailed.md#32-marginal-precision-of-delivered-rules-the-walks-adverse-selection-is-real-about-3-to-4-points-and-not-recoverable-at-public-scale-2026-08-06), §32. Artifacts: [`methods/marginal_precision_diagnostic/`](https://github.com/giannella/snap_qc/tree/main/methods/marginal_precision_diagnostic).*
+*Detail and artifacts: [detailed record](modeling_findings_detailed.md#32-marginal-precision-of-delivered-rules-the-walks-adverse-selection-is-real-about-3-to-4-points-and-not-recoverable-at-public-scale-2026-08-06), §32. Artifacts: [`research/methods/marginal_precision_diagnostic/`](https://github.com/giannella/snap_qc/tree/main/research/methods/marginal_precision_diagnostic).*
 
 ## 33. A fresh-share floor in the delivery walk clears the pre-registered bar; a candidate pending second-era replication
 
@@ -1447,7 +1447,7 @@ the quality of its marginal slice, costing 3 to 4 points of capacity-weighted
 precision, concentrated on the ~43% of capacity where fresh share falls below
 0.99, and unrecoverable by outcome-based reordering (marginal slices, median
 1-2 cases, support no statistic). A pre-registered six-instrument diagnostic
-(`methods/profile_distance_diagnostic_plan_2026-08-06.md`) then raced
+(`research/methods/profile_distance_diagnostic_plan_2026-08-06.md`) then raced
 outcome-free dissimilarity measures with a split-half stability certificate as
 an eligibility gate and permutation nulls per instrument: flag-overlap fresh
 share was the ONE SIGNAL (tercile gap in realized FY2024 marginal precision
@@ -1457,7 +1457,7 @@ naive-Bayes feature divergence, profile TV distance, signature distance, and a
 consensus all posted large all-capacity gaps that FAILED the pre-stated
 restriction to f < 0.99 capacity: their apparent signal was the fresh-share
 structure itself, not incremental information. The pre-committed consequence
-was this stage-2 re-walk (`methods/stage2_freshshare_rewalk_plan_2026-08-06.md`),
+was this stage-2 re-walk (`research/methods/stage2_freshshare_rewalk_plan_2026-08-06.md`),
 one shot on the section 30 bar.
 
 **The mechanism** is a two-pass walk: a priority pass keeps a rule only if its
@@ -1498,7 +1498,7 @@ and nothing here touches the LCB ordering statistic, which remains settled
 pre-committed to close at public scale, and no alternative mechanism or
 threshold was to be tried on this outcome.
 
-*Detail and artifacts: [detailed record](modeling_findings_detailed.md#33-a-fresh-share-floor-in-the-delivery-walk-clears-the-pre-registered-bar-a-candidate-pending-second-era-replication-2026-08-06), §33. Artifacts: [`methods/freshshare_rewalk/`](https://github.com/giannella/snap_qc/tree/main/methods/freshshare_rewalk), [`methods/profile_distance_diagnostic/`](https://github.com/giannella/snap_qc/tree/main/methods/profile_distance_diagnostic).*
+*Detail and artifacts: [detailed record](modeling_findings_detailed.md#33-a-fresh-share-floor-in-the-delivery-walk-clears-the-pre-registered-bar-a-candidate-pending-second-era-replication-2026-08-06), §33. Artifacts: [`research/methods/freshshare_rewalk/`](https://github.com/giannella/snap_qc/tree/main/research/methods/freshshare_rewalk), [`research/methods/profile_distance_diagnostic/`](https://github.com/giannella/snap_qc/tree/main/research/methods/profile_distance_diagnostic).*
 
 ## 34. The fresh-share floor replicates on the second era; two-era validated, promotion pending
 
@@ -1518,7 +1518,7 @@ threshold was to be tried on this outcome.
 > conservative alternative. The floor is now validated on two eras; shipping
 > it is a MINOR version bump and a project-lead call.
 
-Pre-registered in `methods/era2_freshshare_replication_plan_2026-08-06.md`
+Pre-registered in `research/methods/era2_freshshare_replication_plan_2026-08-06.md`
 (approved with a +0.005 era-2 bar whose power arithmetic is in the plan: SE
 ~0.0108 on the 47-state median, 74% power against the era-1 effect, joint
 two-stage false-positive rate ~5.5%; the shipping claim is therefore a
@@ -1564,7 +1564,7 @@ without giving back error dollars at the 5% budget. At 0.60 the 10%-budget
 dollar costs seen on era 1 (-0.0158 unweighted on the blended grid, -0.0184
 on the bridge) shrank to -0.0018 on era 2.
 
-*Detail and artifacts: [detailed record](modeling_findings_detailed.md#34-the-fresh-share-floor-replicates-on-the-second-era-two-era-validated-promotion-pending-2026-08-06), §34. Artifacts: [`methods/freshshare_rewalk_era2/`](https://github.com/giannella/snap_qc/tree/main/methods/freshshare_rewalk_era2) (bridge outputs in `bridge/`).*
+*Detail and artifacts: [detailed record](modeling_findings_detailed.md#34-the-fresh-share-floor-replicates-on-the-second-era-two-era-validated-promotion-pending-2026-08-06), §34. Artifacts: [`research/methods/freshshare_rewalk_era2/`](https://github.com/giannella/snap_qc/tree/main/research/methods/freshshare_rewalk_era2) (bridge outputs in `bridge/`).*
 
 ## 35. Vocabulary attribution: the 26-feature package has the same performance as 16-feature
 
@@ -1736,7 +1736,7 @@ rules moves the median state by exactly 0.000.
 > (median +0.0092 / +0.0169). This is a package-level comparison
 > (vocabulary + pools + build walk + frame together); the walk alone is
 > worth ~+0.0118 of it at 5% (section 34). Promoted to
-> `state_delivery_lists/` as v2.5.0 on 2026-08-14.
+> `archive/state_delivery_lists/` as v2.5.0 on 2026-08-14.
 
 Two full cycles a day apart also priced this week's correctness changes
 (the BBCE swap, indicator-text canonicalization, the Illinois fix) at

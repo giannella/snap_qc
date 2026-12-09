@@ -30,11 +30,11 @@
 # Caveat: held-out tests on the public frame cannot show the internal-data
 # effect, because test years carry the same reconstruction; "without pile
 # cases" is a sensitivity, not a prediction of internal-data precision.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/reconstruction_income_piles/pile_diagnostic.R > methods/reconstruction_income_piles/pile_diagnostic.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/reconstruction_income_piles/pile_diagnostic.R > research/methods/reconstruction_income_piles/pile_diagnostic.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
-OUT <- "methods/reconstruction_income_piles"
+OUT <- "research/methods/reconstruction_income_piles"
 LCB_Z <- 2.326; TAG <- 0.25
 stamp <- function(...) cat(sprintf("[%s] %s\n", format(Sys.time(), "%H:%M:%S"), sprintf(...)))
 hh_group_of <- function(n) {
@@ -88,7 +88,7 @@ piles_tbl <- data.frame(fiscal_year = adf$fiscal_year, size = size6, note = note
 write.csv(piles_tbl, file.path(OUT, "piles_fy2022_2024.csv"), row.names = FALSE)
 
 ## ---- the shipped lists' rules -----------------------------------------------
-files <- Sys.glob("state_delivery_lists/*_delivery_*_2022_2024_budget*.csv")
+files <- Sys.glob("archive/state_delivery_lists/*_delivery_*_2022_2024_budget*.csv")
 stopifnot(length(files) == 196L)
 meta <- function(fn) {
   b <- basename(fn)

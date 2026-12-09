@@ -1,7 +1,7 @@
 # Do different partitions flag the SAME cases in different ways, or different
 # cases?
 #
-# methods/partition_signature_overlap_v2.R showed the top of the ranked pool is
+# research/methods/partition_signature_overlap_v2.R showed the top of the ranked pool is
 # nearly partition-specific: two partitions' top-100 share 3.2% of signatures and
 # essentially 0% of exact rule texts. That is a statement about the RULES. It
 # says nothing about whether the delivered lists do the same work.
@@ -28,8 +28,8 @@ source("shared/rule_mining_helpers.R")
 TRAIN_YEARS <- c("2022", "2023"); TEST_YEAR <- "2024"
 BUDGETS <- c(0.05, 0.10); BUFFER_MULT <- 3
 LCB_Z <- 2.326; FDR_ALPHA <- 0.10; MIN_N <- 30; TOPK <- 20000; REPS <- 5
-MINES   <- "methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines"
-OUT_DIR <- "methods/national_only_xfit"
+MINES   <- "research/methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines"
+OUT_DIR <- "research/methods/national_only_xfit"
 # a spread of caseload sizes and base rates rather than all 49, since the
 # question is about typical behaviour and each state costs a flag build
 TARGETS <- c("California", "Texas", "Michigan", "Massachusetts", "Arizona",

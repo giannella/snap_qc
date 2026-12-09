@@ -1,4 +1,4 @@
-# Constraints: see methods/known_constraints.md#rule-mining-helpers
+# Constraints: see research/methods/known_constraints.md#rule-mining-helpers
 # ──────────────────────────────────────────────────────────────────────────────
 # rule_mining_helpers.R — shared machinery for the post-{pre} rule-mining stack
 #
@@ -68,7 +68,7 @@ prep_features <- function(df, features) {
 # down-corrected cases of the same fiscal year and household size (sizes 6+
 # pooled). Reads the *_nominal columns where present (v2.7+ frames carry the
 # CPI-adjusted amounts in rawearn / rawunearn), else rawearn / rawunearn.
-# Diagnostic: methods/reconstruction_income_piles/pile_diagnostic.R.
+# Diagnostic: research/methods/reconstruction_income_piles/pile_diagnostic.R.
 income_pile_rows <- function(df, min_n = 10L) {
   notes <- as.character(df$correctednotes)
   size6 <- pmin(suppressWarnings(as.numeric(as.character(df$cert_HH_size_FS_n))), 6)

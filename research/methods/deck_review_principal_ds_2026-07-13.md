@@ -4,7 +4,7 @@ Reviewer persona: principal-level applied-ML / decision-science IC with
 public-sector presentation experience; brief was organization, decision-
 usefulness, chart craft, framing, and gaps fillable without new runs.
 Review produced against viz_exploration/revC_text_dump.txt +
-methods/modeling_findings.md.
+research/methods/modeling_findings.md.
 
 ## 1. The one-sentence test
 

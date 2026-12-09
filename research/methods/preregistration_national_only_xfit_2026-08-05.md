@@ -109,14 +109,14 @@ Jaccard compares composition only.
 
 The blended deliverable with state pools, K-fold cross-fitting, any claim about
 the 40k-100k internal case files a state holds, and any change to
-`state_delivery_lists/`. Each is gated on the results above.
+`archive/state_delivery_lists/`. Each is gated on the results above.
 
 ## Artifacts
 
-`methods/national_only_xfit_v2.R` (runner `runners/run_national_only_xfit.R`),
-`methods/partition_case_overlap_v2.R` (runner
-`runners/run_partition_case_overlap.R`),
-`methods/partition_signature_overlap_v2.R`. Outputs to
-`methods/national_only_xfit/`. All three read the cached mines in
-`methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines`; none of
+`research/methods/national_only_xfit_v2.R` (runner `shared/runners/run_national_only_xfit.R`),
+`research/methods/partition_case_overlap_v2.R` (runner
+`shared/runners/run_partition_case_overlap.R`),
+`research/methods/partition_signature_overlap_v2.R`. Outputs to
+`research/methods/national_only_xfit/`. All three read the cached mines in
+`research/methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines`; none of
 them mine.

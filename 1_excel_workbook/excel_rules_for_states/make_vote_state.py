@@ -8,7 +8,7 @@ The rules tab carries the state's shipped list exactly as in the standard
 build (Include? = TRUE; Vote? follows Include? since 2026-11-12, so the
 included rules vote; before, Vote? = FALSE) and, below it, the 300 national
 vote rules (Rule 1001 on; Include? = FALSE, Vote? = TRUE). Expected error $
-comes from the fixed national table (methods/vote_scoring/deploy/), scaled to
+comes from the fixed national table (research/methods/vote_scoring/deploy/), scaled to
 the state's FNS FY2025 payment error rate. "Start Here" leads with the 5.2.b
 ranking's figures on the testing data (make_vote.py, 2026-11-12).
 
@@ -49,7 +49,7 @@ from compact_formulas import compact                   # noqa: E402
 BUILD_DIR = os.path.join(PKG, '.build')
 FOLDER = {'WA': 'washington', 'DC': 'district_of_columbia', 'MI': 'michigan'}
 VOTE_RULES = os.environ.get('SNAP_VOTE_RULES_CSV') or os.path.join(
-    REPO, 'methods', 'vote_scoring', 'deploy', 'vote_rules_fy2022_2023.csv')
+    REPO, 'research', 'methods', 'vote_scoring', 'deploy', 'vote_rules_fy2022_2023.csv')
 
 
 def vote_expectations(plain_xlsx, effective_csv):

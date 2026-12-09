@@ -8,12 +8,12 @@
 #      against arm A.
 # Night 1's arms (A, A_seed118, D, E at mtry 2) are read from disk as the
 # mtry-2 references. Descriptive: the screen for more seeds is not evidence.
-#   Rscript methods/bbce_limit_features/readout_night2.R
+#   Rscript research/methods/bbce_limit_features/readout_night2.R
 suppressMessages(library(dplyr))
 options(width = 220)
 setwd(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"))
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
-D <- if (SMOKE) "methods/bbce_limit_features/smoke" else "methods/bbce_limit_features"
+D <- if (SMOKE) "research/methods/bbce_limit_features/smoke" else "research/methods/bbce_limit_features"
 LAB <- c(A = "A: shipped 19, mtry 2", A_seed118 = "A, mtry 2, seed 118 (seed noise)",
          D = "D: + distance + limit, mtry 2", E = "E: + income % of poverty + limit, mtry 2",
          A_mtry3 = "A: shipped 19, mtry 3", D_mtry3 = "D: + distance + limit, mtry 3", E_mtry3 = "E: + income % of poverty + limit, mtry 3",
@@ -21,13 +21,13 @@ LAB <- c(A = "A: shipped 19, mtry 2", A_seed118 = "A, mtry 2, seed 118 (seed noi
          A_mtry4_seed118 = "A, mtry 4, seed 118 (seed noise)", T1 = "T1: + six light state options, mtry 2")
 # the largest three-seed range of errors caught in this window (CPI-off 25 / 6,
 # 09-29 18 / 57, final 21 / 43; xgboost + ranger pools;
-# methods/v270_seed_replicates/fy2022/readout.md)
+# research/methods/v270_seed_replicates/fy2022/readout.md)
 YARD <- c(`0.05` = 25, `0.1` = 57)
 # Tier 1 subgroups, written by light_support.R from the frame and the option
 # tables: states whose light options differ between some FY2017-19 year and
 # FY2022; states whose SMD is below Part B minus $35 in FY2022 (no state is
 # below it in FY2017-19)
-sgc <- read.csv("methods/bbce_limit_features/light_subgroups.csv")
+sgc <- read.csv("research/methods/bbce_limit_features/light_subgroups.csv")
 T1_CHANGED <- sgc$state[sgc$subgroup == "light_option_changed"]
 SMD_BELOW_22 <- sgc$state[sgc$subgroup == "smd_below_line_fy2022"]
 stopifnot(length(T1_CHANGED) == 20, length(SMD_BELOW_22) == 8)

@@ -1,6 +1,6 @@
 # Readout for the CPI-inflation test (design note: design_note.md).
-#   Rscript methods/cpi_inflate_test/readout.R            # full outputs
-#   SMOKE=1 Rscript methods/cpi_inflate_test/readout.R    # smoke outputs
+#   Rscript research/methods/cpi_inflate_test/readout.R            # full outputs
+#   SMOKE=1 Rscript research/methods/cpi_inflate_test/readout.R    # smoke outputs
 # Run from the worktree root. Reads the per-arm pools / sweeps / lists written
 # by cpi_inflate_oneyear_ahead_v2.R, the frame diff and the frames, and writes:
 #   readout_family.csv       rule-level aggregates by window x arm x scope x group
@@ -28,9 +28,9 @@
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
-OUT <- "methods/cpi_inflate_test/out"
+OUT <- "research/methods/cpi_inflate_test/out"
 IN  <- if (SMOKE) file.path(OUT, "smoke") else OUT
-FR  <- "methods/cpi_inflate_test/frames"
+FR  <- "research/methods/cpi_inflate_test/frames"
 ERAS <- c("1718_19", "2223_24", "1719_22")
 ARMS <- c("nominal", "cpi", "nominal_seed2", "cpi_seed2")
 YEARS  <- list("1718_19" = c(2017, 2018, 2019), "2223_24" = c(2022, 2023, 2024),

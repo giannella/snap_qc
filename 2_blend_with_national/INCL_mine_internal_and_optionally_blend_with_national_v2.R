@@ -12,7 +12,7 @@
 # Benjamini-Hochberg FDR 10% against the stratum base rate AND n >= 30,
 # ranked by the one-sided 99% Wilson lower confidence bound of precision.
 # The national side is the published pool artifact
-# archive/national_rule_pool_2022_2024_v270.rds (the admitted
+# 2_blend_with_national/national_rule_pool_2022_2024_v270.rds (the admitted
 # candidate rules behind the shipped v2.7 lists, mined 2026-09-24 on the
 # CPI-adjusted public frame: dollar fields in 2026 dollars, utilities as the
 # SUA tier). The v2.5.0 pool (raw utilities dollars, 60,920 rules) is kept
@@ -27,7 +27,7 @@
 # NATIONAL = "remine" mines the national pool fresh from the public frame
 # (PUBLIC_FRAME, years NATIONAL_YEARS) instead of reading the published pool,
 # with the recipe that built the published pool: the national-pool step of
-# methods/v250_build_staged_lists_utilsua_v2.R (19-feature vocabulary, 0/1
+# research/methods/v250_build_staged_lists_utilsua_v2.R (19-feature vocabulary, 0/1
 # indicators canonicalized, any-error target, household-size strata from
 # cert_HH_size_FS_n, joint BH FDR 10% + n >= 30, 99% LCB order, the
 # reconstruction-mismatch and income-pile tags, and the displacement halt).
@@ -69,7 +69,7 @@ source("shared/rule_mining_helpers.R")
 if (!exists("INTERNAL_CSV"))
   INTERNAL_CSV  <- "internal_cases.csv"                # your case file
 if (!exists("NATIONAL_POOL"))
-  NATIONAL_POOL <- "archive/national_rule_pool_2022_2024_v270.rds"
+  NATIONAL_POOL <- "2_blend_with_national/national_rule_pool_2022_2024_v270.rds"
 if (!exists("OUT_CSV"))
   OUT_CSV       <- "blended_rules_ranked.csv"
 if (!exists("BUDGET"))
@@ -145,7 +145,7 @@ cat(sprintf("your pool: %d candidate rules mined, %d admitted\n", nrow(rdf), nro
 
 ## ---- national pool: published, or re-mined from the public frame -----------
 # The re-mine is the national-pool step of
-# methods/v250_build_staged_lists_utilsua_v2.R (the build behind the published
+# research/methods/v250_build_staged_lists_utilsua_v2.R (the build behind the published
 # pool), with its per-rule mismatch and pile counts taken in one scoring pass.
 MM_TAG_SHARE <- 0.25; MM_POOL_MAX <- 0.02; MM_TOP40_MAX <- 1L; MM_TOP10_MAX <- 0L
 PILE_TAG_SHARE <- 0.25

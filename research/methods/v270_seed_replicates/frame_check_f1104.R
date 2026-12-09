@@ -2,7 +2,7 @@
 # against the frame f1030 (e3714039).
 #   a = additional_data/reg_model_data.rds (f1030, e3714039) before promotion; archive_data/reg_model_data_f1030_e3714039.rds after
 #   b = reg_model_data.rds (rebuilt 2026-11-04 by the munging script at 7d9fe2d)
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/v270_seed_replicates/frame_check_f1104.R
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/v270_seed_replicates/frame_check_f1104.R
 suppressMessages(library(dplyr))
 setwd("C:/Users/ericg/snap_qc_v27")
 source("shared/rule_mining_helpers.R")

@@ -1,6 +1,6 @@
 # Challenger benchmark, step 3: score every learner's test-year ranking against model B (2026-11-12). See design_note.md.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" 04_score.R
-# Scoring is the evaluation benchmark's: methods/eval_benchmark/score_ranking.R on eval_benchmark_f1109.rds. B is
+# Scoring is the evaluation benchmark's: research/methods/eval_benchmark/score_ranking.R on eval_benchmark_f1109.rds. B is
 # read from its stored scores (out_f1109_eval), never refit.
 # The three top metrics (project lead, 2026-11-12, set before any challenger was scored), each pooled over the 49
 # states on kept cases:

@@ -2,7 +2,7 @@
 
 Principal data scientist review, 2026-11-14. Fresh read; I did not take part in the benchmark or the earlier reviews. Nothing here is a finding until the project lead logs it. No model from the project was fitted and no existing file was changed.
 
-Read first: `methods/findings_ledger.md` (whole), the principal-data-scientist skill, `known_constraints.md` (new study scripts, routing), section 54 in both findings docs, this folder's `README.md`, design notes, `results/` and the earlier blend review, the state package (`methods/case_predictions/snap_case_model/`: `README.md`, `MODEL_CARD.md`, `install_packages.R`, `make_case_model_package.R`), the repo `README.md`, `VERSIONING.md`, `CHANGELOG.md`, `check_doc_consistency.sh`, and `INCL_mine_internal_and_optionally_blend_with_national_v2.R`.
+Read first: `research/methods/findings_ledger.md` (whole), the principal-data-scientist skill, `known_constraints.md` (new study scripts, routing), section 54 in both findings docs, this folder's `README.md`, design notes, `results/` and the earlier blend review, the state package (`4_prediction_model/snap_case_model/`: `README.md`, `MODEL_CARD.md`, `install_packages.R`, `make_case_model_package.R`), the repo `README.md`, `VERSIONING.md`, `CHANGELOG.md`, `check_doc_consistency.sh`, and `2_blend_with_national/INCL_mine_internal_and_optionally_blend_with_national_v2.R`.
 
 Marks: **(verified)** means I compared it with a file or ran a small check today. **(inferred)** is my judgment or arithmetic from figures in the files.
 
@@ -11,7 +11,7 @@ Marks: **(verified)** means I compared it with a file or ran a small check today
 - **The write-up is accurate.** I traced more than 200 figures from section 54, the ledger rows and this folder's README to the files in `results/` and found no wrong number. Seven corrections are listed in section 2; none changes a reading.
 - **Recommendation: option (b), narrowed.** Build a small trainable kit in R that a state fits on its own reviewed cases with its own columns. xgboost is the main arm. The xgboost + CatBoost blend is an optional arm that runs only if CatBoost is installed. The shipped model B is the reference arm where the state can supply its 21 columns. Do not ship a second pre-trained model (option a).
 - **The second learner is not the right main question for a state.** On public data the blend is worth an expected 0.2 to 0.5 points at 10% and nothing at 5%. A state file cannot resolve that. What a state can test, and what the project has never tested, is whether a model fitted on the state's own columns and labels beats the shipped model on the state's own held-back cases. Ask that; carry the blend along as a free second line in the output.
-- **It should live at `methods/case_predictions/state_fit_kit_experimental/`**, with a zip on a GitHub pre-release, and one short "Experimental" paragraph in the repo README. Model B, the model card, the v2.8.0 package zip, the workbooks, GUIDANCE and the published figures do not change.
+- **It should live at `research/methods/case_predictions/state_fit_kit_experimental/`**, with a zip on a GitHub pre-release, and one short "Experimental" paragraph in the repo README. Model B, the model card, the v2.8.0 package zip, the workbooks, GUIDANCE and the published figures do not change.
 
 ## 2. Review of the section 54 write-up
 
@@ -78,7 +78,7 @@ Minor, at the author's discretion:
 
 - It answers a question the project cannot answer from public data. The model card's first limit is that B has never been tested on a state's own records. The ledger has carried "hybrid internal + national at a real state" as open and blocked on an engagement.
 - It is the only form that can use transaction variables or any other column the public file lacks.
-- There is a precedent in the repo for rules and none for the per-case model (verified). `INCL_find_inclusion_rules_by_hh_size_v2.R` takes an editable `features` vector and `TARGET_IS_ERROR`, numeric, logical or two-level factor columns only. `INCL_mine_internal_and_optionally_blend_with_national_v2.R` mines a state's internal file with the fixed 19 features. Nothing fits a per-case model on a state's file. `predict.R` ignores extra columns.
+- There is a precedent in the repo for rules and none for the per-case model (verified). `research/INCL_find_inclusion_rules_by_hh_size_v2.R` takes an editable `features` vector and `TARGET_IS_ERROR`, numeric, logical or two-level factor columns only. `2_blend_with_national/INCL_mine_internal_and_optionally_blend_with_national_v2.R` mines a state's internal file with the fixed 19 features. Nothing fits a per-case model on a state's file. `predict.R` ignores extra columns.
 - The cost is real: it is a new state-facing product with no held-out validation of its own. Section 6 says what the project's rules require for that.
 
 **(c) Both. Not recommended.** Option (a) adds cost and no information.
@@ -152,7 +152,7 @@ The three figures per arm are the project's: share of error dollars at 5%, the s
 ## 5. Where it should live
 
 ```
-methods/case_predictions/state_fit_kit_experimental/
+research/methods/case_predictions/state_fit_kit_experimental/
   README.md                      what it is and is not; setup; how to read the output; what to send back
   fit_and_compare.R              the one script a state runs
   config_template.R              the block a state edits (file, label, amount, date, columns)
@@ -161,17 +161,17 @@ methods/case_predictions/state_fit_kit_experimental/
   R/                             read_input.R, split.R, fit_xgb.R, fit_catboost.R, score.R, report.R
   example/                       one state's public QC cases as an example file, and the expected summary
   DESIGN.md                      the four-item design note and the reading rule for returned results
-methods/case_predictions/make_state_fit_kit.R    builds dist/snap_case_fit_kit_experimental_v0.1.zip
+research/methods/case_predictions/make_state_fit_kit.R    builds dist/snap_case_fit_kit_experimental_v0.1.zip
 ```
 
-- **In the repo.** Under `methods/`, beside the package source. `VERSIONING.md` already says everything under `methods/` is research code with no compatibility promise, so no new rule is needed. The folder name carries the word "experimental".
+- **In the repo.** Under `research/methods/`, beside the package source. `VERSIONING.md` already says everything under `research/methods/` is research code with no compatibility promise, so no new rule is needed. The folder name carries the word "experimental".
 - **Release asset.** The zip goes on a GitHub pre-release tagged `fit-kit-v0.1-experimental`. A pre-release is not what `releases/latest` serves, so the README's workbook link keeps pointing at v2.8.1 (GitHub behaviour as I know it; not checked today). The link the lead sends a colleague is the pre-release page or the folder's README.
 - **README.** One short block under "Where to start", after the two alternate routes, headed "Experimental: fit a case model on your own cases", two sentences and the link. Not in the "State agencies" line at the top, which should keep sending states to the workbook.
 - **GUIDANCE.** Nothing. The doc checker requires every GUIDANCE bullet to cite a findings section, and no finding supports the kit.
-- **Evidence.** `methods/challenger_blend_candidate/` stays as the record of the blend. The kit README links to it and to section 54.
+- **Evidence.** `research/methods/challenger_blend_candidate/` stays as the record of the blend. The kit README links to it and to section 54.
 - **Label.** "Experimental" in the folder name, the zip name, the README title, the first line of console output and the header of `summary_to_share.csv`.
 
-**What must not change.** `methods/case_predictions/snap_case_model/` and the v2.8.0 zip; `MODEL_CARD.md`; the deploy bundle; the workbooks and `state_delivery_lists/`; the README map and its figures; the target of `releases/latest`; the ledger rows for B. The package README should not gain a pointer to the kit, because that would change the zip.
+**What must not change.** `4_prediction_model/snap_case_model/` and the v2.8.0 zip; `MODEL_CARD.md`; the deploy bundle; the workbooks and `archive/state_delivery_lists/`; the README map and its figures; the target of `releases/latest`; the ledger rows for B. The package README should not gain a pointer to the kit, because that would change the zip.
 
 **The paragraph a state colleague reads first.**
 
@@ -180,12 +180,12 @@ methods/case_predictions/make_state_fit_kit.R    builds dist/snap_case_fit_kit_e
 ## 6. What the project's rules require before it goes to a state
 
 1. **Design note to the lead** (four items): the question in one sentence; what varies, one component at a time (columns, then learner); support after the split, with the stops above; what the ledger says, cited (the single-state hazard and the national-default rows, sections 9 and 14; the section 46 leak; the section 51 fill rule; section 54).
-2. **Written under the principal-data-scientist skill, then a fresh senior-statistician review** of the script and the note before it is committed (`known_constraints.md`, routing). The kit is a new script under `methods/`. The reviewer should look hardest at the split, the early stopping, the leak guards, and what the output claims when the labeled cases are not a random sample.
+2. **Written under the principal-data-scientist skill, then a fresh senior-statistician review** of the script and the note before it is committed (`known_constraints.md`, routing). The kit is a new script under `research/methods/`. The reviewer should look hardest at the split, the early stopping, the leak guards, and what the output claims when the labeled cases are not a random sample.
 3. **A dry run on public data, as a state would run it.** For each of the 49 states, treat the state's public rows as its file: fit through FY2023, hold back FY2024, three arms plus B. It takes minutes and stays well under 8 GB. It checks the plumbing against the benchmark file and tells the lead what to expect; my expectation is that own-state fits lose to B without B's score as an input (inferred). It is a new study script, so items 1 and 2 cover it.
 4. **A reading rule for returned results, written before any come back**, as was done for the pile test now out with a state partner. Three levels (ahead, supported, not distinguishable), with the power stated for the state's number of held-back cases, so that a small real gain is not read as a failure and a noisy one is not read as a win.
 5. **A self-check** on the example file that reproduces an expected summary within a tolerance (training is not byte-identical across xgboost versions; CRAN is now at 3.2.1.1, the package was built with 3.1.2.1).
 6. **Logging.** The dry run is logged as a findings section marked exploratory. The ledger gets an Open-work row ("per-case model fitted on a state's own file: kit at this path, untested on state records, awaiting returns"), not a claim row. The blend row's "not in the state package" stands; add "offered as an optional arm of the experimental kit" if the lead decides so.
-7. **CHANGELOG and version.** No version bump. A one-line "Added (experimental)" entry under Unreleased is consistent with how the evaluation benchmark and section 53 were entered, and is the lead's decision. Run `methods/check_doc_consistency.sh` after any doc change.
+7. **CHANGELOG and version.** No version bump. A one-line "Added (experimental)" entry under Unreleased is consistent with how the evaluation benchmark and section 53 were entered, and is the lead's decision. Run `research/methods/check_doc_consistency.sh` after any doc change.
 8. **The state-facing README** goes through the content-designer skill, as the package README did (inferred from the skill being in the repo; not confirmed).
 
 Nothing in the rules lets the kit enter the recommended workflow. "Nothing enters the recommended workflow without held-out-year validation" applies, and the kit has none on state records. That is what the experimental label is for.

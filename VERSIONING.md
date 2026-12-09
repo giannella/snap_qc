@@ -8,7 +8,7 @@ are announced.
 Methodology changes follow the same discipline: explored head-to-head,
 validated on data that never judged them, then adopted or retired in writing.
 
-![How we determine what is adopted or retired](presentation_figures/refinement_loop.png)
+![How we determine what is adopted or retired](research/presentations/presentation_figures/refinement_loop.png)
 
 ## What counts as the public interface
 
@@ -23,7 +23,7 @@ breaking change:
 3. **File locations of published artifacts:** where rule lists and outputs
    live in the repository.
 
-Everything under `methods/` is **research code**: studies, benchmarks, and
+Everything under `research/methods/` is **research code**: studies, benchmarks, and
 one-off analyses. It may change or be superseded at any time and is not
 covered by compatibility promises. Everything under `archive/` is **frozen**:
 kept exactly as published, never edited, so results and external references
@@ -48,7 +48,7 @@ progress between releases.
 ## Release cadence and restraint
 
 Version numbers track the user contract, not our research activity. The
-`methods/` folder exists so that exploration never disturbs anyone's
+`research/methods/` folder exists so that exploration never disturbs anyone's
 workflow; by the same principle, exploration never drives a release. Auditions,
 sweeps, and retired claims accumulate quietly on `main` and in
 the findings file. A release is cut only when the recommended workflow or
@@ -65,7 +65,7 @@ worth it. Renaming things for tidiness alone is not such a reason.
   plain language, with migration notes where needed. If you only read one
   file before updating, read this one.
 - Method-level results and the evidence behind recommendations live in
-  `methods/modeling_findings.md`; design decisions in `methods/design_*.md`.
+  `research/methods/modeling_findings.md`; design decisions in `research/methods/design_*.md`.
 
 ## How we keep existing workflows working
 

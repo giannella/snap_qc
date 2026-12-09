@@ -44,7 +44,7 @@ res$rel_se <- res$se / res$simple_per_case
 res$needed_gain_indep <- 0.20 + 1.96 * res$rel_se * sqrt(1 + 1.44)
 res$needed_gain_r05 <- 0.20 + 1.96 * res$rel_se * sqrt(1 + 1.44 - 1.2)
 print(res %>% mutate(across(where(is.numeric), ~ round(.x, 3))), row.names = FALSE)
-write.csv(res, sprintf("methods/vote_scoring/noise_check_%s.csv", LABEL), row.names = FALSE)
+write.csv(res, sprintf("research/methods/vote_scoring/noise_check_%s.csv", LABEL), row.names = FALSE)
 cat("\nstate-level spread at the top 2% (median state reviews", median(sapply(S, function(ix) max(1, round(0.02 * length(ix))))), "cases):\n")
 pc <- sapply(S, function(ix) { f <- topk(ix, te$score[ix], 0.02); sum(te$amt[f]) / length(f) })
 print(round(quantile(pc, c(0, .1, .25, .5, .75, .9, 1)), 1)); cat("states with zero error dollars in their top 2%:", sum(pc == 0), "of", length(pc), "\n")

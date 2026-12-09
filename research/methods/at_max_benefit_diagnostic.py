@@ -9,7 +9,7 @@ data the value would be exactly 1, so a rule that confines `rawben_rel_max` to
 just below 1 would flag them here and nothing there.
 
 This script measures the delivered exposure to that artifact. It changes no
-feature definition and no rule; it only reads `state_delivery_lists/*.csv` and
+feature definition and no rule; it only reads `archive/state_delivery_lists/*.csv` and
 the modelling frame.
 
 Definitions used throughout (stated once, used everywhere):
@@ -34,13 +34,13 @@ that interval [lo, hi) and label the rule:
                      95.72% of truly-at-max cases have unc > 1, so this clause
                      also excludes at-max households.
 
-Outputs (methods/at_max_benefit_diagnostic/):
+Outputs (research/methods/at_max_benefit_diagnostic/):
   rule_classification.csv   one row per delivered rule instance (98 lists)
   affected_rule_eval.csv    one row per unique (stratum, rule) evaluated
   ben_examples.csv          the three example rules from the issue
   README.md                 the numbers, written by this script
 
-Run: python methods/at_max_benefit_diagnostic.py
+Run: python research/methods/at_max_benefit_diagnostic.py
 """
 
 import csv
@@ -53,10 +53,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LISTS = os.path.join(ROOT, "state_delivery_lists")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LISTS = os.path.join(ROOT, "archive", "state_delivery_lists")
 FRAME = os.path.join(ROOT, "reg_model_data.csv")
-OUT = os.path.join(ROOT, "methods", "at_max_benefit_diagnostic")
+OUT = os.path.join(ROOT, "research", "methods", "at_max_benefit_diagnostic")
 os.makedirs(OUT, exist_ok=True)
 
 BAND_LO = 0.987
@@ -105,7 +105,7 @@ def classify(rule):
 
 
 def hh_group_of(n):
-    # same mapping as methods/add_refill_metrics_v2.R
+    # same mapping as research/methods/add_refill_metrics_v2.R
     try:
         n = float(n)
     except (TypeError, ValueError):

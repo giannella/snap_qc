@@ -3,8 +3,8 @@ library(rpart)
 library(rpart.plot)
 
 
-source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_plots_simplified.R")
-source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_functions.R")
+source("5_regression_trees/helpers/regression_tree_plots_simplified.R")
+source("5_regression_trees/helpers/regression_tree_functions.R")
 
 states <- unique(reg_model_data$state)
 
@@ -134,8 +134,8 @@ for (state in states) {
   tree_results[[state]] <- results
   
   # Plot tree
-  plot_path <- paste0("state_income_error_trees_any_timeper/", state, "_reg_2017_2023_any_timeper_basic.png")
-  dir.create("state_income_error_trees_any_timeper", showWarnings = FALSE, recursive = TRUE)
+  plot_path <- paste0("5_regression_trees/output/state_income_error_trees_any_timeper/", state, "_reg_2017_2023_any_timeper_basic.png")
+  dir.create("5_regression_trees/output/state_income_error_trees_any_timeper", showWarnings = FALSE, recursive = TRUE)
   
   plot_pooled_tree(
     tree_model    = tree_model,

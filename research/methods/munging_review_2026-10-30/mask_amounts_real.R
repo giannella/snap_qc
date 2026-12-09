@@ -4,7 +4,7 @@
 # slot, and compare the raw values with the AMOUNT-guided result. Also: how much of the error slot 1 carries in
 # real clean_split cases. Needs scratch/pre7_env.RData (from synthetic_multielement.R). Writes only to scratch/.
 setwd("C:/Users/ericg/snap_qc_v27")
-out <- "methods/munging_review_2026-10-30/scratch/"
+out <- "research/methods/munging_review_2026-10-30/scratch/"
 load(paste0(out, "pre7_env.RData"))
 mydata <- calculate_raw_benefits(mydata)
 mydata$amount_pattern <- amount_pattern(mydata)

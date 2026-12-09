@@ -1,15 +1,15 @@
 # Confirmation window of the case-scoring-by-rule-votes study
-# (methods/vote_scoring/design_note.md, "Arms at confirmation" and "Readout and
+# (research/methods/vote_scoring/design_note.md, "Arms at confirmation" and "Readout and
 # bars"; specification fixed in "Exploration result", 2026-10-28).
-#   SR_WINDOW=fy2022 Rscript methods/vote_scoring/confirm_window.R   (FY2017-19 rules -> FY2022; decides)
-#   SR_WINDOW=fy2024 Rscript methods/vote_scoring/confirm_window.R   (FY2022-23 rules -> FY2024; must agree)
+#   SR_WINDOW=fy2022 Rscript research/methods/vote_scoring/confirm_window.R   (FY2017-19 rules -> FY2022; decides)
+#   SR_WINDOW=fy2024 Rscript research/methods/vote_scoring/confirm_window.R   (FY2022-23 rules -> FY2024; must agree)
 # For each seed (117-119): the window's own pool is grouped on its mining years,
 # the representative vote over 300 rules is counted on the test year, and the
 # FROZEN FY2019 curve and error-size model of the same seed score the cases.
 # Nothing is fitted on the test year except the secondary tests and the
 # descriptive references' absence of fitting (both references fit on the
 # mining years). VS_SMOKE=1 runs every step at token sizes into a smoke folder.
-# Writes methods/vote_scoring/confirm/<window>/*.csv; confirm_readout.R reads them.
+# Writes research/methods/vote_scoring/confirm/<window>/*.csv; confirm_readout.R reads them.
 WINDOW_ARG <- Sys.getenv("SR_WINDOW"); stopifnot(WINDOW_ARG %in% c("fy2022", "fy2024"))
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
@@ -17,15 +17,15 @@ suppressPackageStartupMessages({ library(glmnet); library(xgboost); library(Matr
 VS_SMOKE <- identical(Sys.getenv("VS_SMOKE"), "1")
 B <- if (VS_SMOKE) 10L else 2000L; NPERM <- if (VS_SMOKE) 4L else 200L
 BUDGETS_ALL <- c(0.01, 0.02, 0.05, 0.10); HARM_GAP <- 0.05
-OUT <- file.path("methods/vote_scoring/confirm", WINDOW, if (VS_SMOKE) "smoke" else "")
+OUT <- file.path("research/methods/vote_scoring/confirm", WINDOW, if (VS_SMOKE) "smoke" else "")
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 POOLS <- list(
-  fy2022 = c(`117` = "methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
-             `118` = "methods/v270_seed_replicates/fy2022/pools/admitted_final_seed118.rds",
-             `119` = "methods/v270_seed_replicates/fy2022/pools/admitted_final_seed119.rds"),
-  fy2024 = c(`117` = "methods/v270_cpi_benchmark/fy2024_cpi/cache/bench_national_117.rds",
-             `118` = "methods/v270_seed_replicates/pools/admitted_final_seed118.rds",
-             `119` = "methods/v270_seed_replicates/pools/admitted_final_seed119.rds"))[[WINDOW]]
+  fy2022 = c(`117` = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
+             `118` = "research/methods/v270_seed_replicates/fy2022/pools/admitted_final_seed118.rds",
+             `119` = "research/methods/v270_seed_replicates/fy2022/pools/admitted_final_seed119.rds"),
+  fy2024 = c(`117` = "research/methods/v270_cpi_benchmark/fy2024_cpi/cache/bench_national_117.rds",
+             `118` = "research/methods/v270_seed_replicates/pools/admitted_final_seed118.rds",
+             `119` = "research/methods/v270_seed_replicates/pools/admitted_final_seed119.rds"))[[WINDOW]]
 set.seed(if (WINDOW == "fy2022") 20261029L else 20261030L)
 
 ## ---- data ---------------------------------------------------------------------
@@ -50,7 +50,7 @@ hh19 <- hh_group_of(a19$cert_HH_size_FS_n); st19 <- as.character(a19$state)
 ben19 <- num(a19$rawben); hsz19 <- num(a19$cert_HH_size_FS_n)
 stopifnot(nrow(a19) == 38155L, sum(ie19) == 3872L)
 S19 <- split(seq_len(nrow(a19)), st19)
-G19 <- readRDS("methods/vote_scoring/fy2019/explore_groups.rds")
+G19 <- readRDS("research/methods/vote_scoring/fy2019/explore_groups.rds")
 
 ## ---- ranking helpers --------------------------------------------------------------
 top_cases <- function(score, tieb, idx = seq_len(NT), budget = 0.05) {
@@ -71,7 +71,7 @@ ca_z <- function(bin, y) {        # Cochran-Armitage trend z, scores = bin index
 
 ## ---- one seed -------------------------------------------------------------------
 run_seed <- function(s) {
-  fz <- readRDS(sprintf("methods/vote_scoring/fy2019/frozen_seed%s.rds", s))
+  fz <- readRDS(sprintf("research/methods/vote_scoring/fy2019/frozen_seed%s.rds", s))
   stopifnot(fz$def == "rep", fz$R == 300L, fz$p_form == "vote", fz$size_model == "benefit_size_vote",
             identical(fz$train_years, c("2017", "2018")), fz$min_bin_errs == MIN_BIN_ERRS)
   # FY2019 votes from the same seed's FY2017-18 groups; refit on all of FY2019 must reproduce the frozen fits

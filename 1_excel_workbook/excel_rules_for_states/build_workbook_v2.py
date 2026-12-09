@@ -96,10 +96,10 @@ REPO = _find_repo(PKG)
 
 def _find_delivery(rel):
     """The delivery list, wherever the state keeps it. Falls back to the repo's
-    tracked state_delivery_lists/ copy, which is the same public artifact."""
+    tracked archive/state_delivery_lists/ copy, which is the same public artifact."""
     base = os.path.basename(rel).replace('_core.csv', '.csv')
     for c in (os.path.join(BASE, rel), os.path.join(REPO, rel),
-              os.path.join(PKG, rel), os.path.join(REPO, 'state_delivery_lists', base)):
+              os.path.join(PKG, rel), os.path.join(REPO, 'archive', 'state_delivery_lists', base)):
         if os.path.isfile(c):
             return os.path.abspath(c)
     raise SystemExit(f'delivery list not found: {rel}')

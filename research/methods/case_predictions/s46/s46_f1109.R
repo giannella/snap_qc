@@ -28,7 +28,7 @@ if (PHASE == "setup") {
   for (f in c(paste0("choices_", WN, ".rds"), "method.rds")) stopifnot(file.copy(file.path(A2, f), file.path(OUT, f), overwrite = FALSE))
   for (wn in WN) saveRDS(list(B = readRDS(file.path(A2, sprintf("S1_%s.rds", wn)))$B), f_rds("S1", wn))   # B's settings only
   stopifnot(method_of() == "holdout")
-  files <- c(file.path(here, c("s46_lib.R", "s46_models.R", "s46_run.R", "s46_f1109.R")), file.path(ROOT, "methods/modeling_findings_detailed.md"),
+  files <- c(file.path(here, c("s46_lib.R", "s46_models.R", "s46_run.R", "s46_f1109.R")), file.path(ROOT, "research/methods/modeling_findings_detailed.md"),
              file.path(OUT, c(paste0("choices_", WN, ".rds"), paste0("S1_", WN, ".rds"), "method.rds")), FRAMES[["f1109"]], FRAMES[["f1104"]])
   h <- vapply(files, function(f) digest(file = f, algo = "sha256"), "")
   writeLines(c(sprintf("manifest_f1109 written %s", format(Sys.time())), sprintf("%s  %s", h, sub(paste0(ROOT, "/"), "", files))),

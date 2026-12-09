@@ -1,10 +1,10 @@
 """
 State registry — every state with a blended delivery list in the snap_qc repo's
-state_delivery_lists/ folder resolves automatically; nothing needs adding here
+archive/state_delivery_lists/ folder resolves automatically; nothing needs adding here
 to build a new state.
 
 Entries are generated from the naming convention
-    state_delivery_lists/blended_delivery_<State_Name>_2022_2024_budget10.csv
+    archive/state_delivery_lists/blended_delivery_<State_Name>_2022_2024_budget10.csv
 (the 10% review-budget list; its `core` rows are what a state reviewing 10% of
 its caseload deploys, and the `buffer` rows extend the pool to 3x depth).
 `build_workbook_v2.py` resolves the path against the snap_qc checkout, so the
@@ -57,9 +57,9 @@ def _default_entry(abbr):
         'fy_label': f'{FY0}–{FY1}',
         'years': _YEARS,
         # SNAP_LIST_DIR (2026-08-22) redirects the source folder, e.g. to a
-        # STAGED candidate build under methods/ for preview workbooks; the
+        # STAGED candidate build under research/methods/ for preview workbooks; the
         # default stays the tracked, shipped folder
-        'delivery_csv': (f'{os.environ.get("SNAP_LIST_DIR", "state_delivery_lists")}'
+        'delivery_csv': (f'{os.environ.get("SNAP_LIST_DIR", "archive/state_delivery_lists")}'
                          f'/blended_delivery_{name_us}_{FY0}_{FY1}_{_BUDGET}.csv'),
         # 2026-08-18: 'national_csv' and 'role_filter' retired — the National
         # Rules tab is gone, and rule_selection.py consumes ALL roles of the

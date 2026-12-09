@@ -4,7 +4,7 @@
 # EXPLORATORY, by design (Eric 2026-08-11): no pre-registered bars, no winner
 # rule, no ledger rows. The readout is presented to Eric with the standard
 # companions; any vocabulary decision is his, made on the readout.
-# Design note: methods/design_note_state_pctl_runoff_2026-08-11.md.
+# Design note: research/methods/design_note_state_pctl_runoff_2026-08-11.md.
 # Reviewed 2026-08-11 (fresh senior-statistician): REVISE -> B1 stratum
 # evaluation fixed, B3 per-phase gap reporting added, B2 record amendments
 # made; flag-profile layer implements the reviewer's proposed design.
@@ -37,7 +37,7 @@
 # freeze, walk FY2024 in delivered order to that year's cap, outcome-free.
 #
 # SMOKE=1: 3 states, tiny ensembles, own output dir.
-# Expects `reg_model_data`. Outputs -> methods/state_percentile_runoff_v2/.
+# Expects `reg_model_data`. Outputs -> research/methods/state_percentile_runoff_v2/.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -74,7 +74,7 @@ P7 <- c("rawgrinc_p", "rawearn_p", "rawunearn_p", "rawmedded_p",
 ARMS <- list(persize = c(BASE_FEATURES, PS_FEATURES),
              benp    = c(BASE_FEATURES, PS_FEATURES, P7))
 
-OUT_DIR <- "methods/state_percentile_runoff_v2"
+OUT_DIR <- "research/methods/state_percentile_runoff_v2"
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 if (SMOKE) {
   XGB$nrounds <- 40; RF$num_trees <- 40

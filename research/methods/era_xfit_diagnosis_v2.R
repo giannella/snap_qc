@@ -10,7 +10,7 @@
 # Expectation (written before this run): honest >= insample at both budgets;
 # if so, the winner's-curse understanding stands and E6's failure is
 # attributed to the vocabulary-size confound.
-# Output: methods/state_similarity_v2/era_validation_train1718_test19/
+# Output: research/methods/state_similarity_v2/era_validation_train1718_test19/
 #         era_xfit_diagnosis.csv
 
 suppressMessages(library(dplyr))
@@ -26,7 +26,7 @@ BUDGETS <- c(0.05, 0.10)
 BUFFER_MULT <- 3
 TRAIN_YEARS <- c("2017", "2018")
 TEST_YEAR   <- "2019"
-ERA_DIR <- "methods/state_similarity_v2/era_validation_train1718_test19"
+ERA_DIR <- "research/methods/state_similarity_v2/era_validation_train1718_test19"
 
 features <- c(
   "HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",

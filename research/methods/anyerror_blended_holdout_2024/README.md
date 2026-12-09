@@ -1,8 +1,8 @@
 # Any-error blended delivery: 2024 holdout scorecard
 
-What prices the delivered lists in `state_delivery_lists/`. Built 2026-08-02 by
-`methods/build_anyerror_blended_delivery_v2.R` (runner:
-`runners/run_anyerror_blended_delivery.R`), 49 states, both review budgets.
+What prices the delivered lists in `archive/state_delivery_lists/`. Built 2026-08-02 by
+`research/methods/build_anyerror_blended_delivery_v2.R` (runner:
+`shared/runners/run_anyerror_blended_delivery.R`), 49 states, both review budgets.
 
 Two builds, one run:
 
@@ -42,7 +42,7 @@ questions and only one of them is workload matched.
   answers "what does last year's list do next year". It is why the median state
   carries only 0.86 of its budgeted workload at the 5% budget.
 - **Refill** (fields suffixed `_refill`, added 2026-08-03 by
-  `methods/add_refill_metrics_v2.R`): core AND buffer are walked against the
+  `research/methods/add_refill_metrics_v2.R`): core AND buffer are walked against the
   FY2024 caseload in rank order, taking a rule when it adds unflagged cases and
   the running total still fits that year's cap. Workload then equals the budget
   by construction, so precision is comparable across states and against the
@@ -97,7 +97,7 @@ difference. The scorecard scores core only, so these numbers are the
 conservative reading.
 
 This is a different measurement from the `workload` column in
-`methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv`.
+`research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv`.
 That study re-walks core AND buffer against the 2024 caseload and stops at the
 2024 cap, so its workload equals the budget by construction (0.048-0.100 in all
 36 cells). The two are not comparable, and neither is wrong: this file answers

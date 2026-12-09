@@ -1,5 +1,5 @@
 # CPI-inflation test, one year ahead (staging/cpi-inflate, 2026-09-20).
-# Design note: methods/cpi_inflate_test/design_note.md. A technical
+# Design note: research/methods/cpi_inflate_test/design_note.md. A technical
 # exploration (no bars, no verdicts): it measures what cpi_inflate()
 # (features.R, commit ccdd682) does to held-out rule performance.
 #
@@ -19,15 +19,15 @@
 # Exactly one component varies between "nominal" and "cpi": the frame's six
 # CPI-inflated raw fields and the features computed from them. Rows, error
 # flags, vocabulary (the shipped 19 features, `utilities_sua` encoding, as
-# in methods/v250_build_staged_lists_utilsua_v2.R), engines, seed,
+# in research/methods/v250_build_staged_lists_utilsua_v2.R), engines, seed,
 # admission (joint BH FDR 10% + n >= 30), ordering (99% Wilson LCB), the
 # artifact tag, the fresh-share walk and the cap-walk scoring are the
-# benchmark recipe (methods/v250_benchmark_era2_baseline_v2.R) verbatim.
+# benchmark recipe (research/methods/v250_benchmark_era2_baseline_v2.R) verbatim.
 # NATIONAL pool only: no state mines, no blend. The list-level readout is
 # therefore the national-only list per state, not the blended deliverable.
 #
 # SMOKE=1: tiny ensembles, 4 states, own output dir.
-# Run from the worktree root. Outputs -> methods/cpi_inflate_test/out/.
+# Run from the worktree root. Outputs -> research/methods/cpi_inflate_test/out/.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -45,7 +45,7 @@ ERA_CFG <- list(
   "1719_22" = list(train = c("2017", "2018", "2019"), test = "2022", target = 2022L))[[ERA]]
 TRAIN_YEARS <- ERA_CFG$train; TEST_YEAR <- ERA_CFG$test
 SEED        <- if (grepl("_seed2$", ARM)) 118 else 117
-FRAME_DIR   <- "methods/cpi_inflate_test/frames"
+FRAME_DIR   <- "research/methods/cpi_inflate_test/frames"
 NOMINAL_FILE <- file.path(FRAME_DIR, "reg_model_data_nominal.rds")
 FRAME_FILE  <- if (IS_CPI) file.path(FRAME_DIR, sprintf("reg_model_data_%d.rds", ERA_CFG$target)) else NOMINAL_FILE
 FRAME_MD5   <- unname(tools::md5sum(FRAME_FILE))
@@ -73,7 +73,7 @@ BINARY_FEATURES <- c("children_i", "elderly_disabled_i", "expedited_i",
                      "married", "homeless", "bbce_state_i")
 MM_TAG_SHARE <- 0.25
 
-OUT_DIR <- "methods/cpi_inflate_test/out"
+OUT_DIR <- "research/methods/cpi_inflate_test/out"
 if (SMOKE) {
   XGB$nrounds <- 40; RF$num_trees <- 40
   OUT_DIR <- file.path(OUT_DIR, "smoke")

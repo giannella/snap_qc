@@ -3,7 +3,7 @@
 # (split seed 118), then score every candidate's n/k on the UNTOUCHED half.
 # Ordering by the untouched half's estimates is selection-free by
 # construction. Output (gitignored, disk only):
-#   methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
+#   research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
 #     raw_xfit_national.rds   (n/k measured on the held-out half)
 
 suppressMessages(library(dplyr))
@@ -14,7 +14,7 @@ TRAIN_YEARS <- c("2017", "2018")
 XGB <- list(nrounds = 1000, max_depth = 4, eta = 0.02, subsample = 0.20)
 RF  <- list(num_trees = 1000, max_depth = 4, mtry = 2, min_node_size = 20)
 SIGNIF_DIGITS <- 3
-RAWDIR <- "methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab"
+RAWDIR <- "research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab"
 
 features <- c(
   "HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",

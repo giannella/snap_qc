@@ -1,8 +1,8 @@
 # Do delivered rules key on a benefit-reconstruction artifact near the maximum benefit?
 
-Diagnostic for issue #1. Measured 2026-08-04 by `methods/at_max_benefit_diagnostic.py`
-(entry point `runners/run_at_max_benefit_diagnostic.py`). Nothing here changes a
-feature definition or a rule; it reads `state_delivery_lists/*.csv` and the
+Diagnostic for issue #1. Measured 2026-08-04 by `research/methods/at_max_benefit_diagnostic.py`
+(entry point `shared/runners/run_at_max_benefit_diagnostic.py`). Nothing here changes a
+feature definition or a rule; it reads `archive/state_delivery_lists/*.csv` and the
 modelling frame and reports.
 
 ## The question

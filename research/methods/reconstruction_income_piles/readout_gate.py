@@ -6,12 +6,12 @@ caught / cases flagged. Reports pooled precision and error-dollar recall for
 both arms, and the within-state paired change (gate on minus off): median,
 mean, harmed tail (worse than -0.05) and helped tail (better than +0.05).
 Writes gate_paired.csv.
-    python methods/reconstruction_income_piles/readout_gate.py
+    python research/methods/reconstruction_income_piles/readout_gate.py
 """
 import glob
 import pandas as pd
 
-D = 'methods/reconstruction_income_piles'
+D = 'research/methods/reconstruction_income_piles'
 s = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{D}/gate_scores_w*.csv'))
                if not f.endswith('_smoke.csv')])
 print('fill gaps (core) > 0:', int((s.fill_gap_core > 0).sum()), '| cells:', len(s))

@@ -3,7 +3,7 @@
 # top-K rules cover (a vocabulary property), or only the order they are reached
 # in (an ordering property)? K in {100, 200, 1000, 20000, full admitted pool}.
 #
-# Pre-registered in methods/preregistration_seed_stability_2026-08-05.md,
+# Pre-registered in research/methods/preregistration_seed_stability_2026-08-05.md,
 # including the bars and the extension path; where this script and the prereg
 # could disagree, the prereg wins.
 #
@@ -41,10 +41,10 @@
 #
 # SMOKE=1 (environment variable): plumbing check only - tiny ensembles, two
 # smoke seeds, small K grid, anchor skipped (no cached smoke seed); outputs
-# and cache land under methods/seed_stability_v2/smoke/.
+# and cache land under research/methods/seed_stability_v2/smoke/.
 #
-# Expects `reg_model_data`. Outputs -> methods/seed_stability_v2/ (CSVs).
-# No writes to state_delivery_lists/, no CHANGELOG entry, no version bump.
+# Expects `reg_model_data`. Outputs -> research/methods/seed_stability_v2/ (CSVs).
+# No writes to archive/state_delivery_lists/, no CHANGELOG entry, no version bump.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -57,7 +57,7 @@ SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 # accumulation walks them in list order.
 SEEDS <- list(
   A = list(seed = 117,
-           cache = "methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab/raw_national.rds"),
+           cache = "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab/raw_national.rds"),
   B = list(seed = 20260805),
   C = list(seed = 31415))
 K_GRID      <- c(100, 200, 1000, 20000)   # "full" is added per seed at runtime
@@ -80,11 +80,11 @@ ANCHOR_ADMITTED  <- 50697L
 # frame invariants the prereg pins; asserted at runtime
 EXPECT_TRAIN_ROWS <- 77806L; EXPECT_TRAIN_ERRS <- 8485L; EXPECT_TEST_ERRS <- 4803L
 
-# the same 10 states as section 30 run 2 (methods/partition_case_overlap_v2.R)
+# the same 10 states as section 30 run 2 (research/methods/partition_case_overlap_v2.R)
 TARGETS <- c("California", "Texas", "Michigan", "Massachusetts", "Arizona",
              "Washington", "Louisiana", "Maine", "New Jersey", "Mississippi")
 
-OUT_DIR <- "methods/seed_stability_v2"
+OUT_DIR <- "research/methods/seed_stability_v2"
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 
 if (SMOKE) {

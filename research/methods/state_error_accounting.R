@@ -12,7 +12,7 @@
 #                        (from the technical manuals' exclusion counts,
 #                        additional_data/snap_qc_exclusion_all_years.csv)
 #
-# Output: methods/state_error_accounting/errors_by_state_year_raw.csv
+# Output: research/methods/state_error_accounting/errors_by_state_year_raw.csv
 # ──────────────────────────────────────────────────────────────────────────────
 
 suppressMessages({library(haven); library(dplyr)})
@@ -21,7 +21,7 @@ folder <- "C:/Users/ericg/qc/"
 files <- c("qc_pub_fy2017.sav", "qc_pub_fy2018.sav", "qc_pub_fy2019.sav",
            "qc_pub_fy2022.sav", "qc_pub_fy2023.sav", "qc_pub_fy2024.sav")
 raw <- bind_rows(lapply(files, function(f)
-  read_sav(paste0(folder, "qc_data/", f)) %>%
+  read_sav(paste0(folder, "additional_data/qc_data/", f)) %>%
     select(STATE, YRMONTH, AMTERR, FYWGT)))
 
 state_data <- read.csv(paste0(folder, "additional_data/state_data.csv"))
@@ -50,9 +50,9 @@ acct <- acct %>%
   left_join(ex, by = c("state", "fy")) %>%
   arrange(state, fy)
 
-dir.create("methods/state_error_accounting", showWarnings = FALSE)
-write.csv(acct, "methods/state_error_accounting/errors_by_state_year_raw.csv", row.names = FALSE)
-cat(sprintf("wrote %d state-year rows -> methods/state_error_accounting/errors_by_state_year_raw.csv\n",
+dir.create("research/methods/state_error_accounting", showWarnings = FALSE)
+write.csv(acct, "research/methods/state_error_accounting/errors_by_state_year_raw.csv", row.names = FALSE)
+cat(sprintf("wrote %d state-year rows -> research/methods/state_error_accounting/errors_by_state_year_raw.csv\n",
             nrow(acct)))
 
 cat("\nfocal states:\n")

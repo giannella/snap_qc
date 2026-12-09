@@ -1,24 +1,24 @@
 # Runner: the delivery lists re-mined on the staging frame f1109 (Ben's 2026-11-09
 # munging: AMTERR labels, nature 97 / agency 26 flagged not removed; staging
-# 8b8d99f; Eric, 2026-11-09). Copied from runners/run_f1104_build.R. A FRESH FY2022-24 mine:
-# the same steps as runners/run_v270_pilegate_build.R (the shipped recipe with
+# 8b8d99f; Eric, 2026-11-09). Copied from shared/runners/run_f1104_build.R. A FRESH FY2022-24 mine:
+# the same steps as shared/runners/run_v270_pilegate_build.R (the shipped recipe with
 # the pile gate), except that no cached pool is copied in, so the national
 # pool and the 49 state pools are mined on this frame (seed 117).
-#   1. blended lists: methods/v250_build_staged_lists_utilsua_v2.R (fresh mine;
+#   1. blended lists: research/methods/v250_build_staged_lists_utilsua_v2.R (fresh mine;
 #      a killed run resumes from its checkpoints in STAGE/cache)
 #   2. the published national pool artifact, with the artifact and pile tags
 #   3. characterization + curated columns on the blended lists
-#   4. national-only lists for all 98 cells: methods/build_national_only_lists_v2.R
+#   4. national-only lists for all 98 cells: research/methods/build_national_only_lists_v2.R
 #   5. characterization + curated columns on those; one rule sheet
 #   6. checks: 98 + 98 lists, no fill gaps, no tagged rule on any list,
 #      every rule characterized
-#   7. NOT shipped: the lists stay in methods/f1109_lists/ (the workbooks read them
-#      there through SNAP_LIST_DIR); state_delivery_lists/ is not written
+#   7. NOT shipped: the lists stay in research/methods/f1109_lists/ (the workbooks read them
+#      there through SNAP_LIST_DIR); archive/state_delivery_lists/ is not written
 # Nothing is committed.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_f1109_build.R > f1109_build.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_f1109_build.R > f1109_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc_v27")
 suppressMessages(library(dplyr))
-STAGE <- "methods/f1109_lists"
+STAGE <- "research/methods/f1109_lists"
 NSTAGE <- file.path(STAGE, "national")
 stamp0 <- function(...) cat(sprintf("[%s] %s\n", format(Sys.time(), "%H:%M:%S"), sprintf(...)))
 stopifnot(!identical(Sys.getenv("V250_PILE_GATE"), "0"))
@@ -34,7 +34,7 @@ CURATED <- c("n_error_cases", "element_groups_to_75", "nature_groups_to_75",
 characterize <- function(dir, glob) {
   Sys.setenv(V250_STAGE_DIR = normalizePath(dir), V250_LIST_GLOB = glob,
              V250_UTIL_FEATURE = "utilities_sua")
-  rc <- system2("python", c("methods/v250_characterize_lists.py"), stdout = "", stderr = "")
+  rc <- system2("python", c("research/methods/v250_characterize_lists.py"), stdout = "", stderr = "")
   Sys.unsetenv(c("V250_STAGE_DIR", "V250_LIST_GLOB"))
   if (!identical(rc, 0L)) { cat("CHARACTERIZATION FAILED in", dir, "\n"); quit(save = "no", status = 1) }
   prof <- read.csv(file.path(dir, "rule_characterization_v250.csv"), check.names = FALSE)
@@ -108,12 +108,12 @@ for (fn in c(lb, ln)) {
             all(paste(x$hh, x$rule) %in% keys))
   n_rules <- n_rules + nrow(x)
 }
-old <- c(Sys.glob("state_delivery_lists/blended_delivery_*_2022_2024_budget*.csv"),
-         Sys.glob("state_delivery_lists/national_delivery_*_2022_2024_budget*.csv"))
+old <- c(Sys.glob("archive/state_delivery_lists/blended_delivery_*_2022_2024_budget*.csv"),
+         Sys.glob("archive/state_delivery_lists/national_delivery_*_2022_2024_budget*.csv"))
 stopifnot(setequal(basename(old), basename(c(lb, ln))))
 stamp0("checks passed: 196 lists (%d list rows), 0 fill gaps, no tagged rule on any list, rule sheet %d rules",
        n_rules, nrow(sheet))
 
 ## ---- 7. not shipped -------------------------------------------------------
-stamp0("lists, rule sheet and national pool artifact left in %s; state_delivery_lists/ not written", STAGE)
+stamp0("lists, rule sheet and national pool artifact left in %s; archive/state_delivery_lists/ not written", STAGE)
 cat("F1109 BUILD COMPLETE (not shipped, not committed).\n")

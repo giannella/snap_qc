@@ -2,7 +2,7 @@
 # one seed, scored on its training rows and admitted with the shipped recipe.
 # The mining block is the benchmark's national block (its lines 291-320) with
 # SEED and the frame taken from the environment. See design_note.md.
-#   SR_FRAME=final SR_SEED=118 Rscript methods/v270_seed_replicates/mine_national_seed.R
+#   SR_FRAME=final SR_SEED=118 Rscript research/methods/v270_seed_replicates/mine_national_seed.R
 # Writes pools/raw_<frame>_seed<seed>.rds (every candidate with train n, k and
 # the artifact counts) and pools/admitted_<frame>_seed<seed>.rds (the admitted
 # pool in the benchmark's cache format). An existing admitted file is kept.

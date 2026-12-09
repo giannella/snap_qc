@@ -11,8 +11,8 @@ import shutil
 from pptx import Presentation
 from pptx.util import Inches, Pt
 
-SRC = "slides/how_to_use_the_snap_qc_inclusion_rules_scripts.pptx"
-OUT = "slides/lessons_getting_more_signal_from_snap_qc_data.pptx"
+SRC = "research/presentations/slides/how_to_use_the_snap_qc_inclusion_rules_scripts.pptx"
+OUT = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data.pptx"
 TEMPLATE_IDX = 16          # "Appendix: lucky rules, measured" - title/body/tag boxes
 TAG = "SNAP QC modeling lessons - July 2026"
 
@@ -111,7 +111,7 @@ set_line(t_sh.text_frame, "Getting more signal out of SNAP QC data: modeling les
 set_body(b_sh.text_frame, [
     "What we learned from building, tuning, and stress-testing an error-mining pipeline on the public QC files.",
     "Every claim below is backed by a measurement from our own runs - configurations tried head-to-head on held-out years.",
-    "Code and full evidence: https://github.com/giannella/snap_qc (methods/modeling_findings.md)"])
+    "Code and full evidence: https://github.com/giannella/snap_qc (research/methods/modeling_findings.md)"])
 
 # ── 2. scope ─────────────────────────────────────────────────────────────────
 add_lesson(
@@ -147,35 +147,35 @@ add_lesson(
     ["- Our 'train precision >= 0.20' shortlist delivered ~0.10 on the held-out year. Before any selection, train precision was nearly unbiased for holdout (median gap -0.003, r = 0.83); rules selected on the HOLDOUT >= 0.20 showed median train precision 0.116.",
      "- So the decay is selection noise (regression to the mean), not overfitting or year drift - the same rules held ~3.9x lift on 2018-19 vs ~3.5x on 2023.",
      "- Any 'generate many candidates, keep the best-measured' step has this problem, whatever the model class."],
-    figure="presentation_figures/winners_curse_raw_vs_lcb.png", fig_aspect=1.0)
+    figure="research/presentations/presentation_figures/winners_curse_raw_vs_lcb.png", fig_aspect=1.0)
 
 add_lesson(
     "Filter on a lower confidence bound of training precision",
     ["- Keep a rule only if the one-sided 99% Wilson lower bound of its training precision clears the floor. At matched delivered precision (~0.20), lower-bound selection caught 12.8% of errors vs 8.2% for raw-precision selection.",
      "- Same rule pool, measured three ways: raw floors overpromise even after a lower-bound gate (floor 0.50 delivers 0.34); lower-bound floors deliver at or above their number (floor 0.30 delivers 0.38, floor 0.40 delivers 0.51).",
      "- The lower bound is the only selection statistic we tested whose value survives contact with a new year."],
-    figure="presentation_figures/floor_definitions_educational.png", fig_aspect=9.5 / 13)
+    figure="research/presentations/presentation_figures/floor_definitions_educational.png", fig_aspect=9.5 / 13)
 
 add_lesson(
     "Bigger ensembles widen the menu, not the frontier",
     ["- 1000-round/1000-tree ensembles traced the SAME precision-recall frontier as small ones - but produced several times more distinct rules clearing any given floor (~2.6-5x the filtered inventory).",
      "- That inventory is what states use: reviewers veto rules they distrust and need substitutes.",
      "- The stringent lower-bound filter is what keeps large pools safe: it removes the extra selection noise that more candidates would otherwise inject."],
-    figure="presentation_figures/mine_big_filter_stringently.png", fig_aspect=5 / 8)
+    figure="research/presentations/presentation_figures/mine_big_filter_stringently.png", fig_aspect=5 / 8)
 
 add_lesson(
     "Tuning: what moved held-out performance and what didn't",
     ["- Engine PAIRING mattered: xgboost + random forest (ranger) beat either engine alone and beat bagged-CART + ranger, everything else held equal.",
      "- Within engines: mtry = 2 beat mtry = 1 across the frontier; slow learning (eta 0.02, 1000 rounds) beat fast; depth 4 sufficed; subsample barely matters (see the replication on the next slide).",
      "- Most other knobs did not move the frontier - we verified by varying one setting at a time around the final configuration."],
-    figure="methods/parameter_tuning_v2/v2_tuning_xgboost.png", fig_aspect=2100 / 2700)
+    figure="research/methods/parameter_tuning_v2/v2_tuning_xgboost.png", fig_aspect=2100 / 2700)
 
 add_lesson(
     "Re-test your selection choices on a year that never judged them",
     ["- Every configuration choice above was judged on the same held-out year (2023), so the selection PROCEDURE itself could be overfit to one year. We re-ran the decisive comparisons with the year roles swapped (train 2022+2023, test 2024), with expected outcomes and failure criteria written down BEFORE the run.",
      "- Three of four claims replicated: the engine pairing still leads recall (margin thinner, 2.1pp vs 3pp+), stringency still buys precision monotonically, big ensembles still widen the menu ~7x at ~0.02 precision cost.",
      "- One claim failed and is retired: 'low subsampling beats high' - on 2024 all nine settings from 0.15 to 0.80 land within 0.005 (right panel). The retraction is what makes the survivors credible: the procedure demonstrably can say no."],
-    figure="presentation_figures/replication_selection_studies.png", fig_aspect=4.8 / 12)
+    figure="research/presentations/presentation_figures/replication_selection_studies.png", fig_aspect=4.8 / 12)
 
 # ── 9-10. scoring + stratification ───────────────────────────────────────────
 add_lesson(
@@ -183,14 +183,14 @@ add_lesson(
     ["- Rules mined for one error type also flag cases carrying other types. Scored only against the mined type, our earned-income rules measured 8% precision on the held-out year; scored against any above-threshold error on the same flags, 19%.",
      "- The gap was similar across frames (~2x). Reporting only the narrow metric understates what reviewers would actually find.",
      "- We now compute both in every run (dashed vs solid below)."],
-    figure="inclusion_rules_by_hh_size_v2/earned_income_lcb_sweep.png", fig_aspect=0.5)
+    figure="research/inclusion_rules_by_hh_size_v2/earned_income_lcb_sweep.png", fig_aspect=0.5)
 
 add_lesson(
     "Split by coarse household-size strata (1 / 2-3 / 4+)",
     ["- Household-size strata 1 / 2-3 / 4+ beat pooled modeling on recall reach and filtered inventory (~5x); a 5-way split was worse on the same test year.",
      "- Adding an elderly/disabled STRATUM on top bought nothing: an indicator variable achieved the same held-out frontier and the same coverage of those households - we checked coverage parity explicitly.",
      "- We test 'new stratum vs new variable' empirically before adding strata; strata cost data and the variable usually suffices."],
-    figure="methods/compare_hh_strata_v2/strata_sweeps.png", fig_aspect=1650 / 2700)
+    figure="research/methods/compare_hh_strata_v2/strata_sweeps.png", fig_aspect=1650 / 2700)
 
 # ── 11-12. small samples + transfer ──────────────────────────────────────────
 add_lesson(
@@ -210,7 +210,7 @@ add_lesson(
     ["- Confidence floors produce whatever workload they produce: on the rebuilt data, the 0.20 floor's rule union flags ~half the caseload (which is how 'catch 79% of error dollars' happens). States plan around review capacity, not floors.",
      "- So we also report budget-filled performance: add rules in descending lower-bound order until 5% or 10% of the caseload is flagged. In the deployment test (trained on 2022-23 only, scored on each state's 2024), the national rules deliver median 0.30 precision catching 16% of error dollars at a 5% budget, and 0.27 catching 25% at 10% - against 8-17% base rates.",
      "- The budget lens also corrects floor artifacts: Mississippi's transferred rules stopped firing entirely at a 0.30 floor, yet delivered among the best 5%-budget precision of any state - the rules were fine, the floor wasn't."],
-    figure="methods/state_similarity_v2/transfer_benchmark/best_pool_pr_by_budget.png",
+    figure="research/methods/state_similarity_v2/transfer_benchmark/best_pool_pr_by_budget.png",
     fig_aspect=5.8 / 10)
 
 add_lesson(
@@ -218,7 +218,7 @@ add_lesson(
     ["- The deployment test: rules mined on all states' 2022-23 data, applied in national-confidence order until 10% of the state's caseload is flagged, scored on the state's 2024 cases - a year no rule ever saw.",
      "- Every state clears its base rate: precision 0.18-0.37 against 8-17% base rates, a 1.5-3.4x lift over random review.",
      "- Including the state's own 2022-23 rows in the mining changes little vs holding the state out entirely (median difference ~0.00; per state -0.08 to +0.06): with a truly unseen test year, the national numbers a state is quoted are already honest."],
-    figure="methods/state_similarity_v2/transfer_benchmark_train2223_test24/deploy_national_dotplot_budget10.png",
+    figure="research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/deploy_national_dotplot_budget10.png",
     fig_aspect=4.4 / 6.6)
 
 add_lesson(
@@ -240,7 +240,7 @@ import csv as _csv
 
 
 def _adapt_rows():
-    path = ("methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
+    path = ("research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
             "deployment_state_adaptation.csv")
     with open(path, newline="") as f:
         return list(_csv.DictReader(f))
@@ -305,7 +305,7 @@ add_lesson(
     table=_adapt_table(0.10), table_font=9, table_row_h=0.23, table_w=9.2)
 
 def _contrib_table():
-    path = ("methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
+    path = ("research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
             "contributing_rules_summary.csv")
     with open(path, newline="") as f:
         rows = list(_csv.DictReader(f))
@@ -325,7 +325,7 @@ add_lesson(
     table=_contrib_table(), table_font=11, table_row_h=0.28, table_w=8.5)
 
 def _top_fired_table():
-    path = ("methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
+    path = ("research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
             "contributing_rules_by_state.csv")
     from collections import Counter
     counts = Counter()
@@ -359,12 +359,12 @@ add_lesson(
     "Freeze each state's list in advance: it costs almost nothing",
     ["- The frozen list (built on 2022-23, walked to capacity on 2024) against the full national pool applied at once to the realized 2024 caseload - both at identical review volume.",
      "- Median precision 0.294 vs 0.301 (5% budget) and 0.270 vs 0.275 (10%); error dollars 12% vs 16% and 25% vs 25%. All 18 states clear their base rate."],
-    figure="methods/state_similarity_v2/transfer_benchmark_train2223_test24/frozen_lists_panels_budget10.png",
+    figure="research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/frozen_lists_panels_budget10.png",
     fig_aspect=5.8 / 6.6)
 
 
 def _handoff_table():
-    path = ("methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
+    path = ("research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/"
             "two_regime_handoff.csv")
     with open(path, newline="") as f:
         rows = list(_csv.DictReader(f))

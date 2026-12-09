@@ -1,13 +1,13 @@
 # Assemble the state-facing model package from the repo.
 #   Rscript research/methods/case_predictions/make_case_model_package.R     (from the repo root)
 # Writes research/methods/case_predictions/dist/snap_case_model/ and dist/snap_case_model_<version>.zip.
-# The source (code, guide, model card, templates) is research/methods/case_predictions/snap_case_model/;
+# The source (code, guide, model card, templates) is 4_prediction_model/snap_case_model/;
 # this script adds the model file, the lookup tables, the state rule lists and a worked example.
 # Env: CM_BUNDLE (default s46/out_f1109/deploy_B_bundle.rds), CM_VERSION (default v2.8.0),
 #      CM_EXAMPLE_STATE (default Washington), PYTHON.
 suppressMessages(library(xgboost))
 source("research/methods/case_predictions/case_model_dev_helpers.R")
-SRC <- "research/methods/case_predictions/snap_case_model"
+SRC <- "4_prediction_model/snap_case_model"
 BUNDLE <- Sys.getenv("CM_BUNDLE", "research/methods/case_predictions/s46/out_f1109/deploy_B_bundle.rds")
 VERSION <- Sys.getenv("CM_VERSION", "v2.8.0")
 EX_STATE <- Sys.getenv("CM_EXAMPLE_STATE", "Washington")
@@ -51,7 +51,7 @@ write.csv(opts[opts$std_ded_offset_col != "" | opts$prior_year_tables, ], file.p
 
 # rules: the state delivery lists (the lists behind the Excel workbooks)
 dir.create(file.path(OUT, "rules"))
-lists <- sprintf("state_delivery_lists/blended_delivery_%s_2022_2024_budget10.csv", gsub(" ", "_", m$states))
+lists <- sprintf("archive/state_delivery_lists/blended_delivery_%s_2022_2024_budget10.csv", gsub(" ", "_", m$states))
 stopifnot(all(file.exists(lists)))
 for (f in lists) stopifnot(file.copy(f, file.path(OUT, "rules", basename(f))))
 

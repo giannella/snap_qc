@@ -12,7 +12,7 @@
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 
-RAW <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab"
+RAW <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab"
 ALPHA <- 0.10
 LCB_Z <- 2.326
 MIN_TRAIN_FLAGGED <- 30

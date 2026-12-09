@@ -2,8 +2,8 @@ library(dplyr)
 library(rpart)
 library(rpart.plot)
 
-source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_plots_simplified.R")
-source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_functions.R")
+source("5_regression_trees/helpers/regression_tree_plots_simplified.R")
+source("5_regression_trees/helpers/regression_tree_functions.R")
 
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 states <- unique(reg_model_data$state)

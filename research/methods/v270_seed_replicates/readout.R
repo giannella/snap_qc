@@ -1,6 +1,6 @@
 # v2.7 seed-replicate study, step 4: the readout. Reads the per-pool outputs of
 # score_pool.R and score_pooled.R and writes readout.md plus readout_*.csv.
-#   Rscript methods/v270_seed_replicates/readout.R
+#   Rscript research/methods/v270_seed_replicates/readout.R
 # Reading rule stated before the run (design_note.md). PRIMARY statistic: the
 # pooled precision of the 49 national-only state lists at the 10% budget,
 # direction final BELOW 09-25. It is called "beyond seed movement" only if all
@@ -11,7 +11,7 @@ suppressMessages(library(dplyr))
 options(width = 250)
 setwd("C:/Users/ericg/snap_qc")
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
-D <- "methods/v270_seed_replicates"; if (SMOKE) D <- file.path(D, "smoke")
+D <- "research/methods/v270_seed_replicates"; if (SMOKE) D <- file.path(D, "smoke")
 FRAMES <- c("f0925", "final"); SEEDS <- c(117, 118, 119)
 LAB <- c(f0925 = "09-25 frame", final = "final frame")
 out <- character(0); say <- function(...) { s <- sprintf(...); cat(s, "\n", sep = ""); out <<- c(out, s) }

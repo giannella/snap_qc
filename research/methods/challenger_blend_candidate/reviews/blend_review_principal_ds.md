@@ -2,7 +2,7 @@
 
 Principal data scientist review, 2026-11-14. Fresh read. Nothing here is a finding until the project lead logs it.
 
-Read first: `methods/findings_ledger.md` and `known_constraints.md` in `snap_qc_v27`; findings 46, 48, 51; this folder's `README.md`, `design_note_followup.md`, `followup/promoted.json`, `followup/logs/run_score.out`, `05_followup.py`, `07_score_followup.R`.
+Read first: `research/methods/findings_ledger.md` and `known_constraints.md` in `snap_qc_v27`; findings 46, 48, 51; this folder's `README.md`, `design_note_followup.md`, `followup/promoted.json`, `followup/logs/run_score.out`, `05_followup.py`, `07_score_followup.R`.
 
 Scripts and output: `reviews/scratch_blend_principal_ds/` (`common.py`, `01_decompose_test.py`, `02_disagree.py`, `03_bench_coverage.R`, and their `.out` files). No model was fitted. Every arm below is rebuilt from the saved per-seed P and size.
 

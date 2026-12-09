@@ -5,7 +5,7 @@
 # search) and the 99% Wilson LCB ordering; then the arm is scored on all FY2024
 # rows. Also writes the three-seed pooled admitted pool, which score_pool.R
 # walks state by state.
-#   SR_FRAME=final Rscript methods/v270_seed_replicates/score_pooled.R
+#   SR_FRAME=final Rscript research/methods/v270_seed_replicates/score_pooled.R
 # The matched-share curve (precision when the union first reaches a share of
 # FY2024 cases) is the like-for-like comparison across arms. The fixed top-K
 # table is NOT like-for-like: K rules reach less deep into a pooled ranking.

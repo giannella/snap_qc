@@ -1,7 +1,7 @@
-# ERA-2 REPLICATION, BASELINE ARM (raw utilities; methods/v250_benchmark_2024_utilrel/era2_design_note.md).
+# ERA-2 REPLICATION, BASELINE ARM (raw utilities; research/methods/v250_benchmark_2024_utilrel/era2_design_note.md).
 # Derived from the variant driver with the vocabulary reverted; header below is inherited.
-# benchmark (copy of methods/v250_benchmark_2024_v2.R, 2026-08-21; design
-# note: methods/v250_benchmark_2024_utilrel/design_note.md — the folder
+# benchmark (copy of research/methods/v250_benchmark_2024_v2.R, 2026-08-21; design
+# note: research/methods/v250_benchmark_2024_utilrel/design_note.md — the folder
 # name keeps its original 'utilrel' slug for continuity with the review
 # history; the mined variable is utilities_sua). Exactly one component
 # varies: `utilities` is replaced by `utilities_sua`, a 3-level tier
@@ -10,14 +10,14 @@
 # resets. Everything else is the benchmark verbatim: fresh national + 49
 # state any-error mines on FY2022-23, seed 117, joint BH + n >= 30, 99%
 # LCB, shipped blend/fill/walk, FY2024 cap-walk scoring. Outputs land in
-# methods/v250_benchmark_2024_utilrel/ (own cache; the baseline caches and
+# research/methods/v250_benchmark_2024_utilrel/ (own cache; the baseline caches and
 # its committed CSV are untouched and are the comparison arm). The v2.4.0
 # paired-delta section is inherited but is NOT the readout for this study
 # (it spans many components); the readout is variant-vs-baseline-benchmark,
 # computed by the follow-up comparison script per the design note.
 #
 # ARTIFACT CHECK + ILLINOIS HOLD: identical to the staged builder
-# (methods/v250_build_staged_lists_v2.R header): mm_share audit columns on
+# (research/methods/v250_build_staged_lists_v2.R header): mm_share audit columns on
 # every rule, tagging at >= 0.25 concentration, DISPLACEMENT HALT at
 # > 2% of a pool / > 1 in national top 40 / any in top 10, tagged rules
 # dropped before the fill. REMOVAL INVARIANCE: any state whose blend
@@ -51,7 +51,7 @@
 #   rebuilt frame (strict == variant: 492), asserted < 1000 at runtime.
 #
 # SMOKE=1: 4 states, tiny ensembles, own output dir.
-# Expects `reg_model_data`. Outputs -> methods/v250_benchmark_2024_utilrel/.
+# Expects `reg_model_data`. Outputs -> research/methods/v250_benchmark_2024_utilrel/.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -92,7 +92,7 @@ MM_TAG_SHARE <- 0.25; MM_POOL_MAX <- 0.02
 MM_TOP40_MAX <- 1L;   MM_TOP10_MAX <- 0L
 HOLD_STATE_POOLS <- character(0)  # Illinois hold LIFTED 2026-08-13 (the IL standard-deduction offset fix landed and is verified by the recon diagnostics)
 
-OUT_DIR <- "methods/v250_benchmark_2024_utilrel/era2_baseline"
+OUT_DIR <- "research/methods/v250_benchmark_2024_utilrel/era2_baseline"
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 if (SMOKE) {
   XGB$nrounds <- 40; RF$num_trees <- 40

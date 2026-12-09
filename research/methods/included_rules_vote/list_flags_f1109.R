@@ -6,16 +6,16 @@
 # buffer), lv_all10 (the 10% list, core + buffer), lv_core10 (the 10% list's core rules, the held-out stand-in for
 # the rules a workbook ships with Include? = TRUE; the workbook's build-time filters in rule_selection.py are not
 # applied).
-# Code: the gate script (methods/reconstruction_income_piles/gate_removal_test.R), read from disk with the kept
+# Code: the gate script (research/methods/reconstruction_income_piles/gate_removal_test.R), read from disk with the kept
 # runner's f1109 and kept swaps, run through the national pool; the per-state loop below is the script's own loop
 # cut down to the blended list.
 # Check: each budget's list, walked on FY2024 kept cases, must reproduce the kept CSV
-# (methods/f1109_list_bench/gate_scores_w2224_kept.csv, blended, gate on, kept) in every state and budget: rules on
+# (research/methods/f1109_list_bench/gate_scores_w2224_kept.csv, blended, gate on, kept) in every state and budget: rules on
 # the list, flags used, errors and error dollars.
-#   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/list_flags_f1109.R
-# Writes methods/included_rules_vote/list_votes_f1109_fy2024.rds: one row per FY2024 case, in the frame's order.
+#   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/list_flags_f1109.R
+# Writes research/methods/included_rules_vote/list_votes_f1109_fy2024.rds: one row per FY2024 case, in the frame's order.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
-OUTF <- "methods/included_rules_vote/list_votes_f1109_fy2024.rds"
+OUTF <- "research/methods/included_rules_vote/list_votes_f1109_fy2024.rds"
 swap <- function(src, pairs) {
   for (p in pairs) {
     n <- lengths(regmatches(src, gregexpr(p[1], src, fixed = TRUE)))
@@ -24,19 +24,19 @@ swap <- function(src, pairs) {
   }
   src
 }
-OUT <- "methods/f1109_list_bench"; BENCH_RUN_DIR <- file.path(OUT, "bench")   # as in the kept runner
-for (e in parse("runners/run_f1109_list_bench_kept.R"))
+OUT <- "research/methods/f1109_list_bench"; BENCH_RUN_DIR <- file.path(OUT, "bench")   # as in the kept runner
+for (e in parse("shared/runners/run_f1109_list_bench_kept.R"))
   if (is.call(e) && identical(e[[1]], as.name("<-")) && as.character(e[[2]]) %in% c("GATE_SWAPS", "KEPT_BLOCK", "KEPT_SWAPS")) eval(e)
 SW <- c(GATE_SWAPS, KEPT_SWAPS, list(
   c("natl <- pile_tag(natl, adf[tr_rows, , drop = FALSE], strata_tr_nat, pile_all[tr_rows], ie_all[tr_rows])",
     "natl$pile_i <- rep(FALSE, nrow(natl))   # f1109: no rule pile-tagged (gate stage log)")))
-src <- swap(paste(readLines("methods/reconstruction_income_piles/gate_removal_test.R", warn = FALSE), collapse = "\n"), SW)
+src <- swap(paste(readLines("research/methods/reconstruction_income_piles/gate_removal_test.R", warn = FALSE), collapse = "\n"), SW)
 head_src <- substr(src, 1, regexpr("## ---- per state", src, fixed = TRUE) - 1)
 Sys.setenv(SEL_WINDOW = "w2224")
 eval(parse(text = head_src), envir = globalenv())
 stopifnot(identical(W$test, "2024"), exists("kept_all"))
 
-ref <- read.csv("methods/f1109_list_bench/gate_scores_w2224_kept.csv")
+ref <- read.csv("research/methods/f1109_list_bench/gate_scores_w2224_kept.csv")
 ref <- ref[ref$scoring == "kept" & ref$gate == "on" & ref$list == "blended", ]
 te_rows <- which(yr == "2024")
 list_votes <- integer(length(adf$state)); lv_core10 <- lv_all10 <- integer(length(adf$state)); n_list <- setNames(integer(0), character(0)); chk <- list()

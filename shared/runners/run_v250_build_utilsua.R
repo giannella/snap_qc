@@ -1,23 +1,23 @@
 # Runner: STAGED build of the utilities-SUA tier VARIANT lists (2026-08-22;
-# design + result in methods/v250_benchmark_2024_utilrel/). Same three
-# chained steps as runners/run_v250_build.R, redirected to
-# methods/v250_candidate_lists_utilsua/. NOTHING here touches
-# state_delivery_lists/ (promotion is a project-lead decision after the
+# design + result in research/methods/v250_benchmark_2024_utilrel/). Same three
+# chained steps as shared/runners/run_v250_build.R, redirected to
+# research/methods/v250_candidate_lists_utilsua/. NOTHING here touches
+# archive/state_delivery_lists/ (promotion is a project-lead decision after the
 # era-2 replication).
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v250_build_utilsua.R > v250_build_utilsua.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v250_build_utilsua.R > v250_build_utilsua.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 source("research/methods/v250_build_staged_lists_utilsua_v2.R")
 
-STAGE <- "methods/v250_candidate_lists_utilsua"
+STAGE <- "research/methods/v250_candidate_lists_utilsua"
 Sys.setenv(V250_STAGE_DIR = file.path(getwd(), STAGE),
            V250_UTIL_FEATURE = "utilities_sua")
 
 ## ---- step 2: characterization (python) --------------------------------------
 cat(sprintf("[%s] step 2: characterization sheet ...\n",
             format(Sys.time(), "%H:%M:%S")))
-rc <- system2("python", c("methods/v250_characterize_lists.py"),
+rc <- system2("python", c("research/methods/v250_characterize_lists.py"),
               stdout = "", stderr = "")
 if (!identical(rc, 0L)) {
   cat("STEP 2 FAILED (exit ", rc, ") - staged lists are intact; rerun after fixing.\n")

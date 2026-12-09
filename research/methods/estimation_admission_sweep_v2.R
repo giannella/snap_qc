@@ -13,7 +13,7 @@
 #               neardup_collapse_sweep_v2.R results)
 #
 # Expects `reg_model_data`. Output:
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     estimation_admission_sweep.csv
 
 suppressMessages(library(dplyr))
@@ -34,7 +34,7 @@ if (!exists("JACCARD_SET")) JACCARD_SET <- c(1, 0.9)  # override in runner
 TRAIN_YEARS <- c("2022", "2023")
 TEST_YEAR   <- "2024"
 
-out_dir  <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir  <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 CACHE5   <- file.path(out_dir, "pool_cache_5frames")
 CACHEOLD <- file.path(out_dir, "pool_cache")
 

@@ -24,7 +24,7 @@ the idea (parentheses for an aside, "for example" or a colon for an example, a
 comma or semicolon or a reworked sentence to connect two clauses). Reach for an
 em-dash essentially never.
 
-Before writing, read the "Presentations and write-ups" section of `CLAUDE.md`,
+Before writing, read the "Presentations and write-ups" section of `.claude/CLAUDE.md`,
 which governs everything here, plus `research/GUIDANCE.md` and `README.md` for the current
 numbers and framing. Paths below are relative to the repo root.
 
@@ -89,7 +89,7 @@ skill, which enforces verified numbers, artifact pointers, and honest caveats.
 ## Gotchas
 
 - Decks are `.pptx`. Preview them headless with
-  `soffice --headless --convert-to pdf slides/lessons_*.pptx`, then rasterize a page.
+  `soffice --headless --convert-to pdf research/presentations/slides/lessons_*.pptx`, then rasterize a page.
   This is a rough preview, not identical to PowerPoint, so do not do final deck
   QA here. Never edit a deck silently to match a superseded number; list the
   affected slides for the user (the `log-finding` skill's propagation step).

@@ -1,7 +1,7 @@
 # Profile-distance diagnostic: which rule-dissimilarity measure predicts
 # marginal quality at a review budget?
 #
-# BINDING SPEC: methods/profile_distance_diagnostic_plan_2026-08-06.md (approved).
+# BINDING SPEC: research/methods/profile_distance_diagnostic_plan_2026-08-06.md (approved).
 # Where any comment here and the plan disagree, the plan wins. Descriptive
 # diagnostic on existing artifacts; mines nothing, changes no delivered list.
 #
@@ -38,9 +38,9 @@
 #
 # RECONCILIATION ANCHORS (stop on mismatch):
 #   - recomputed FY2024 flag/catch accounting (refill walk) must equal
-#     methods/marginal_precision_diagnostic/per_rule_marginal.csv (holdout basis)
-#   - the python variance join (methods/profile_distance_variance_join.py) must
-#     reproduce methods/rule_error_profiles/rule_profiles.csv train-era rows
+#     research/methods/marginal_precision_diagnostic/per_rule_marginal.csv (holdout basis)
+#   - the python variance join (research/methods/profile_distance_variance_join.py) must
+#     reproduce research/methods/rule_error_profiles/rule_profiles.csv train-era rows
 #   - python flag counts must equal the R evaluator's flag counts per rule
 #
 # SMOKE MODE (SMOKE=1): full pipeline on 5 states with 20 permutation draws.
@@ -48,7 +48,7 @@
 # analysis outputs go to a scratch dir under the output folder that is DELETED
 # at the end. Signal statistics are never printed in smoke mode.
 #
-# Outputs (full run) -> methods/profile_distance_diagnostic/ :
+# Outputs (full run) -> research/methods/profile_distance_diagnostic/ :
 #   pair_distances.csv, analysis1_correlations.csv, analysis2_tercile_gaps.csv,
 #   per_instance_dpred.csv, stability_certificate.csv (+ _by_split),
 #   spectral_clusters.csv, coverage_report.txt, summary.txt
@@ -60,12 +60,12 @@ source("shared/rule_mining_helpers.R")
 t0 <- Sys.time()
 SMOKE <- Sys.getenv("SMOKE", "0") == "1"
 
-OUT_ROOT <- "methods/profile_distance_diagnostic"
+OUT_ROOT <- "research/methods/profile_distance_diagnostic"
 OUT_DIR  <- if (SMOKE) file.path(OUT_ROOT, "SMOKE_SCRATCH") else OUT_ROOT
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
-BENCH_DIR    <- "methods/anyerror_blended_holdout_2024"
-ANCHOR_CSV   <- "methods/marginal_precision_diagnostic/per_rule_marginal.csv"
+BENCH_DIR    <- "research/methods/anyerror_blended_holdout_2024"
+ANCHOR_CSV   <- "research/methods/marginal_precision_diagnostic/per_rule_marginal.csv"
 ALL_YEARS    <- c("2022", "2023", "2024")
 BENCH_YEARS  <- c("2022", "2023")
 HOLDOUT_YEAR <- "2024"
@@ -148,7 +148,7 @@ flags_for_list <- function(lst, data, strata_idx) {
   }
   idx
 }
-# capacity-capped refill walk, mirrors methods/add_refill_metrics_v2.R exactly
+# capacity-capped refill walk, mirrors research/methods/add_refill_metrics_v2.R exactly
 refill_walk <- function(idx, err, n_rows, cap) {
   un <- rep(FALSE, n_rows); n_in <- 0L
   deployed <- logical(length(idx))
@@ -240,7 +240,7 @@ f_frame <- tempfile("pdd_frame_fullprec_", fileext = ".csv")
 write.csv(exp_df, f_frame, row.names = FALSE)
 
 stamp("calling python variance-join helper (reconciles vs rule_profiles.csv) ...")
-rc <- system2(PYTHON_BIN, c("methods/profile_distance_variance_join.py",
+rc <- system2(PYTHON_BIN, c("research/methods/profile_distance_variance_join.py",
                             "--rules", f_uni, "--out-cases", f_cases,
                             "--out-rules", f_prul, "--frame", f_frame))
 invisible(file.remove(f_frame))
@@ -884,7 +884,7 @@ winner <- if (length(sig_set) == 0) NA_character_ else {
 
 sum_lines <- c(
   "PROFILE-DISTANCE DIAGNOSTIC: one-screen summary",
-  sprintf("Plan: methods/profile_distance_diagnostic_plan_2026-08-06.md | run %s%s",
+  sprintf("Plan: research/methods/profile_distance_diagnostic_plan_2026-08-06.md | run %s%s",
           format(Sys.time(), "%Y-%m-%d %H:%M"), if (SMOKE) " [SMOKE - VOID]" else ""),
   sprintf("States %d | instances %d | distinct rules %d | A1 pairs %d | perm draws %d",
           length(states), nrow(inst), nrow(uni), nrow(pairs), N_PERM),

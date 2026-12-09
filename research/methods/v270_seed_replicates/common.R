@@ -2,7 +2,7 @@
 #
 # The recipe is not restated here. Every constant and function below is taken BY
 # NAME from the shipped one-year-ahead benchmark
-# (methods/v250_benchmark_2024_utilrel_v2.R): the engine settings, vocabulary,
+# (research/methods/v250_benchmark_2024_utilrel_v2.R): the engine settings, vocabulary,
 # admission (one BH pass at FDR 10% and n >= 30, 99% Wilson LCB ordering), the
 # fresh-share fill walk and the test-year scoring. Only the frame file and the
 # seed vary across arms.
@@ -12,7 +12,7 @@ setwd(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc"))
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 
-BENCH <- "methods/v250_benchmark_2024_utilrel_v2.R"
+BENCH <- "research/methods/v250_benchmark_2024_utilrel_v2.R"
 WANT <- c("LCB_Z", "FDR_ALPHA", "MIN_N", "TRAIN_YEARS", "TEST_YEAR", "XGB", "RF",
           "SIGNIF_DIGITS", "BUDGETS", "BUFFER_MULT", "FRESH_MIN",
           "EXPECT_TRAIN_ROWS", "EXPECT_TRAIN_ERRS", "EXPECT_TEST_ROWS",
@@ -32,13 +32,13 @@ stopifnot(identical(TRAIN_YEARS, c("2022", "2023")), identical(TEST_YEAR, "2024"
 # script (v250_benchmark_era2_utilsua_variant_v2.R) has the same vocabulary,
 # national mining block, admit_rank, tag_and_gate, walk_fill and score_2024 as
 # the one read above; only the years and expected counts differ, set here as
-# that script's runner set them (runners/run_v270_cpi_bench.R).
+# that script's runner set them (shared/runners/run_v270_cpi_bench.R).
 # fy2019 (mine FY2017-18, score FY2019) is the exploration window of the
-# vote-scoring study (methods/vote_scoring/design_note.md, 2026-10-27); its
+# vote-scoring study (research/methods/vote_scoring/design_note.md, 2026-10-27); its
 # pools live in that study's folder, never beside the fy2024 pools.
 # deploy (2026-10-29) mines FY2022-24 for the vote rules the workbooks ship
-# (methods/vote_scoring/export_vote_rules.R); it has no test year.
-# stab23 / stab24 (2026-11-11) are the year-to-year stability check (methods/stability_fy2324/; Eric: "see if
+# (research/methods/vote_scoring/export_vote_rules.R); it has no test year.
+# stab23 / stab24 (2026-11-11) are the year-to-year stability check (research/methods/stability_fy2324/; Eric: "see if
 # there's consistency in what works for states over time"): one national mine on FY2017-19 + FY2022, scored
 # on FY2023 (stab23) and on FY2024 (stab24). The two windows share training years and pools.
 WINDOW <- Sys.getenv("SR_WINDOW", "fy2024")
@@ -65,10 +65,10 @@ if (WINDOW %in% c("stab23", "stab24")) {   # counts are f1109's (the only frame 
   EXPECT_TEST_ERRS <- if (WINDOW == "stab23") 4455L else 4820L
 }
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
-OUT_DIR <- switch(WINDOW, fy2022 = "methods/v270_seed_replicates/fy2022",
-                  fy2019 = "methods/vote_scoring/fy2019", deploy = "methods/vote_scoring/deploy",
-                  stab23 = , stab24 = "methods/stability_fy2324",
-                  "methods/v270_seed_replicates")
+OUT_DIR <- switch(WINDOW, fy2022 = "research/methods/v270_seed_replicates/fy2022",
+                  fy2019 = "research/methods/vote_scoring/fy2019", deploy = "research/methods/vote_scoring/deploy",
+                  stab23 = , stab24 = "research/methods/stability_fy2324",
+                  "research/methods/v270_seed_replicates")
 if (SMOKE) { XGB$nrounds <- 40; RF$num_trees <- 40; OUT_DIR <- file.path(OUT_DIR, "smoke") }
 POOL_DIR <- file.path(OUT_DIR, "pools")
 dir.create(POOL_DIR, showWarnings = FALSE, recursive = TRUE)
@@ -113,16 +113,16 @@ EXPECT_F1109 <- list(fy2024 = c(77750L, 8477L, 40497L, 4820L), fy2022 = c(119310
                      stab23 = c(156990L, 15070L, 40070L, 4455L), stab24 = c(156990L, 15070L, 40497L, 4820L))
 # each frame's seed-117 national pool as the v2.7 benchmark arms cached it
 BENCH_POOL <- c(
-  nominal = "methods/v270_cpi_benchmark/fy2024_nominal/cache/bench_national_117.rds",
-  f0925 ="methods/v270_cpi_benchmark/fy2024_cpi_run2_20260925/cache/bench_national_117.rds",
-  final = "methods/v270_cpi_benchmark/fy2024_cpi/cache/bench_national_117.rds")
+  nominal = "research/methods/v270_cpi_benchmark/fy2024_nominal/cache/bench_national_117.rds",
+  f0925 ="research/methods/v270_cpi_benchmark/fy2024_cpi_run2_20260925/cache/bench_national_117.rds",
+  final = "research/methods/v270_cpi_benchmark/fy2024_cpi/cache/bench_national_117.rds")
 if (WINDOW == "fy2022") BENCH_POOL <- c(
-  final = "methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
-  f0928 = "methods/v270_cpi_benchmark/fy2022_cpi_annualcpi_20260928/cache/bench_national_117.rds")
+  final = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
+  f0928 = "research/methods/v270_cpi_benchmark/fy2022_cpi_annualcpi_20260928/cache/bench_national_117.rds")
 if (WINDOW %in% c("fy2019", "deploy", "stab23", "stab24")) BENCH_POOL <- character(0)   # no cached pool to anchor against
 BENCH_CSV <- c(
-  f0925 = "methods/v270_cpi_benchmark/fy2024_cpi_run2_20260925/v250_benchmark_2024.csv",
-  final = "methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv")
+  f0925 = "research/methods/v270_cpi_benchmark/fy2024_cpi_run2_20260925/v250_benchmark_2024.csv",
+  final = "research/methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv")
 SEEDS <- c(117L, 118L, 119L)
 
 pool_file <- function(frame, seed, kind = c("admitted", "raw"))

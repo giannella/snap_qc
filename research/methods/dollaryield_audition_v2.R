@@ -16,7 +16,7 @@
 #
 # Uses the cached any-error benchmark pools (train 2022-23). National-pool
 # dollar stats are computed once and cached.
-# Output: methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+# Output: research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #         dollaryield_audition.csv
 
 suppressMessages(library(dplyr))
@@ -34,7 +34,7 @@ LCB_Z <- 2.326
 TRAIN_YEARS <- c("2022", "2023")
 TEST_YEAR   <- "2024"
 
-out_dir  <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir  <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 CACHEOLD <- file.path(out_dir, "pool_cache")
 DCACHE   <- file.path(out_dir, "dollar_stats_cache")
 dir.create(DCACHE, showWarnings = FALSE)

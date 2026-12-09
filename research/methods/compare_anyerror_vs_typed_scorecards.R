@@ -6,21 +6,21 @@
 # LCB) and fill are identical, so the vocabulary is the only difference.
 #
 # This is NOT the same measurement as the fdr10f arm of
-# methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv.
+# research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_admission_audition.csv.
 # That arm re-walks core AND buffer against the 2024 caseload and stops at the
 # 2024 cap, so its workload equals the budget by construction (0.048-0.100 in
 # all 36 cells). Fill ratios from the two studies are not comparable.
 #
-# Inputs : methods/{anyerror,typed}_blended_holdout_2024/holdout_metrics.jsonl
-# Output : methods/anyerror_blended_holdout_2024/anyerror_vs_typed_2024.csv
+# Inputs : research/methods/{anyerror,typed}_blended_holdout_2024/holdout_metrics.jsonl
+# Output : research/methods/anyerror_blended_holdout_2024/anyerror_vs_typed_2024.csv
 suppressMessages({ library(dplyr); library(jsonlite) })
 
 rd <- function(p) {
   recs <- lapply(readLines(p, warn = FALSE), fromJSON)
   bind_rows(lapply(recs, as.data.frame, stringsAsFactors = FALSE))
 }
-a <- rd("methods/anyerror_blended_holdout_2024/holdout_metrics.jsonl")
-t <- rd("methods/typed_blended_holdout_2024/holdout_metrics.jsonl")
+a <- rd("research/methods/anyerror_blended_holdout_2024/holdout_metrics.jsonl")
+t <- rd("research/methods/typed_blended_holdout_2024/holdout_metrics.jsonl")
 
 k <- c("state", "budget_pct")
 keep <- c("n_rules_core", "precision_holdout", "flagged_share_of_caseload",
@@ -70,6 +70,6 @@ for (b in sort(unique(m$budget_pct))) {
       sum(s$precision_holdout_any <= s$base_rate_holdout, na.rm = TRUE),
       sum(s$precision_holdout_typed <= s$base_rate_holdout, na.rm = TRUE)))
 }
-write.csv(m, "methods/anyerror_blended_holdout_2024/anyerror_vs_typed_2024.csv",
+write.csv(m, "research/methods/anyerror_blended_holdout_2024/anyerror_vs_typed_2024.csv",
           row.names = FALSE)
-cat("wrote methods/anyerror_blended_holdout_2024/anyerror_vs_typed_2024.csv\n")
+cat("wrote research/methods/anyerror_blended_holdout_2024/anyerror_vs_typed_2024.csv\n")

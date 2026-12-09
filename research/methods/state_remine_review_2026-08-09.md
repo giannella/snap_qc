@@ -1,8 +1,8 @@
 # Senior-statistician review record: state re-mine (2026-08-09)
 
 Fresh-context review per the routing rule, of
-`methods/design_note_state_remine_2026-08-09.md` and
-`methods/state_remine_v2.R`. The launch gate was delegated; the run
+`research/methods/design_note_state_remine_2026-08-09.md` and
+`research/methods/state_remine_v2.R`. The launch gate was delegated; the run
 chains after the national factorial exits.
 
 **Verdict: REVISE -> fixed -> chains tonight.**

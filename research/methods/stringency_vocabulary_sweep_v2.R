@@ -22,7 +22,7 @@
 # Freeze/walk protocol identical to blended_frozen_lists_v2.R.
 #
 # Expects `reg_model_data`. Output:
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     stringency_vocabulary_sweep.csv
 
 suppressMessages(library(dplyr))
@@ -41,7 +41,7 @@ N_FLOORS <- c(30, 50, 100)
 TRAIN_YEARS <- c("2022", "2023")
 TEST_YEAR   <- "2024"
 
-out_dir  <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir  <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 CACHE5   <- file.path(out_dir, "pool_cache_5frames")
 CACHEOLD <- file.path(out_dir, "pool_cache")
 

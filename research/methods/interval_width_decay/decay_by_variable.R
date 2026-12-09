@@ -10,7 +10,7 @@
 # decomposition, and any signal here feeds a designed study, not a decision.
 suppressMessages(library(dplyr))
 
-OUT_DIR <- "methods/interval_width_decay"
+OUT_DIR <- "research/methods/interval_width_decay"
 COND_PAT <- "([A-Za-z_][A-Za-z0-9_]*)\\s*(>=|<=|>|<)\\s*(-?[0-9.]+)"
 
 vars_of <- function(txt)

@@ -8,14 +8,14 @@ headline_old.csv (static union of the v2.7.0 workbooks as published,
 recorded before the rebuild). New figures: the same static union
 (make_state.static_union) on the rebuilt plain builds. Writes
 workbook_headline_comparison.csv beside this script.
-    python methods/reconstruction_income_piles/compare_workbook_headline.py
+    python research/methods/reconstruction_income_piles/compare_workbook_headline.py
 """
 import os
 import sys
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PKG = os.path.join(ROOT, 'methods', 'excel_rules_for_states')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+PKG = os.path.join(ROOT, '1_excel_workbook', 'excel_rules_for_states')
 sys.path.insert(0, PKG)
 os.chdir(PKG)
 import make_state  # noqa: E402
@@ -29,7 +29,7 @@ for st in old.state:
 c = old.merge(pd.DataFrame(new), on='state')
 c['d_precision_pp'] = (100 * (c.precision_new - c.precision_old)).round(2)
 c['released'] = ~c.state.isin(['DC', 'GA'])
-c.to_csv(os.path.join(ROOT, 'methods', 'reconstruction_income_piles', 'workbook_headline_comparison.csv'), index=False)
+c.to_csv(os.path.join(ROOT, 'research', 'methods', 'reconstruction_income_piles', 'workbook_headline_comparison.csv'), index=False)
 for lab, q in (('all 49 states', c), ('47 released workbooks', c[c.released])):
     ok = (q.d_precision_pp >= -3).sum()
     print(f'{lab}: lost no more than 3 points in {ok} of {len(q)} | median change {q.d_precision_pp.median():+.2f} pp, '

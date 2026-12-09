@@ -20,5 +20,5 @@ cat("FY2017-19 state-year cells:", nrow(a),
     "| mode range:", min(a$md), "-", max(a$md), "\n")
 if (any(a$tied)) print(a[a$tied, c("state", "fy", "md")])
 write.csv(a[, c("state", "fy", "integral", "tied", "md")],
-          "methods/v250_benchmark_2024_utilrel/era2_precheck.csv",
+          "research/methods/v250_benchmark_2024_utilrel/era2_precheck.csv",
           row.names = FALSE)

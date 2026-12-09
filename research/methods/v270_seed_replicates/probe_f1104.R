@@ -1,5 +1,5 @@
-# Standard frame probe for f1104 (2026-11-04), copied from methods/munging_drop_diagnosis/xgb_probe.R:
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/v270_seed_replicates/probe_f1104.R
+# Standard frame probe for f1104 (2026-11-04), copied from research/methods/munging_drop_diagnosis/xgb_probe.R:
+#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/v270_seed_replicates/probe_f1104.R
 # The miners' xgboost settings (XGB) on VOCAB19, one model per household-size
 # group. Two windows: FY2017-19 -> FY2023 (the vote check's mining and scoring
 # years) and FY2022-23 -> FY2024. Models trained on each frame are scored on
@@ -8,7 +8,7 @@
 # 10% within each state (pooled over states, and the median state).
 source("research/methods/v270_seed_replicates/common.R")
 suppressMessages(library(xgboost))
-OUT <- "methods/f1104_lists/stats"; dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
+OUT <- "research/methods/f1104_lists/stats"; dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 FRS <- c("f1030", "f1104"); THREADS <- 4L
 WINDOWS <- list(fy2023 = list(train = 2017:2019, test = 2023), fy2024 = list(train = 2022:2023, test = 2024))
 

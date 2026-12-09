@@ -1,7 +1,7 @@
 # Design note: national vocabulary factorial, 2x2 (2026-08-09, evening run)
 
-Follows `methods/design_note_vocab_attribution_2026-08-08.md` (the two-arm
-study) and its results (`methods/vocab_attribution_v2/README.md`). The
+Follows `research/methods/design_note_vocab_attribution_2026-08-08.md` (the two-arm
+study) and its results (`research/methods/vocab_attribution_v2/README.md`). The
 decisions of 2026-08-09, made interactively: the 26-feature package is
 adopted on artifact-independence grounds (its deployment cost ruled worth
 it); tonight runs the NATIONAL factorial only (the state-typed arm is cut
@@ -107,13 +107,13 @@ package nothing.
 
 ## Mechanics
 
-`methods/vocab_factorial_v2.R` (evolves `methods/vocab_attribution_v2.R`;
-same machinery, six arms) + `runners/run_vocab_factorial.R`. Cache:
-`methods/vocab_attribution_v2/cache/` (shared, so base/cand resume; the
+`research/methods/vocab_factorial_v2.R` (evolves `research/methods/vocab_attribution_v2.R`;
+same machinery, six arms) + `shared/runners/run_vocab_factorial.R`. Cache:
+`research/methods/vocab_attribution_v2/cache/` (shared, so base/cand resume; the
 four existing arms' configs are untouched and the new arms use new
 cache keys, satisfying the review's cache-editing rule); outputs ->
-`methods/vocab_factorial_v2/`. Twelve new mines x ~32 min plus 360 walk
+`research/methods/vocab_factorial_v2/`. Twelve new mines x ~32 min plus 360 walk
 cells: ~7.5-8 h, 18:00 launch, results by ~2 am. No writes
-to `state_delivery_lists/`, no CHANGELOG entry, no version bump. The
+to `archive/state_delivery_lists/`, no CHANGELOG entry, no version bump. The
 state-typed arm and the five-arm proposal's remaining pieces are
 unaffected and stay queued.

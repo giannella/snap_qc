@@ -13,16 +13,16 @@
 # blended pool rank at or above it. That count is the scan depth.
 #
 # Reads the delivered lists and the pool caches; evaluates no rules, runs in
-# about a minute. Writes methods/anyerror_blended_holdout_2024/fill_scan_depth.csv
+# about a minute. Writes research/methods/anyerror_blended_holdout_2024/fill_scan_depth.csv
 suppressMessages({ library(dplyr); library(jsonlite) })
-POOL <- "methods/delivery_pools_2022_2024_v3"
-OUT  <- "methods/anyerror_blended_holdout_2024/fill_scan_depth.csv"
+POOL <- "research/methods/delivery_pools_2022_2024_v3"
+OUT  <- "research/methods/anyerror_blended_holdout_2024/fill_scan_depth.csv"
 
 natl <- readRDS(file.path(POOL, "pool_national_anyerror_fdr10.rds"))
 natl$pool <- "national"
 
 rows <- list()
-for (f in list.files("state_delivery_lists", pattern = "budget(05|10)\\.csv$",
+for (f in list.files("archive/state_delivery_lists", pattern = "budget(05|10)\\.csv$",
                      full.names = TRUE)) {
   state <- sub("^blended_delivery_(.*)_2022_2024_budget(05|10)\\.csv$", "\\1", basename(f))
   bud   <- ifelse(grepl("budget05", f), 5, 10)
@@ -49,7 +49,7 @@ r <- bind_rows(rows) %>% mutate(depth_share = round(depth_delivered / pool_size,
 
 # is a deep scan a symptom of a list that struggles to fill its budget? the
 # scorecard carries the frozen-core fill ratio, so the two can be compared
-sc <- bind_rows(lapply(readLines("methods/anyerror_blended_holdout_2024/holdout_metrics.jsonl",
+sc <- bind_rows(lapply(readLines("research/methods/anyerror_blended_holdout_2024/holdout_metrics.jsonl",
                                  warn = FALSE), function(l) as.data.frame(fromJSON(l))))
 sc <- sc %>% transmute(state, budget = budget_pct,
                        fill = flagged_share_of_caseload / (budget_pct / 100))

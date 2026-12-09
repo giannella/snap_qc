@@ -1,6 +1,6 @@
 """
 Stage 3b (optional, SNAP_VOTE builds only): case scoring by rule votes in the
-delivered workbook (issues #16 / #21; methods/vote_scoring/design_note.md,
+delivered workbook (issues #16 / #21; research/methods/vote_scoring/design_note.md,
 findings section 44; shipped by Eric's decision of 2026-10-29).
 
 The rules tab carries a second yellow TRUE/FALSE column, Vote? (written by
@@ -23,7 +23,7 @@ then the list rules shipped Vote? = FALSE). This stage adds:
   Step 5.1      the same columns for new cases.
 
 Nothing is estimated in the workbook. The relative error rate by household-
-size group and vote count is national and fixed (methods/vote_scoring/
+size group and vote count is national and fixed (research/methods/vote_scoring/
 deploy/vote_table.csv: FY2017-19 rules, votes counted on FY2022, the age at
 which the workbook's rules will be used). Error size is a national gamma
 model (log link) of error dollars on log issued benefit, household size and
@@ -60,8 +60,8 @@ REPO = os.path.abspath(os.path.join(PKG, '..', '..'))
 HH = ['1', '2-3', '4+']
 REVIEW_SHARE = 0.10
 VOTE_CAP = 7          # votes above this count as 7 in the error size and show as "7+" (deploy_table.R VOTE_CAP)
-DEPLOY = os.environ.get('SNAP_VOTE_DEPLOY_DIR') or os.path.join(REPO, 'methods', 'vote_scoring', 'deploy')   # override: smoke tests
-PER_CSV = os.path.join(REPO, 'methods', 'vote_scoring', 'fns_payment_error_rates_fy2025.csv')
+DEPLOY = os.environ.get('SNAP_VOTE_DEPLOY_DIR') or os.path.join(REPO, 'research', 'methods', 'vote_scoring', 'deploy')   # override: smoke tests
+PER_CSV = os.path.join(REPO, 'research', 'methods', 'vote_scoring', 'fns_payment_error_rates_fy2025.csv')
 PER_LABEL = 'FY2025 payment error rate, FNS (published June 24, 2026)' 
 N0 = 10                    # first rule row on the rules tab
 

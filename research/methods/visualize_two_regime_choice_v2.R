@@ -12,7 +12,7 @@
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
 source("shared/rule_mining_helpers.R")
-out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 d <- bind_rows(
   read.csv(file.path(out, "deployment_menu_train2223_test24.csv"), stringsAsFactors = FALSE),

@@ -66,8 +66,8 @@ expectation; anything adopted must then pass the honest designs (national
 in `modeling_findings.md`, like the subsampling claim.
 
 If adoption replaces the 99% Wilson LCB as the ranking statistic, update
-the README pipeline figure (`methods/draw_pipeline_options.R` ->
-`presentation_figures/pipeline_option_B.png`) — its confidence-scale box
+the README pipeline figure (`research/methods/draw_pipeline_options.R` ->
+`research/presentations/presentation_figures/pipeline_option_B.png`) — its confidence-scale box
 names the bound explicitly.
 
 ## Audition outcomes (2026-07-15/16, all exploratory on 2024)

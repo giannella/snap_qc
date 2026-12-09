@@ -8,7 +8,7 @@
 # (HH_size_n, cert-size), so the comparison isolates stratification itself.
 #
 # Frame: any_error; z = 2.326. Expects `reg_model_data`.
-# Outputs -> methods/compare_hh_strata_v2/.
+# Outputs -> research/methods/compare_hh_strata_v2/.
 # ──────────────────────────────────────────────────────────────────────────────
 
 library(dplyr)
@@ -62,7 +62,7 @@ MIN_TRAIN_FLAGGED <- 10
 PRUNE_MIN_PRECISION <- min(THRESHOLD_GRID)
 MIN_PRECISION <- 0.20
 
-out_dir <- if (exists("OUT_DIR_OVERRIDE")) OUT_DIR_OVERRIDE else "methods/compare_hh_strata_v2"
+out_dir <- if (exists("OUT_DIR_OVERRIDE")) OUT_DIR_OVERRIDE else "research/methods/compare_hh_strata_v2"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## ── 1. Data ───────────────────────────────────────────────────────────────────

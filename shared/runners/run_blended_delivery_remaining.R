@@ -2,7 +2,7 @@
 # yet have one, matching the committed recipe exactly (any-error vocabulary,
 # fdr10 admission -- the builder defaults; existing plain filenames). The
 # national pool is already cached (pool_national_anyerror_fdr10.rds), so each
-# state here only mines its own small pool. Outputs -> state_delivery_lists/.
+# state here only mines its own small pool. Outputs -> archive/state_delivery_lists/.
 MINING_FRAMES <- "any_error"
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 for (DELIVERY_STATE in c("Alabama", "Arkansas", "Delaware", "Florida",

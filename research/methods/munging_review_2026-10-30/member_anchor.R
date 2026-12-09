@@ -4,7 +4,7 @@
 # members' earnings ("the agency left a job out"). Where exactly one such candidate is consistent with the
 # maximum benefit, compare the Step 7 stop point and the smoothing draw with it. Writes nothing.
 setwd("C:/Users/ericg/snap_qc_v27")
-load("methods/munging_review_2026-10-30/scratch/pre7_env.RData")
+load("research/methods/munging_review_2026-10-30/scratch/pre7_env.RData")
 fin <- readRDS("final.rds"); cor <- readRDS("corrected.rds")
 kf <- paste(fin$STATE, fin$fiscal_year, fin$HHLDNO); kc <- paste(cor$STATE, cor$fiscal_year, cor$HHLDNO); mc <- match(kf, kc)
 cl <- function(notes) { notes[is.na(notes)] <- ""

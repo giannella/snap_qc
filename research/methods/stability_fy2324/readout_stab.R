@@ -8,11 +8,11 @@
 # The question is whether a state's FY2023 gap predicts its FY2024 gap: across states, the Pearson and Spearman
 # correlations, a one-sided permutation p-value for the Pearson correlation (10,000 shuffles, seed 117), and how
 # often the same method wins in both years (ties dropped). Pooled national lifts by year are printed for context.
-#   [SMOKE=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/stability_fy2324/readout_stab.R
-# Writes methods/stability_fy2324[/smoke]/stability_by_state.csv and stability_summary.csv.
+#   [SMOKE=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/stability_fy2324/readout_stab.R
+# Writes research/methods/stability_fy2324[/smoke]/stability_by_state.csv and stability_summary.csv.
 setwd("C:/Users/ericg/snap_qc_v27")
 SMOKE_RUN <- identical(Sys.getenv("SMOKE"), "1")
-OUT <- if (SMOKE_RUN) "methods/stability_fy2324/smoke" else "methods/stability_fy2324"
+OUT <- if (SMOKE_RUN) "research/methods/stability_fy2324/smoke" else "research/methods/stability_fy2324"
 r <- read.csv(file.path(OUT, sprintf("gate_scores_w1719_%s.csv", if (SMOKE_RUN) "rules_smoke" else "rules")))
 r <- r[r$list == "national" & r$gate == "on" & r$scoring == "kept", ]
 v <- read.csv(file.path(OUT, "votes_by_state.csv"))

@@ -174,11 +174,11 @@ are expected to fit one overnight run, sequential, checkpointed per seed.
 Whether preference-based reordering preserves precision (the next study, if
 the ordering fork wins); shipping a union-of-seeds vocabulary; K-fold
 ordering (dropped by the section 30 decision rule); any change to
-`state_delivery_lists/`; any claim about state-internal data.
+`archive/state_delivery_lists/`; any claim about state-internal data.
 
 ## Artifacts
 
-`methods/seed_stability_v2.R` (runner `runners/run_seed_stability.R`), outputs
-to `methods/seed_stability_v2/`. Written under the principal-data-scientist
+`research/methods/seed_stability_v2.R` (runner `shared/runners/run_seed_stability.R`), outputs
+to `research/methods/seed_stability_v2/`. Written under the principal-data-scientist
 skill and reviewed by a fresh senior-statistician before launch, per
-`methods/known_constraints.md#routing`.
+`research/methods/known_constraints.md#routing`.

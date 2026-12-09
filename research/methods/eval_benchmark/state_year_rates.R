@@ -2,15 +2,15 @@
 # (2026-11-12; Eric: "tell me the est. error rates using it for each state by year and let me know if anything seems
 # disproportionately off compared to the input data we get from the public QC files").
 # Three sets of cases per state-year, all weighted by the public file's FYWGT (joined by state and HHLDNO):
-#   public  every case in qc_data/qc_pub_fy<YYYY>.sav for the 49 jurisdictions the frame keeps (no AK, HI, Guam, VI)
+#   public  every case in additional_data/qc_data/qc_pub_fy<YYYY>.sav for the 49 jurisdictions the frame keeps (no AK, HI, Guam, VI)
 #   frame   the benchmark's cases (frame f1109), after the munging's drops
 #   kept    the cases held-out scoring counts
 # Case rate: share of cases with an error over the year's tolerance (AMTERR > threshold, year_data.csv).
 # Dollar rate: error dollars of those cases over benefits issued (RAWBEN), as the payment error rate is built; it is
 # not FNS's published rate, which adds a regression adjustment and covers cases outside the public file.
-# Writes methods/eval_benchmark/state_year_rates_f1109.csv. Run from the repository root.
+# Writes research/methods/eval_benchmark/state_year_rates_f1109.csv. Run from the repository root.
 suppressMessages(library(haven))
-stopifnot(file.exists("methods/eval_benchmark/score_ranking.R"))
+stopifnot(file.exists("research/methods/eval_benchmark/score_ranking.R"))
 source("research/methods/eval_benchmark/score_ranking.R")
 bench <- read_benchmark()
 YEARS <- c("2017", "2018", "2019", "2022", "2023", "2024")
@@ -19,7 +19,7 @@ yd <- read.csv("additional_data/year_data.csv", check.names = FALSE); names(yd) 
 thr <- setNames(yd$error_threshold, yd$year)
 
 pub <- do.call(rbind, lapply(YEARS, function(y) {
-  d <- read_sav(sprintf("qc_data/qc_pub_fy%s.sav", y), col_select = c("STATE", "HHLDNO", "FYWGT", "AMTERR", "RAWBEN", "FSBEN", "ALLADJ", "STATUS", "MN_FIP", "SSI_CAP"))
+  d <- read_sav(sprintf("additional_data/qc_data/qc_pub_fy%s.sav", y), col_select = c("STATE", "HHLDNO", "FYWGT", "AMTERR", "RAWBEN", "FSBEN", "ALLADJ", "STATUS", "MN_FIP", "SSI_CAP"))
   d <- as.data.frame(lapply(d, function(v) as.numeric(zap_labels(v))))
   d$fiscal_year <- y; d$state <- fips$state[match(d$STATE, fips$fips)]
   d$error <- (d$AMTERR > thr[[y]]) %in% TRUE
@@ -78,7 +78,7 @@ for (y in YEARS) {
 }
 out$case_share_kept <- out$kept_cases / out$public_cases
 out$error_share_kept <- out$kept_errors / out$public_errors
-write.csv(out, "methods/eval_benchmark/state_year_rates_f1109.csv", row.names = FALSE)
+write.csv(out, "research/methods/eval_benchmark/state_year_rates_f1109.csv", row.names = FALSE)
 
 cat("\nNational, weighted:\n")
 for (y in YEARS) { x <- out[out$fiscal_year == y, ]

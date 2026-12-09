@@ -4,7 +4,7 @@
 # block does not touch must be identical; the raw dollar inputs must equal the
 # final frame's review-year copies (*_nominal); the inflated dollar features
 # must differ by the fiscal-year CPI factor.
-#   Rscript methods/v270_seed_replicates/frame_check_cpioff.R
+#   Rscript research/methods/v270_seed_replicates/frame_check_cpioff.R
 setwd("C:/Users/ericg/snap_qc")
 a <- readRDS("archive_data/cpioff_build_2026-10-03/reg_model_data.rds")
 b <- readRDS("additional_data/reg_model_data.rds")

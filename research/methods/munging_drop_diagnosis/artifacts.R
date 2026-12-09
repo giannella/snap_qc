@@ -1,5 +1,5 @@
 # Step 5 of plan.md (2026-10-31): recreation marks on f1027 and f1030.
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/artifacts.R
+#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/artifacts.R
 # Marks (reconstructed side; FY2022-24):
 #   unc_at_max     uncapped benefit within $1 of the maximum allotment
 #   unc_at_min     uncapped benefit within $1 of the minimum benefit (1-2 person units)
@@ -11,7 +11,7 @@
 # probe's top-5% errors that carry a mark; (d) the main probe's FY2024 reading
 # on cases with no mark on either frame.
 source("research/methods/munging_drop_diagnosis/probe_lib.R")
-OUT <- "methods/munging_drop_diagnosis"
+OUT <- "research/methods/munging_drop_diagnosis"
 MARKS <- c("unc_at_max", "unc_at_min", "shelter_at_cap", "small_amount")
 marks_of <- function(d) {
   n <- function(x) suppressWarnings(as.numeric(x))

@@ -1,6 +1,6 @@
 # Step 1 of plan.md: vote rule sets crossed with frames (2026-10-31).
-#   SR_WINDOW=fy2022 SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/vote_cross.R
-# Same procedure as methods/vote_scoring/deploy_table.R's FY2023 check, with the
+#   SR_WINDOW=fy2022 SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/vote_cross.R
+# Same procedure as research/methods/vote_scoring/deploy_table.R's FY2023 check, with the
 # rule set and the data taken from different frames. The rule set is the 300
 # rules allotted from a frame's own FY2017-19 pool (grouped on that frame's
 # training rows); the vote curve and the size model are fitted on the data
@@ -8,7 +8,7 @@
 stopifnot(Sys.getenv("SR_WINDOW") == "fy2022")
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
-OUT <- "methods/munging_drop_diagnosis"
+OUT <- "research/methods/munging_drop_diagnosis"
 FRS <- c("f1027", "f1030"); SEEDS <- 117:119
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]
 

@@ -3,7 +3,7 @@
 One-off maintenance filter (2026-08-24): rows whose rule carries a two-sided
 dollar interval sitting entirely at or below $5 (rule_selection.low_dollar_band,
 the crumbs-not-income artifact signature) are removed from every
-state_delivery_lists/blended_delivery_*.csv. Ranks are NOT renumbered - the
+archive/state_delivery_lists/blended_delivery_*.csv. Ranks are NOT renumbered - the
 surviving rows keep their original `rank`, so rule ids stay stable and the
 sequence simply has gaps. The workbook build already drops these rules at its
 own gate, so workbook content is unchanged; the buffer just runs slightly
@@ -22,7 +22,7 @@ PKG = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PKG)
 from rule_selection import COND_PAT, low_dollar_band  # noqa: E402
 
-LISTS = os.path.join(PKG, '..', '..', 'state_delivery_lists')
+LISTS = os.path.join(PKG, '..', '..', 'archive', 'state_delivery_lists')
 
 
 def conds(text):

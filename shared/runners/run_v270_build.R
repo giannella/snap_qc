@@ -3,24 +3,24 @@
 # deduction, shelter, SUA and SMD tables; standard and homeless deductions in
 # total deductions; benefit ratios and SUA tier in review-year terms), with
 # the shipped recipe verbatim
-# (methods/v250_build_staged_lists_utilsua_v2.R: xgboost + ranger, 19-variable
+# (research/methods/v250_build_staged_lists_utilsua_v2.R: xgboost + ranger, 19-variable
 # vocabulary with utilities_sua, joint BH FDR 10% + n >= 30, 99% LCB ordering,
 # artifact gates, fresh-share walk f = 0.50, seed 117).
 #
 # Four chained steps:
-#   1. staged build -> methods/v270_candidate_lists/ (own cache dir, so the
+#   1. staged build -> research/methods/v270_candidate_lists/ (own cache dir, so the
 #      mine is fresh; a killed run resumes from its checkpoints)
-#   2. characterization sheet (python, as runners/run_v250_build_utilsua.R)
+#   2. characterization sheet (python, as shared/runners/run_v250_build_utilsua.R)
 #   3. join the curated characterization columns onto every list
-#   4. PROMOTE into state_delivery_lists/: the 98 blended lists, the
+#   4. PROMOTE into archive/state_delivery_lists/: the 98 blended lists, the
 #      characterization sheet, and the national pool artifact
 #      national_rule_pool_2022_2024_v270.rds. Nothing is committed.
 # A step-2/3/4 failure leaves the staged lists intact; rerun after fixing.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v270_build.R > v270_build.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_build.R > v270_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
-STAGE <- "methods/v270_candidate_lists"
+STAGE <- "research/methods/v270_candidate_lists"
 Sys.setenv(V250_OUT_DIR = STAGE)
 source("research/methods/v250_build_staged_lists_utilsua_v2.R")
 stopifnot(identical(OUT_DIR, STAGE))
@@ -31,7 +31,7 @@ Sys.setenv(V250_STAGE_DIR = file.path(getwd(), STAGE),
 ## ---- step 2: characterization (python) --------------------------------------
 cat(sprintf("[%s] step 2: characterization sheet ...\n",
             format(Sys.time(), "%H:%M:%S")))
-rc <- system2("python", c("methods/v250_characterize_lists.py"),
+rc <- system2("python", c("research/methods/v250_characterize_lists.py"),
               stdout = "", stderr = "")
 if (!identical(rc, 0L)) {
   cat("STEP 2 FAILED (exit ", rc, ") - staged lists are intact; rerun after fixing.\n")
@@ -69,20 +69,20 @@ for (fn in lists) {
 cat(sprintf("[%s] step 3 done: %d curated columns joined onto %d lists\n",
             format(Sys.time(), "%H:%M:%S"), length(CURATED), n_joined))
 
-## ---- step 4: PROMOTE into state_delivery_lists/ (v2.7) ----------------------
-cat(sprintf("[%s] step 4: promoting into state_delivery_lists/ ...\n",
+## ---- step 4: PROMOTE into archive/state_delivery_lists/ (v2.7) ----------------------
+cat(sprintf("[%s] step 4: promoting into archive/state_delivery_lists/ ...\n",
             format(Sys.time(), "%H:%M:%S")))
 stopifnot(length(lists) == 98L)
-stopifnot(all(file.copy(lists, "state_delivery_lists/", overwrite = TRUE)))
+stopifnot(all(file.copy(lists, "archive/state_delivery_lists/", overwrite = TRUE)))
 stopifnot(file.copy(file.path(STAGE, "rule_characterization_v250.csv"),
-                    "state_delivery_lists/rule_characterization.csv",
+                    "archive/state_delivery_lists/rule_characterization.csv",
                     overwrite = TRUE))
 pool_src <- file.path(STAGE, "cache", "national_pool_117.rds")
 stopifnot(file.exists(pool_src))
 natl <- readRDS(pool_src)
 stopifnot(is.data.frame(natl), all(c("hh", "rule", "n", "k", "lcb") %in% names(natl)))
-saveRDS(natl, "state_delivery_lists/national_rule_pool_2022_2024_v270.rds")
+saveRDS(natl, "2_blend_with_national/national_rule_pool_2022_2024_v270.rds")
 cat(sprintf("[%s] step 4 done: 98 blended lists + rule_characterization.csv (%d rules) + national pool artifact (%d rules, %d testing utilities_sua) promoted\n",
             format(Sys.time(), "%H:%M:%S"), nrow(prof), nrow(natl),
             sum(grepl("utilities_sua", natl$rule))))
-cat("V2.7 BLENDED BUILD COMPLETE (promoted into state_delivery_lists/; not committed).\n")
+cat("V2.7 BLENDED BUILD COMPLETE (promoted into archive/state_delivery_lists/; not committed).\n")

@@ -1,7 +1,7 @@
 # Descriptive (2026-10-29, after the confirmation readout): what each state's
 # top 5% under the confirmed score looks like - how many cases, how many votes
 # at the top and at the bottom of the list, how many unflagged cases get in.
-#   SR_WINDOW=fy2022 Rscript methods/vote_scoring/top5_profile.R
+#   SR_WINDOW=fy2022 Rscript research/methods/vote_scoring/top5_profile.R
 # Same setup as confirm_window.R (window pool grouped on its mining years,
 # representative vote over 300 rules, frozen FY2019 curve and size model), no
 # bootstrap. Writes confirm/<window>/top5_cases_seed*.csv (one row per listed
@@ -9,14 +9,14 @@
 WINDOW_ARG <- Sys.getenv("SR_WINDOW"); stopifnot(WINDOW_ARG %in% c("fy2022", "fy2024"))
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
-OUT <- file.path("methods/vote_scoring/confirm", WINDOW)
+OUT <- file.path("research/methods/vote_scoring/confirm", WINDOW)
 POOLS <- list(
-  fy2022 = c(`117` = "methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
-             `118` = "methods/v270_seed_replicates/fy2022/pools/admitted_final_seed118.rds",
-             `119` = "methods/v270_seed_replicates/fy2022/pools/admitted_final_seed119.rds"),
-  fy2024 = c(`117` = "methods/v270_cpi_benchmark/fy2024_cpi/cache/bench_national_117.rds",
-             `118` = "methods/v270_seed_replicates/pools/admitted_final_seed118.rds",
-             `119` = "methods/v270_seed_replicates/pools/admitted_final_seed119.rds"))[[WINDOW]]
+  fy2022 = c(`117` = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
+             `118` = "research/methods/v270_seed_replicates/fy2022/pools/admitted_final_seed118.rds",
+             `119` = "research/methods/v270_seed_replicates/fy2022/pools/admitted_final_seed119.rds"),
+  fy2024 = c(`117` = "research/methods/v270_cpi_benchmark/fy2024_cpi/cache/bench_national_117.rds",
+             `118` = "research/methods/v270_seed_replicates/pools/admitted_final_seed118.rds",
+             `119` = "research/methods/v270_seed_replicates/pools/admitted_final_seed119.rds"))[[WINDOW]]
 set.seed(if (WINDOW == "fy2022") 20261029L else 20261030L)
 
 F <- load_frame("final")
@@ -27,7 +27,7 @@ ben <- num(F$adf$rawben[te]); hsz <- num(F$adf$cert_HH_size_FS_n[te])
 ie_tr <- F$ie[tr]
 
 one_seed <- function(s) {
-  fz <- readRDS(sprintf("methods/vote_scoring/fy2019/frozen_seed%s.rds", s))
+  fz <- readRDS(sprintf("research/methods/vote_scoring/fy2019/frozen_seed%s.rds", s))
   pool <- read_pool(POOLS[[s]], TRAIN_YEARS)
   rules <- top_rules(pool)
   fl_tr <- flags_for_rules(rules, F$adf[tr, , drop = FALSE], S_tr)

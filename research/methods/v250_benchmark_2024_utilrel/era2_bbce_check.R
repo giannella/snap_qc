@@ -20,5 +20,5 @@ cat("agree:", sum(m$bbce_flag == m$usda_bbce), "| disagree:",
     sum(m$bbce_flag != m$usda_bbce), "\n")
 dis <- m[m$bbce_flag != m$usda_bbce, c("state", "bbce_flag", "share_cat", "BBCE")]
 if (nrow(dis)) print(as.data.frame(dis), digits = 3)
-write.csv(m, "methods/v250_benchmark_2024_utilrel/era2_bbce_check.csv",
+write.csv(m, "research/methods/v250_benchmark_2024_utilrel/era2_bbce_check.csv",
           row.names = FALSE)

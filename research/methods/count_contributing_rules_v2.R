@@ -7,7 +7,7 @@
 # Three example states x 2 budgets; national_all pool, target 2024.
 #
 # Expects `reg_model_data`. Output:
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     contributing_rules_summary.csv
 
 suppressMessages(library(dplyr))
@@ -15,7 +15,7 @@ source("shared/rule_mining_helpers.R")
 
 EXAMPLE_STATES <- c("District of Columbia", "Louisiana", "California")
 BUDGETS <- c(0.05, 0.10)
-out_dir <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 features <- c(
   "HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",

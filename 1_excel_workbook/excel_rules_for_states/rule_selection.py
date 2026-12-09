@@ -1,6 +1,6 @@
 """Build-time transform of a state's delivery list into the workbook's
 effective rule list (decision 2026-08-18). The tracked delivery CSVs in
-state_delivery_lists/ are untouched; this reshapes what the WORKBOOK ships:
+archive/state_delivery_lists/ are untouched; this reshapes what the WORKBOOK ships:
 
   1. DROP every rule that conditions on count_divisible_by_100. It is the one
      input column a state cannot derive from the paste-in contract's totals
@@ -82,7 +82,7 @@ def is_check(rule):
     return any(c['var'] == CHECK_VAR for c in rule['conds'])
 
 # Narrow-interval width floor (shipped 2026-08-21 after clearing its
-# pre-registered bar: methods/width_floor_rewalk/, median paired change
+# pre-registered bar: research/methods/width_floor_rewalk/, median paired change
 # +0.0000 at both budgets for both metrics, zero of 49 states harmed,
 # unfiltered arm reproduced the committed benchmark 98/98 cells). Rules
 # whose narrowest two-sided DOLLAR interval has relative width below the
@@ -378,7 +378,7 @@ def effective_rules(csv_path, df, char_keys, out_csv=None, log=print,
             f'{os.path.basename(mcsv)} (Include? = FALSE, zero deployed '
             'capacity)')
 
-    # national vote rules (2026-10-29, methods/vote_scoring/deploy_table.R and
+    # national vote rules (2026-10-29, research/methods/vote_scoring/deploy_table.R and
     # export_vote_rules.R): the representative rules of the shipped vote
     # score. They ship Include? = FALSE and Vote? = TRUE and are appended
     # after the capacity walk, like the measurement tier. No quality gates:

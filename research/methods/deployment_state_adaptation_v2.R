@@ -5,7 +5,7 @@
 # own recent data, or filtering AND re-TUNING their thresholds?
 #
 #   pool:  the national_all pool from the deployment benchmark cache --
-#          mined on ALL states' 2022+2023 (methods/
+#          mined on ALL states' 2022+2023 (research/methods/
 #          deployment_benchmark_train2223_test24.R). Honest for a 2024 test.
 #   train: the target state's own 2022-23 (adaptation decisions only)
 #   test:  the target state's 2024, at 5% / 10% review budgets
@@ -28,7 +28,7 @@
 # as-is arm use the full pool.
 #
 # Expects `reg_model_data`. Outputs (not committed until reviewed):
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     deployment_state_adaptation.csv       one row per state x arm x budget
 #     deployment_state_adaptation_summary_budget05/10.csv  (#9-format table)
 # ──────────────────────────────────────────────────────────────────────────────
@@ -55,7 +55,7 @@ FACTORS_FINE   <- c(0.75, 0.90, 1.00, 1.10, 1.25)
 FACTORS_COARSE <- c(0.90, 1.00, 1.10)
 MAX_VARIANTS   <- 700
 
-out_dir   <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir   <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 CACHE_DIR <- file.path(out_dir, "pool_cache")
 
 HH_SIZE_COL <- "cert_HH_size_FS_n"

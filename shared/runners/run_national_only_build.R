@@ -1,27 +1,27 @@
 # Runner: NATIONAL-ONLY delivery lists for the states where the FY2024
 # three-arm benchmark says national >= blended (decided 2026-08-14).
 # Four chained steps:
-#   1. selection + walk -> methods/national_only_lists/ (R driver;
+#   1. selection + walk -> research/methods/national_only_lists/ (R driver;
 #      evaluation-only from the cached production national pool)
 #   2. characterization sheet for the lists' rules (python, section 29)
 #   3. join the curated characterization columns onto every list
-#   4. copy the lists into state_delivery_lists/ and extend the shipped
+#   4. copy the lists into archive/state_delivery_lists/ and extend the shipped
 #      full characterization sheet with any newly characterized rules
 # A step-2/3 failure leaves the staged lists intact; rerun after fixing.
 # Usage:
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_national_only_build.R > national_only_build.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_national_only_build.R > national_only_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 source("research/methods/build_national_only_lists_v2.R")
 
-STAGE <- "methods/national_only_lists"
+STAGE <- "research/methods/national_only_lists"
 
 ## ---- step 2: characterization (python, stage-dir + glob overrides) ----------
 cat(sprintf("[%s] step 2: characterization sheet ...\n",
             format(Sys.time(), "%H:%M:%S")))
 Sys.setenv(V250_STAGE_DIR = normalizePath(STAGE),
            V250_LIST_GLOB = "national_delivery_*.csv")
-rc <- system2("python", c("methods/v250_characterize_lists.py"),
+rc <- system2("python", c("research/methods/v250_characterize_lists.py"),
               stdout = "", stderr = "")
 Sys.unsetenv(c("V250_STAGE_DIR", "V250_LIST_GLOB"))
 if (!identical(rc, 0L)) {
@@ -59,11 +59,11 @@ for (fn in lists) {
 cat(sprintf("[%s] step 3 done: %d lists joined\n",
             format(Sys.time(), "%H:%M:%S"), n_joined))
 
-## ---- step 4: ship into state_delivery_lists/ --------------------------------
+## ---- step 4: ship into archive/state_delivery_lists/ --------------------------------
 ship <- Sys.glob(file.path(STAGE, "national_delivery_*.csv"))
-file.copy(ship, "state_delivery_lists/", overwrite = TRUE)
+file.copy(ship, "archive/state_delivery_lists/", overwrite = TRUE)
 # extend the shipped full characterization sheet with any new rules
-full_fn <- "state_delivery_lists/rule_characterization.csv"
+full_fn <- "archive/state_delivery_lists/rule_characterization.csv"
 full <- read.csv(full_fn, check.names = FALSE)
 new_prof <- prof[!paste(prof$hh, prof$rule) %in% paste(full$hh, full$rule), ,
                  drop = FALSE]
@@ -71,6 +71,6 @@ if (nrow(new_prof)) {
   stopifnot(identical(names(full), names(new_prof)))
   write.csv(bind_rows(full, new_prof), full_fn, row.names = FALSE)
 }
-cat(sprintf("[%s] step 4 done: %d lists shipped to state_delivery_lists/; %d new rules appended to rule_characterization.csv\n",
+cat(sprintf("[%s] step 4 done: %d lists shipped to archive/state_delivery_lists/; %d new rules appended to rule_characterization.csv\n",
             format(Sys.time(), "%H:%M:%S"), length(ship), nrow(new_prof)))
 cat("NATIONAL-ONLY BUILD COMPLETE.\n")

@@ -33,7 +33,7 @@ suppressMessages(library(xgboost))
 MODE <- Sys.getenv("PC_MODE", "predict"); stopifnot(MODE %in% c("predict", "check"))
 OUT <- "research/methods/case_predictions"
 BUNDLE <- Sys.getenv("PC_BUNDLE", file.path(OUT, "s46/out_f1109/deploy_B_bundle.rds"))
-LIST_DIR <- Sys.getenv("SNAP_LIST_DIR", "state_delivery_lists")
+LIST_DIR <- Sys.getenv("SNAP_LIST_DIR", "archive/state_delivery_lists")
 b <- readRDS(BUNDLE)
 stopifnot(!is.null(b$frame), b$frame %in% names(FRAMES), length(b$models) == 10)
 CPI_LAST <- unname(b$cpi_by_year[length(b$cpi_by_year)])   # training dollars are deflated by year; report in the latest year's $

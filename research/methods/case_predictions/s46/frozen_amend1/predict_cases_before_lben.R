@@ -145,7 +145,7 @@ predict_stack <- function(b, df, hh) {
 # value, so the expected-$ order can move a little. The cases scored should be the
 # state's caseload or a random sample of it: on a pre-screened file the offset
 # absorbs the screening and the level is too low.
-PER_CSV <- Sys.getenv("PC_PER", "methods/vote_scoring/fns_payment_error_rates_fy2025.csv")
+PER_CSV <- Sys.getenv("PC_PER", "research/methods/vote_scoring/fns_payment_error_rates_fy2025.csv")
 read_per <- function(fn) {
   r <- read.csv(fn, stringsAsFactors = FALSE); names(r) <- tolower(names(r))
   setNames(r$payment_error_rate / 100, r$state)
@@ -396,7 +396,7 @@ if (MODE == "predict") {
     }
   }
   # the state's delivery-list rules that flag each case (explanation, not input)
-  lst <- file.path("state_delivery_lists", sprintf("blended_delivery_%s_2022_2024_budget10.csv", STATE))
+  lst <- file.path("archive/state_delivery_lists", sprintf("blended_delivery_%s_2022_2024_budget10.csv", STATE))
   why <- rep("", nrow(df))
   if (file.exists(lst)) {
     rl <- read.csv(lst, stringsAsFactors = FALSE); rl$hh <- as.character(rl$hh)

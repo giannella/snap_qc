@@ -88,12 +88,12 @@ prints rows AND events per state x frame x stratum before mining.
 
 ## Mechanics
 
-`methods/state_remine_v2.R` + `runners/run_state_remine.R`, chained to
+`research/methods/state_remine_v2.R` + `shared/runners/run_state_remine.R`, chained to
 launch AFTER the 6-arm factorial completes (shared machine; the
 factorial must exit first). Caches per state x arm to
-`methods/state_remine_v2/cache/`; outputs (runoff readout CSVs +
+`research/methods/state_remine_v2/cache/`; outputs (runoff readout CSVs +
 stage-2 pool summaries + per-state admitted pools as .rds) ->
-`methods/state_remine_v2/`. SMOKE=1 runs 3 states with tiny ensembles.
+`research/methods/state_remine_v2/`. SMOKE=1 runs 3 states with tiny ensembles.
 Estimated: stage 1 ~2.5-4.5 h (49 states x 2 arms), stage 2 ~1-2 h
 (any_error strata only; typed resumes from the winner's cache). No
 writes to state_delivery_lists/, no CHANGELOG entry, no version bump.

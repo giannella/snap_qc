@@ -1,4 +1,4 @@
-# Readout for the v2.7 frame measurement (runners/run_v270_cpi_bench.R):
+# Readout for the v2.7 frame measurement (shared/runners/run_v270_cpi_bench.R):
 # one-year-ahead precision, recall and dollar recall of the blended lists,
 # nominal frame vs the v2.7 frame, per window (FY2024: mined FY2022-23;
 # FY2019: mined FY2017-18), at the 5% and 10% review budgets. A measurement
@@ -20,13 +20,13 @@
 # (archive_data/frame_check_suatol_2026-09-29.log). The fy2019 nominal arm is
 # also the pending era-2 replication of ledger row 87 (utilities_sua under
 # the max_sua anchor); era2_variant/ and era2_baseline/ hold only smokes.
-#   Rscript methods/v270_cpi_benchmark/readout.R
+#   Rscript research/methods/v270_cpi_benchmark/readout.R
 # Writes readout_paired.csv (one row per window x budget x metric),
 # readout_arms.csv (each arm's own medians beside the earlier benchmarks) and
-# readout.md (the same, as text) into methods/v270_cpi_benchmark/.
+# readout.md (the same, as text) into research/methods/v270_cpi_benchmark/.
 suppressMessages(library(dplyr))
 setwd("C:/Users/ericg/snap_qc")
-D <- "methods/v270_cpi_benchmark"
+D <- "research/methods/v270_cpi_benchmark"
 LABEL <- "v2.7 frame (dollar amounts CPI-inflated to 2026 by fiscal year, total deductions including the standard and homeless deductions, benefit ratios and SUA tier in review-year terms, October CPI per fiscal year, $10 SUA-tier tolerance; rebuilt 2026-09-29) vs nominal (main, 2026-09-21 frame)"
 
 load_arm <- function(fn) {
@@ -98,8 +98,8 @@ for (w in c("fy2024", "fy2019", "fy2022")) {
 
 ## the earlier benchmarks on the same window, for the evolution record
 prior <- list(
-  c("fy2024", "v2.5.0 recipe, raw utilities (2026-08-12 frame)", "methods/v250_benchmark_2024/v250_benchmark_2024.csv"),
-  c("fy2024", "v2.6.0 vocabulary, utilities_sua modal anchor (2026-08-22 frame)", "methods/v250_benchmark_2024_utilrel/v250_benchmark_2024.csv"))
+  c("fy2024", "v2.5.0 recipe, raw utilities (2026-08-12 frame)", "research/methods/v250_benchmark_2024/v250_benchmark_2024.csv"),
+  c("fy2024", "v2.6.0 vocabulary, utilities_sua modal anchor (2026-08-22 frame)", "research/methods/v250_benchmark_2024_utilrel/v250_benchmark_2024.csv"))
 for (p in prior) {
   x <- load_arm(p[3]); if (is.null(x)) next
   for (b in c(0.05, 0.10)) {
@@ -123,6 +123,6 @@ for (i in seq_len(nrow(arms_df))) with(arms_df[i, ], md <<- c(md, sprintf(
   "| %s | %s | %d%% | %.4f | %.4f | %.4f | %.4f | %.4f | %.4f | %d / %d |", window, arm, round(100 * budget),
   median_precision, mean_precision, median_recall, median_dollar_recall, pooled_precision, pooled_recall,
   below_base_rate, n_states)))
-md <- c(md, "", "Caveat: the national-only state x budget selection (methods/threearm_2024/) was measured on the v2.5.0 pool and nominal frame; the v2.7 national-only lists inherit it unmeasured.")
+md <- c(md, "", "Caveat: the national-only state x budget selection (research/methods/threearm_2024/) was measured on the v2.5.0 pool and nominal frame; the v2.7 national-only lists inherit it unmeasured.")
 writeLines(md, file.path(D, "readout.md"))
 cat(paste(md, collapse = "\n"), "\n")

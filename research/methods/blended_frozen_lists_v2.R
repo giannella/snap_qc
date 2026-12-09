@@ -12,7 +12,7 @@
 # buffer to 3x, walk on 2024 while capacity fits).
 #
 # Expects `reg_model_data`. Output:
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     blended_frozen_results.csv  (one row per state x budget x variant,
 #     with the deployed state-rule share)
 
@@ -27,7 +27,7 @@ TARGETS <- c("Louisiana", "Washington", "Virginia", "Arizona", "Connecticut",
 BUDGETS <- c(0.05, 0.10)
 BUFFER_MULT <- 3
 Z_VARIANTS <- c(lcb99 = 2.326, lcb98 = 2.054)
-out_dir <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 features <- c(
   "HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",

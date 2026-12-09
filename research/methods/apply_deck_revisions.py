@@ -7,7 +7,7 @@
 # text stays terse (detail goes to speaker notes, prefixed [2026-07-12]);
 # slides are located by their text, not position, so further edits survive.
 #
-#   python methods/apply_deck_revisions.py
+#   python research/methods/apply_deck_revisions.py
 import copy
 import csv
 import os
@@ -15,12 +15,12 @@ import shutil
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 
-SRC = "slides/lessons_getting_more_signal_from_snap_qc_data.pptx"
-OUT_A = "slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
-OUT_B = "slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
-DEPLOY = "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
-STRATA = "methods/compare_hh_strata_v2/yearswap_train2223_test24"
-FIG_2024_FLOORS = "presentation_figures/floor_definitions_educational_2024.png"
+SRC = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data.pptx"
+OUT_A = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
+OUT_B = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
+DEPLOY = "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+STRATA = "research/methods/compare_hh_strata_v2/yearswap_train2223_test24"
+FIG_2024_FLOORS = "research/presentations/presentation_figures/floor_definitions_educational_2024.png"
 
 
 # ── generic helpers ───────────────────────────────────────────────────────────
@@ -126,11 +126,11 @@ def strata_numbers():
 def apply_variant_a(p):
     # C135 (slide "Intuition for new modeling approach"): constrained-RF figure
     s3 = find_slide(p, "Intuition for new modeling approach")
-    s3.shapes.add_picture("methods/parameter_tuning_v2/mtry_frontier.png",
+    s3.shapes.add_picture("research/methods/parameter_tuning_v2/mtry_frontier.png",
                           Inches(6.0), Inches(0.85), width=Inches(3.7))
     add_note(s3, "Comment 'Could be uniform random forests / add figure for "
              "constrained RF': figure added (mtry frontier - 2 beats fully "
-             "random 1 and looser 4; methods/visualize_mtry_frontier_v2.R). On "
+             "random 1 and looser 4; research/methods/visualize_mtry_frontier_v2.R). On "
              "uniform random forests: plausible alternative for the diversity "
              "role, but untested here - ranger with mtry=2 is what we measured; "
              "worth a head-to-head before claiming either way.")
@@ -173,8 +173,8 @@ def apply_variant_a(p):
         pics = sorted([sh for sh in s7.shapes if sh.shape_type == 13],
                       key=lambda sh: sh.top)
         for pic, path in zip(pics, [
-                "methods/compare_anyerror_vs_typed_v2/yearswap_train2223_test24/anyerror_vs_typed_sweep.png",
-                "methods/compare_anyerror_vs_typed_v2/anyerror_vs_typed_sweep.png"]):
+                "research/methods/compare_anyerror_vs_typed_v2/yearswap_train2223_test24/anyerror_vs_typed_sweep.png",
+                "research/methods/compare_anyerror_vs_typed_v2/anyerror_vs_typed_sweep.png"]):
             box = (pic.left, pic.top, pic.width, pic.height)
             pic._element.getparent().remove(pic._element)
             s7.shapes.add_picture(path, box[0], box[1],
@@ -189,7 +189,7 @@ def apply_variant_a(p):
     # C11A (visibility slide): verified
     s6 = find_slide(p, "Limitations of the public QC data")
     add_note(s6, "Comment 'Let's check these numbers': verified against "
-             "methods/state_error_accounting/visibility_by_state_2022_2024.csv "
+             "research/methods/state_error_accounting/visibility_by_state_2022_2024.csv "
              "- NJ 42.7%, TN 50.8%, AR/MO/UT 53.4%, WA 78.5%, VA 80.2%, LA "
              "80.5%; national (error-weighted) 71.1%; range 42.7 (NJ) to 90.6 "
              "(GA). All table cells match.")
@@ -211,15 +211,15 @@ def apply_variant_a(p):
              "selection always carried MIN_TRAIN_FLAGGED = 10. (3) The old "
              "chart was scored on 2023 (its rules trained on 2022+2024). (4) "
              "Replaced with the 2024-scored version: rules re-mined on 2022-23 "
-             "(methods/floor_definitions_2024_figure.R). Same story on 2024: "
+             "(research/methods/floor_definitions_2024_figure.R). Same story on 2024: "
              "raw floors overpromise; LCB floors deliver at or above their "
              "number (0.30 floor -> 0.336, 0.40 -> 0.475).")
 
     # C11E (tuning slide): engine-combo chart in; old chart -> appendix
     s12 = find_slide(p, "Tuning: what moved held-out performance")
-    swap_picture(s12, "methods/compare_engines_v2/combo_sweeps.png")
+    swap_picture(s12, "research/methods/compare_engines_v2/combo_sweeps.png")
     add_note(s12, "Comment 'replace with model performance rpart vs xgboost vs "
-             "two + ranger': chart swapped to methods/compare_engines_v2/"
+             "two + ranger': chart swapped to research/methods/compare_engines_v2/"
              "combo_sweeps.png (pairs vs singles, xgboost+ranger highlighted). "
              "The one-at-a-time xgboost sweep moved to an appendix slide at "
              "the end.")
@@ -227,18 +227,18 @@ def apply_variant_a(p):
     t_app = copy_shape(s12, s_app, "Tuning: what moved")
     set_para(t_app.text_frame, "Tuning: what moved",
              "Appendix: one-at-a-time xgboost sweep")
-    s_app.shapes.add_picture("methods/parameter_tuning_v2/v2_tuning_xgboost.png",
+    s_app.shapes.add_picture("research/methods/parameter_tuning_v2/v2_tuning_xgboost.png",
                              Inches(2.8), Inches(0.85), width=Inches(4.4))
     add_note(s_app, "Created for the comment on the tuning slide: the old "
              "figure, preserved in an appendix.")
     for fig, ttl in (
-            ("methods/parameter_tuning_v2/v2_tuning_ranger.png",
+            ("research/methods/parameter_tuning_v2/v2_tuning_ranger.png",
              "Appendix: one-at-a-time ranger sweep"),
-            ("methods/parameter_tuning_v2/v2_lcbz_sweep.png",
+            ("research/methods/parameter_tuning_v2/v2_lcbz_sweep.png",
              "Appendix: filter stringency sweep"),
-            ("methods/parameter_tuning_v2/v2_subsample_fine.png",
+            ("research/methods/parameter_tuning_v2/v2_subsample_fine.png",
              "Appendix: subsampling sweep (claim retired on 2024)"),
-            ("methods/compare_engines_v2/engine_sweeps.png",
+            ("research/methods/compare_engines_v2/engine_sweeps.png",
              "Appendix: single engines vs pairs")):
         s_x = p.slides.add_slide(s12.slide_layout)
         t_x = copy_shape(s12, s_x, "Tuning: what moved")
@@ -285,8 +285,8 @@ def apply_variant_a(p):
             swap_picture(s14, fig)
     add_note(s14, "Comment 'Didn't we redo this for 2024?': we had not (the "
              "year-swap covered engines/stringency/subsample/menu, not "
-             "strata). Re-run 2026-07-12: methods/run_strata_yearswap.R -> "
-             "methods/compare_hh_strata_v2/yearswap_train2223_test24/. "
+             "strata). Re-run 2026-07-12: research/methods/run_strata_yearswap.R -> "
+             "research/methods/compare_hh_strata_v2/yearswap_train2223_test24/. "
              "Numbers added to the slide; figure swapped to the 2024-scored "
              "version. Also corrected the engine attribution: the measured "
              "contrast is pre-era CART/RuleFit vs the v2 ensembles - there is "
@@ -507,7 +507,7 @@ def apply_variant_b(p):
     s_ad.shapes.add_picture(os.path.join(DEPLOY, "adaptation_arms_budget10.png"),
                             Inches(2.9), Inches(0.75), width=Inches(4.3))
     add_note(s_ad, "revB: the adaptation tables had no figure; this is "
-             "methods/visualize_state_adaptation_v2.R (filled = national "
+             "research/methods/visualize_state_adaptation_v2.R (filled = national "
              "as-is; open = adapted; NJ/MS/DC = adaptation wins, MA/MI/WA = "
              "losses).")
     move_slide(p, slide_pos(p, s_ad),

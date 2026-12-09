@@ -1,5 +1,5 @@
 # Runner: v2.5.0 CANDIDATE build (STAGED). Three chained steps:
-#   1. mine + blend + fill -> methods/v250_candidate_lists/ (R driver)
+#   1. mine + blend + fill -> research/methods/v250_candidate_lists/ (R driver)
 #   2. characterization sheet for the new rules (python, section-29 machinery)
 #   3. join the characterization columns onto every staged list CSV
 # A step-2/3 failure leaves the lists intact and is reported, not fatal to
@@ -8,7 +8,7 @@
 # to smoke/ while steps 2-3 read the parent dir (set V250_STAGE_DIR when
 # smoking the python step by hand).
 # Usage:
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v250_build.R > v250_build.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v250_build.R > v250_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
@@ -17,7 +17,7 @@ source("research/methods/v250_build_staged_lists_v2.R")
 ## ---- step 2: characterization (python) --------------------------------------
 cat(sprintf("[%s] step 2: characterization sheet ...\n",
             format(Sys.time(), "%H:%M:%S")))
-rc <- system2("python", c("methods/v250_characterize_lists.py"),
+rc <- system2("python", c("research/methods/v250_characterize_lists.py"),
               stdout = "", stderr = "")
 if (!identical(rc, 0L)) {
   cat("STEP 2 FAILED (exit ", rc, ") - staged lists are intact; rerun after fixing.\n")
@@ -39,10 +39,10 @@ CURATED <- c("n_error_cases", "element_groups_to_75", "nature_groups_to_75",
 cat(sprintf("[%s] step 3: joining curated characterization columns ...\n",
             format(Sys.time(), "%H:%M:%S")))
 suppressMessages(library(dplyr))
-prof <- read.csv("methods/v250_candidate_lists/rule_characterization_v250.csv",
+prof <- read.csv("research/methods/v250_candidate_lists/rule_characterization_v250.csv",
                  check.names = FALSE)
 stopifnot(all(c(CURATED, "n_cases_flagged") %in% names(prof)))
-lists <- Sys.glob("methods/v250_candidate_lists/blended_delivery_*.csv")
+lists <- Sys.glob("research/methods/v250_candidate_lists/blended_delivery_*.csv")
 stopifnot(length(lists) > 0)
 n_joined <- 0L
 for (fn in lists) {

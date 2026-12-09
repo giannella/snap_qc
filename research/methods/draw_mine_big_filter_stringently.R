@@ -1,6 +1,6 @@
-# Reconstructed generating script for presentation_figures/mine_big_filter_stringently.png
+# Reconstructed generating script for research/presentations/presentation_figures/mine_big_filter_stringently.png
 # (the original was never committed; this rebuilds it from committed data so the figure
-# is reproducible and drift-checkable). Data: methods/parameter_tuning_v2/v2_lcbz_sweeps.csv.
+# is reproducible and drift-checkable). Data: research/methods/parameter_tuning_v2/v2_lcbz_sweeps.csv.
 #
 # The two lines are the same any-error frame mined two ways, each filtered at its own
 # appropriate quality bar, then swept across precision floors:
@@ -9,11 +9,11 @@
 # They trace the same precision / dollar-recall frontier; the big pool just keeps far
 # more rules (2,026 vs 789 at the 0.20 floor), which is the state's freedom to veto.
 #
-#   Rscript methods/draw_mine_big_filter_stringently.R
+#   Rscript research/methods/draw_mine_big_filter_stringently.R
 suppressMessages({library(ggplot2); library(dplyr)})
 source("shared/rule_mining_helpers.R")
 
-sw <- read.csv("methods/parameter_tuning_v2/v2_lcbz_sweeps.csv", check.names = FALSE)
+sw <- read.csv("research/methods/parameter_tuning_v2/v2_lcbz_sweeps.csv", check.names = FALSE)
 
 lines <- bind_rows(
   sw %>% filter(config == "nrounds=100",  z_label == "z=1.28 (90%)") %>%
@@ -53,5 +53,5 @@ p <- ggplot(lines, aes(dollar_recall, precision, colour = arm)) +
   theme_minimal(base_size = 14) +
   theme(legend.position = "top", panel.grid.minor = element_blank())
 
-save_png(p, "presentation_figures/mine_big_filter_stringently.png", 10.8, 6.2)
+save_png(p, "research/presentations/presentation_figures/mine_big_filter_stringently.png", 10.8, 6.2)
 cat(sprintf("wrote mine_big_filter_stringently.png (big=%s vs small=%s rules)\n", n_big, n_small))

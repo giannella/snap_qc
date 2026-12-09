@@ -1,6 +1,6 @@
 """Variance join for the profile-distance diagnostic (instrument 4).
 
-Called by methods/profile_distance_diagnostic_v2.R. For every rule in the
+Called by research/methods/profile_distance_diagnostic_v2.R. For every rule in the
 supplied universe (the distinct rules the FY2024 refill walk deploys from the
 bench lists), this evaluates the rule's flags on the FY2022-23 NATIONAL
 training caseload, restricts to error cases, joins the SNAP QC variance
@@ -9,7 +9,7 @@ element/nature/timing/cause counts. The R script aggregates these into
 train-side profiles (plan instrument 4) and into per-rule error-case halves
 for the split-half stability certificate.
 
-Conventions are copied from methods/rule_error_profiles.py (section 29
+Conventions are copied from research/methods/rule_error_profiles.py (section 29
 machinery): element groups follow the munging script's reconstruction groups,
 nature groups are element-independent, FY2024 tech-doc bucketings for
 AGENCY/DISCOV/TIMEPER. FY2022-23 ONLY: the profile instrument never sees the
@@ -18,11 +18,11 @@ holdout year.
 RECONCILIATION (hard assertion, per the plan): each rule's recomputed
 n_cases_flagged / n_error_cases / n_variances / element-group counts must
 equal the committed train-era rows of
-methods/rule_error_profiles/rule_profiles.csv (era == train_2022_23).
+research/methods/rule_error_profiles/rule_profiles.csv (era == train_2022_23).
 On any mismatch this exits non-zero and the R driver stops.
 
 Usage:
-    python methods/profile_distance_variance_join.py \
+    python research/methods/profile_distance_variance_join.py \
         --rules <rule_universe.csv> --out-cases <csv> --out-rules <csv>
 
 rule_universe.csv columns: rule_id, hh, rule.
@@ -36,15 +36,15 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FRAME = os.path.join(ROOT, "reg_model_data.csv")
-QCDIR = os.path.join(ROOT, "qc_data")
-PROFILES = os.path.join(ROOT, "methods", "rule_error_profiles", "rule_profiles.csv")
+QCDIR = os.path.join(ROOT, "additional_data", "qc_data")
+PROFILES = os.path.join(ROOT, "research", "methods", "rule_error_profiles", "rule_profiles.csv")
 TRAIN_YEARS = ["2022", "2023"]
 VAR_SLOTS = range(1, 10)
 
 # The 16 features that appear in a clause in any of the 98 bench lists (the
-# verified vocabulary of methods/rule_error_profiles.py). reg_model_data.csv
+# verified vocabulary of research/methods/rule_error_profiles.py). reg_model_data.csv
 # does not carry the three raw-income by-hh-size columns, and no bench rule
 # references them, so rule evaluation needs exactly these.
 FEATURES = [
@@ -57,7 +57,7 @@ FEATURES = [
 KEYS = ["state_name", "yrmonth", "hhldno", "fiscal_year",
         "over_threshold", "cert_HH_size_FS_n"]
 
-# ---- code groupings, copied verbatim from methods/rule_error_profiles.py ----
+# ---- code groupings, copied verbatim from research/methods/rule_error_profiles.py ----
 ELEMENT_GROUP = {}
 for c in (311, 312, 314, 321):
     ELEMENT_GROUP[c] = "earned income"
@@ -114,7 +114,7 @@ TIMINGS = ["before_action", "at_action", "after_action", "undetermined",
 
 
 def hh_group_of(n):
-    """Stratum from cert_HH_size_FS_n (methods/add_refill_metrics_v2.R)."""
+    """Stratum from cert_HH_size_FS_n (research/methods/add_refill_metrics_v2.R)."""
     n = pd.to_numeric(n, errors="coerce")
     return np.where(n.isna(), None,
                     np.where(n <= 1, "1", np.where(n <= 3, "2-3", "4+")))
@@ -196,7 +196,7 @@ def main():
           % (len(v), sorted(int(x) for x in unmapped) or "none"), flush=True)
 
     # frame-row join on (fips, yrmonth, hhldno, fiscal_year), as in
-    # methods/rule_error_profiles.py
+    # research/methods/rule_error_profiles.py
     fips = pd.read_csv(os.path.join(ROOT, "additional_data", "state_data.csv"),
                        encoding="utf-8-sig")
     name2fips = dict(zip(fips["state"], fips["fips"].astype(float)))
@@ -270,7 +270,7 @@ def main():
     # ---- reconciliation against the committed section 29 artifact ----------
     # FATAL-EXACT on every field for every rule. The four lossy-CSV flag
     # counts in rule_profiles.csv were corrected 2026-08-06 (Eric's ruling;
-    # erratum in methods/rule_error_profiles/README.md), so no allowlist is
+    # erratum in research/methods/rule_error_profiles/README.md), so no allowlist is
     # needed: this helper reads a %.17g full-precision frame export with
     # round_trip parsing and must agree with the corrected artifact and with
     # the R evaluator (additional_data/reg_model_data.rds is the source of truth).

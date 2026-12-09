@@ -1,6 +1,6 @@
 # Three-arm frozen lists per state, 49 states: STATE-ONLY, NATIONAL-ONLY,
 # and BLENDED, all built from the CACHED v2.5.0 benchmark pools (mined
-# FY2022-23, seed 117, methods/v250_benchmark_2024/cache/) - evaluation
+# FY2022-23, seed 117, research/methods/v250_benchmark_2024/cache/) - evaluation
 # only, no mining. Each arm's list is built on the state's FY2022-23
 # caseload with the shipped fresh-share walk (f = 0.50, tolerated
 # per-phase gaps), frozen, walked on the state's FY2024 cases to that
@@ -11,19 +11,19 @@
 #
 # Consistency guard: the blended arm reproduces the v2.5.0 benchmark
 # (same caches, same walk); its precision is asserted equal to
-# methods/v250_benchmark_2024/v250_benchmark_2024.csv per state x budget.
+# research/methods/v250_benchmark_2024/v250_benchmark_2024.csv per state x budget.
 #
 # Artifact gates (findings 38, mandatory): tagged rules (mm-share >= 0.25
 # of flags or errors) are dropped from every arm's pool before the fill;
 # the blend head gate mirrors the benchmark. State pools report-only.
 #
-# Outputs -> methods/threearm_2024/:
+# Outputs -> research/methods/threearm_2024/:
 #   threearm_results_2024.csv          one row per state x arm x budget
 #   lists/list_<arm>_<State>_budget05/10.csv   the frozen lists (walk order)
 #
 # Requires the benchmark caches for all 49 states + national; stops if
 # any is missing (run the benchmark first - this script never mines).
-# Expects `reg_model_data`. Run via runners/run_threearm_2024.R.
+# Expects `reg_model_data`. Run via shared/runners/run_threearm_2024.R.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -44,9 +44,9 @@ VOCAB19 <- c(
 MM_TAG_SHARE <- 0.25
 MM_TOP40_MAX <- 1L; MM_TOP10_MAX <- 0L
 
-CACHE_DIR <- "methods/v250_benchmark_2024/cache"
-BENCH_CSV <- "methods/v250_benchmark_2024/v250_benchmark_2024.csv"
-OUT_DIR   <- "methods/threearm_2024"
+CACHE_DIR <- "research/methods/v250_benchmark_2024/cache"
+BENCH_CSV <- "research/methods/v250_benchmark_2024/v250_benchmark_2024.csv"
+OUT_DIR   <- "research/methods/threearm_2024"
 LIST_DIR  <- file.path(OUT_DIR, "lists")
 dir.create(LIST_DIR, showWarnings = FALSE, recursive = TRUE)
 

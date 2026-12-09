@@ -4,7 +4,7 @@ Senior-statistician review, fresh context, 2026-11-14. Requested by the project 
 
 Marks: **[computed]** means I ran it from the saved files or checked it against a results file. **[inferred]** is my judgment. No model was fitted. No existing file was changed. Scratch scripts and outputs: `C:\Users\ericg\snap_qc_challenger_benchmark\reviews\scratch_inclusion_statistician\` (`01_state_scale.py`, `02_summarise.py`, their `.txt` outputs, `state_scale_sd.csv`).
 
-Read: the senior-statistician skill; `methods/findings_ledger.md` (whole); the new-study and routing sections of `known_constraints.md`; section 54 in both findings files; this folder's `README.md`, `design_note_blend_validation.md`, `results/`, the two blend reviews; `08_blend_validation.py` and `lib.py`; the state package's `README.md` and `MODEL_CARD.md`.
+Read: the senior-statistician skill; `research/methods/findings_ledger.md` (whole); the new-study and routing sections of `known_constraints.md`; section 54 in both findings files; this folder's `README.md`, `design_note_blend_validation.md`, `results/`, the two blend reviews; `08_blend_validation.py` and `lib.py`; the state package's `README.md` and `MODEL_CARD.md`.
 
 ## 1. Verdict on the write-up
 

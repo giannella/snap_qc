@@ -55,11 +55,11 @@ Rscript shared/runners/run_blended_delivery_batch.R > blended_delivery_run.log 2
 2. **Rank on one scale.** The state's own rules are merged into the national pool, and every rule is ranked by the 99% lower bound of its own training precision, so state and national rules compete on comparable, confidence-discounted evidence.
 3. **Fill to capacity.** The list is filled against the state's caseload to a 5% or 10% review capacity (the *main list*) and extended with ranked *buffer* rules out to 3x that depth. The fill is overlap-aware: a rule enters the list only if it flags cases no higher-ranked rule already flagged, so `rank` on a delivered list is the walk order among kept rules and every listed rule added new cases at build time. The state activates rules in rank order until review capacity fills, with no outcome data needed at any step.
 
-Tested a full year ahead of the training data (generated on 2022-23, scored on each state's 2024), this recipe beat the national-only list at the 5% capacity (median precision 0.324 vs 0.294, catching 15% vs 12% of error dollars), came out about even at 10% (0.262 vs 0.270), and cleared every one of 18 states' base error rate (national ~11%, a 1.5-3.4x lift over random sampling). Since v2.4.0 the fill walk also applies a **fresh-share floor** (a rule earns its list slot only if at least half of what it flags is new work), validated on two independent eras: about a point of delivered precision at the 5% capacity (median within-state change +0.012, mean +0.015) and half a point at 10% (+0.006 median, +0.009 mean), at unchanged review workload and essentially unchanged dollar recall; the off switch and full readouts are in `modeling_findings.md` sections 33-34. The current lists are the v2.5.0 build: a fresh set of rules generated on the corrected 2022-24 frame, which on the same one-year-ahead design (all 49 states) delivers a median precision of 0.3182 at the 5% capacity and 0.2976 at 10%, beating the v2.4.0 lists paired per state by +0.0232 and +0.0300 median (sections 38-39). Ready-built lists are in [`state_delivery_lists/`](archive/state_delivery_lists/).
+Tested a full year ahead of the training data (generated on 2022-23, scored on each state's 2024), this recipe beat the national-only list at the 5% capacity (median precision 0.324 vs 0.294, catching 15% vs 12% of error dollars), came out about even at 10% (0.262 vs 0.270), and cleared every one of 18 states' base error rate (national ~11%, a 1.5-3.4x lift over random sampling). Since v2.4.0 the fill walk also applies a **fresh-share floor** (a rule earns its list slot only if at least half of what it flags is new work), validated on two independent eras: about a point of delivered precision at the 5% capacity (median within-state change +0.012, mean +0.015) and half a point at 10% (+0.006 median, +0.009 mean), at unchanged review workload and essentially unchanged dollar recall; the off switch and full readouts are in `modeling_findings.md` sections 33-34. The current lists are the v2.5.0 build: a fresh set of rules generated on the corrected 2022-24 frame, which on the same one-year-ahead design (all 49 states) delivers a median precision of 0.3182 at the 5% capacity and 0.2976 at 10%, beating the v2.4.0 lists paired per state by +0.0232 and +0.0300 median (sections 38-39). Ready-built lists are in [`archive/state_delivery_lists/`](archive/state_delivery_lists/).
 
 ![The delivery-list (ranked list) build: generate rule pools, rank them on one confidence scale, fill to the review capacity](/research/presentations/presentation_figures/pipeline_option_B.png)
 
-That figure collapses each filter into "passed the filter". [`PIPELINE.md`](research/PIPELINE.md) is the expanded read: every gate in the order it is applied, the counts entering and leaving each one, what has since been settled by measurement, and what is still open.
+That figure collapses each filter into "passed the filter". [`research/PIPELINE.md`](research/PIPELINE.md) is the expanded read: every gate in the order it is applied, the counts entering and leaving each one, what has since been settled by measurement, and what is still open.
 
 A state can also run the same script as a hybrid. It generates its own pool from internal case files (which include the ineligible determinations the public files leave out) and blends that with the pool generated from other states' public QC data. The confidence-bound scale is what makes rules from the two sources directly comparable, so nothing else in the recipe changes.
 
@@ -69,9 +69,9 @@ Two alternate routes, depending on your use case:
 
 **I don't have a flagging system and want to identify which cases are most likely to have an error** → `research/INCL_build_blended_delivery_list_v2.R` builds the ranked list described above and is self-contained: it generates the national and state rule pools itself.
 
-If you only want to use internal data, use the archived inclusion finder `archive/v2_archive/INCL_find_inclusion_rules_by_hh_size_v2.R` since it does not expect the national data as an input. You can also use `archive/v2_archive/INCL_find_inclusion_rules_by_hh_size_v2.R` when you want the full exploration outputs instead: rules generated per error type as well as pooled, filtered shortlists, and the filter-floor sweep curves (see `state_delivery_lists/README.md` for the delivery lists' column definitions and caveats).
+If you only want to use internal data, use the inclusion finder `research/INCL_find_inclusion_rules_by_hh_size_v2.R` since it does not expect the national data as an input. You can also use `research/INCL_find_inclusion_rules_by_hh_size_v2.R` when you want the full exploration outputs instead: rules generated per error type as well as pooled, filtered shortlists, and the filter-floor sweep curves (see `archive/state_delivery_lists/README.md` for the delivery lists' column definitions and caveats).
 
-If you want to keep it very simple, start from the rule lists for your state in `state_delivery_lists/`. Note that per-state threshold tuning (`research/state_threshold_gridsearch_v2.R`) remains available, but in an 18-state future-year test it did not beat deploying the national ranking as-is for the median state, so treat tuning as a fallback and validate it on your own hold-out year first.
+If you want to keep it very simple, start from the rule lists for your state in `archive/state_delivery_lists/`. Note that per-state threshold tuning (`research/state_threshold_gridsearch_v2.R`) remains available, but in an 18-state future-year test it did not beat deploying the national ranking as-is for the median state, so treat tuning as a fallback and validate it on your own hold-out year first.
 
 The scripts expect a data frame with one row per case, a column indicating whether the case is a true error, and your features (case variables). Update the config block at the top of the script: the `features` vector and `TARGET_IS_ERROR` expression are the main things to change. Features must be numeric, logical, or two-level factors (multi-level factors are rejected with a clear message, so recode upstream). See [the data dictionary](DATA_DICTIONARY.md) for the default feature set.
 
@@ -103,7 +103,7 @@ The five-stage machinery is general purpose: for every rule it produces the same
 | cut an existing review pile safely | 95% lower bound of the clean rate among dropped cases | [2] | reported on a held-out year (2023): a workload-cut vs error-dollar-retention curve (e.g. drop the safest ~17% of the pile and keep ~96% of its error dollars) under a relative safety standard (excluded cases at least 5x safer than the pile average); not yet multi-era or multi-state validated (see [`modeling_findings.md`](research/methods/modeling_findings.md) §23) |
 | prioritize error dollars | dollars per flagged case (plus a heavy-tail-robust variant) | [3] | an option you can use, though not the default: it ranks by error dollars per flagged case, and was only modestly better at error-dollar recall than `lcb99_workloadfill` (+3.5pp at the 10% capacity on 2024, +1.0pp on the 2019 replication), below the pre-set 2-point adoption bar (see [`modeling_findings.md`](research/methods/modeling_findings.md) §21) |
 
-Scripts: **[1]** `research/INCL_build_blended_delivery_list_v2.R` (writes `state_delivery_lists/`) · **[2]** `3_exclusion_rules/EXCL_find_exclusion_rules_by_hh_size_v2.R` · **[3]** `research/methods/dollaryield_audition_v2.R`
+Scripts: **[1]** `research/INCL_build_blended_delivery_list_v2.R` (writes `archive/state_delivery_lists/`) · **[2]** `3_exclusion_rules/EXCL_find_exclusion_rules_by_hh_size_v2.R` · **[3]** `research/methods/dollaryield_audition_v2.R`
 
 ## v2 scripts
 
@@ -111,17 +111,17 @@ Scripts: **[1]** `research/INCL_build_blended_delivery_list_v2.R` (writes `state
 |---|---|
 | `shared/rule_mining_helpers.R` | all shared logic (the five stages) |
 | `research/methods/test_rule_mining_helpers.R` | 29-check regression test on synthetic data; run after touching the helpers |
-| `archive/v2_archive/INCL_find_inclusion_rules_by_hh_size_v2.R` | inclusion (flagging) rules per mining frame (earned, unearned, underissuance, other, + pooled all-errors) x household size |
+| `research/INCL_find_inclusion_rules_by_hh_size_v2.R` | inclusion (flagging) rules per mining frame (earned, unearned, underissuance, other, + pooled all-errors) x household size |
 | `3_exclusion_rules/EXCL_find_exclusion_rules_by_hh_size_v2.R` | exclusion rules: filter safe-to-skip cases by clean-rate LCB; reports workload cut vs error-dollar retention |
 | `research/state_threshold_gridsearch_v2.R` | tunes national rule thresholds per state and tests on a hold-out year, incl. a "deploy national as-is" benchmark |
 | `research/INCL_build_blended_delivery_list_v2.R` (+ `shared/runners/run_blended_delivery_batch.R`) | builds a state's deployable ranked list: blends the state's own modeled rules into the national pool on the confidence-bound scale, sized to a review capacity with buffer rules |
-| `2_blend_with_national/INCL_mine_internal_and_optionally_blend_with_national_v2.R` | for a state running on its own INTERNAL case file: generates its own rules internally with the same recipe (any-error target, FDR admission, 99% confidence-bound ranking) and blends them with the published national pool artifact `state_delivery_lists/national_rule_pool_2022_2024_v270.rds`, scoring every rule on the internal data; the public frame is not needed. Judge the resulting list on a held-out later period of internal data, never on its own training numbers |
+| `2_blend_with_national/INCL_mine_internal_and_optionally_blend_with_national_v2.R` | for a state running on its own INTERNAL case file: generates its own rules internally with the same recipe (any-error target, FDR admission, 99% confidence-bound ranking) and blends them with the published national pool artifact `2_blend_with_national/national_rule_pool_2022_2024_v270.rds`, scoring every rule on the internal data; the public frame is not needed. Judge the resulting list on a held-out later period of internal data, never on its own training numbers |
 | `research/methods/deployment_benchmark_train2223_test24.R`, `research/methods/frozen_list_experiment_v2.R`, `research/methods/blended_frozen_lists_v2.R` | the deployment studies behind the delivery recipe (train 2022-23, test 2024, 18 states) |
 | `research/methods/tune_engine_params_v2.R` | one-at-a-time engine hyperparameter sweeps, judged by hold-out frontier |
 | `compare_*_v2.R` | the studies behind the design choices (engines, engine pairs, typed-vs-pooled mining, HH strata) |
 | `run_*.R` | non-interactive runners (load `additional_data/reg_model_data.rds`, source the script) |
 
-Outputs: `inclusion_rules_by_hh_size_v2/` (per-frame rule CSVs with train/hold-out/any-error stats, filtered shortlists, sweep curves), `exclusion_rules_by_hh_size_v2/`, and `state_delivery_lists/` (the deployment deliverable, plus `rule_characterization.csv` and the national pool artifact `national_rule_pool_2022_2024_v270.rds`: the admitted candidate rules behind the v2.7 lists, with per-rule training stats and the confidence-bound ranking statistic; the v2.5.0 pool is kept at `archive/national_rule_pool_2022_2024_v250.rds`). The superseded per-state threshold-tuning outputs live in `archive/state_rules_v2/`.
+Outputs: `research/inclusion_rules_by_hh_size_v2/` (per-frame rule CSVs with train/hold-out/any-error stats, filtered shortlists, sweep curves), `3_exclusion_rules/exclusion_rules_by_hh_size_v2/`, and `archive/state_delivery_lists/` (the deployment deliverable, plus `rule_characterization.csv` and the national pool artifact `national_rule_pool_2022_2024_v270.rds`: the admitted candidate rules behind the v2.7 lists, with per-rule training stats and the confidence-bound ranking statistic; the v2.5.0 pool is kept at `archive/national_rule_pool_2022_2024_v250.rds`). The superseded per-state threshold-tuning outputs live in `archive/state_rules_v2/`.
 
 ## Tree visualization (exploration)
 
@@ -130,9 +130,9 @@ Two scripts at the repo root fit a single `rpart` regression tree predicting the
 | script | purpose |
 |---|---|
 | `5_regression_trees/visualize_state_regression_trees_predicting_dollar_amounts.R` | one tree per state, to PNG and PDF in `5_regression_trees/output/state_income_error_trees_any_timeper/` |
-| `5_regression_trees/visualize_national_regression_trees_by_type_of_error.R` | one tree per error type (earned overissuance, unearned overissuance, underissuance), to PNG in `income_error_trees/` |
+| `5_regression_trees/visualize_national_regression_trees_by_type_of_error.R` | one tree per error type (earned overissuance, unearned overissuance, underissuance), to PNG in `5_regression_trees/output/income_error_trees/` |
 
-Both source their fitting metrics and plot wrappers from `5_regression_trees/helpers/tree_visualization_helpers/`.
+Both source their fitting metrics and plot wrappers from `5_regression_trees/helpers/`.
 
 These are for looking at the data, not for producing rules. They share no code with `shared/rule_mining_helpers.R`, they use a single tree rather than the xgboost and ranger ensembles, and nothing in the delivery pipeline reads their output. Treat what a tree shows as a starting point for a question, not as a validated result: a single deep tree fit on all of a state's rows has no hold-out and carries the winner's curse described under [Modeling research and takeaways](#modeling-research-and-takeaways).
 
@@ -172,7 +172,7 @@ The fresh-share floor was validated on two eras (findings 33-34): rules whose fl
 
 (Engine, year, and `LCB_Z` = 2.326 defaults match the inclusion finder below.)
 
-### Inclusion finder: `archive/v2_archive/INCL_find_inclusion_rules_by_hh_size_v2.R`
+### Inclusion finder: `research/INCL_find_inclusion_rules_by_hh_size_v2.R`
 
 Finds and scores candidate inclusion (flagging) rules per error type and household size.
 
@@ -212,9 +212,9 @@ stratification to data visibility.
 
 | v1 | v2 successor |
 |---|---|
-| `archive/v2_archive/INCL_find_inclusion_rules_multi_model_by_hh_size.R` (+ `_c50`, `_xrf`) | `archive/v2_archive/INCL_find_inclusion_rules_by_hh_size_v2.R` |
-| `archive/v2_archive/EXCL_find_exclusion_rules_by_hh_size.R` | `3_exclusion_rules/EXCL_find_exclusion_rules_by_hh_size_v2.R` |
-| `archive/v2_archive/INCL_optimize_*_for_a_state.R` and `archive/v2_archive/EXCL_optimize_*_for_a_state.R` | `research/state_threshold_gridsearch_v2.R` |
+| `archive/v1_scripts/INCL_find_inclusion_rules_multi_model_by_hh_size.R` (+ `_c50`, `_xrf`) | `research/INCL_find_inclusion_rules_by_hh_size_v2.R` |
+| `archive/v1_scripts/EXCL_find_exclusion_rules_by_hh_size.R` | `3_exclusion_rules/EXCL_find_exclusion_rules_by_hh_size_v2.R` |
+| `archive/v1_scripts/INCL_optimize_*_for_a_state.R` and `archive/v1_scripts/EXCL_optimize_*_for_a_state.R` | `research/state_threshold_gridsearch_v2.R` |
 | `archive/optimize_rulefit_params.R` | `research/methods/tune_engine_params_v2.R` |
 | greedy "net" outputs (`*_net_*`) | the LCB threshold sweep (`*_lcb_sweep.csv`) |
 | `MIN_PRECISION` on raw train precision | `MIN_PRECISION` on the train-precision LCB |
@@ -252,11 +252,11 @@ Note that I recommend running all the models stratified by household size (e.g.,
 
 You have a list of cases flagged for review. These scripts help you find simple rules that let you drop low-risk cases from that pile, leaving a more targeted set for reviewers.
 
-1. **`archive/v2_archive/EXCL_find_exclusion_rules_by_hh_size.R`** runs RuleFit on your flagged cases, stratified by household size (1, 2-3, 4+), to find candidate exclusion rules. Outputs rule CSVs to `exclusion_rules/`. If your internal data is rich enough, you may be able to stop here and apply the rules directly.
+1. **`archive/v1_scripts/EXCL_find_exclusion_rules_by_hh_size.R`** runs RuleFit on your flagged cases, stratified by household size (1, 2-3, 4+), to find candidate exclusion rules. Outputs rule CSVs to `exclusion_rules/`. If your internal data is rich enough, you may be able to stop here and apply the rules directly.
 
-2. **`archive/v2_archive/EXCL_optimize_single_exclusion_rule_by_hh_size_for_a_state.R`** takes one rule from step 1 and grid-searches its numeric thresholds on a specific state's data, maximizing workload cut while retaining a floor of error dollars. This is useful if you have identified a small number of rules of interest that you really want to get right.
+2. **`archive/v1_scripts/EXCL_optimize_single_exclusion_rule_by_hh_size_for_a_state.R`** takes one rule from step 1 and grid-searches its numeric thresholds on a specific state's data, maximizing workload cut while retaining a floor of error dollars. This is useful if you have identified a small number of rules of interest that you really want to get right.
 
-3. **`archive/v2_archive/EXCL_optimize_set_of_exclusion_rules_by_hh_size_for_a_state.R`** does the same as step 2 but optimizes the full exclusion shortlist at once. This is useful if you're taking rules from national data and adjusting them to your state.
+3. **`archive/v1_scripts/EXCL_optimize_set_of_exclusion_rules_by_hh_size_for_a_state.R`** does the same as step 2 but optimizes the full exclusion shortlist at once. This is useful if you're taking rules from national data and adjusting them to your state.
 
 Examples of exclusion rule outputs are in the `archive/exclusion_rules/` folder.
 
@@ -264,18 +264,18 @@ Examples of exclusion rule outputs are in the `archive/exclusion_rules/` folder.
 
 These scripts find candidate prioritization rules (i.e., rules that flag cases more likely to have an error). The goal is to increase the yield of review time and you can set the particular strategy for that in the script (e.g., dollar recall with a minimum floor of precision).
 
-1. **`archive/v2_archive/INCL_find_inclusion_rules_multi_model_by_hh_size.R`** runs RuleFit separately by error type (configurable, but in the script, it's just based on error element and status from the QC data: earned overissuance, unearned overissuance, underissuance) and household size. Outputs rule CSVs to `inclusion_rules_by_hh_size/`. If you have a lot of internal labeled data, you may be done after this step.
+1. **`archive/v1_scripts/INCL_find_inclusion_rules_multi_model_by_hh_size.R`** runs RuleFit separately by error type (configurable, but in the script, it's just based on error element and status from the QC data: earned overissuance, unearned overissuance, underissuance) and household size. Outputs rule CSVs to `inclusion_rules_by_hh_size/`. If you have a lot of internal labeled data, you may be done after this step.
 
-2. **`archive/v2_archive/INCL_optimize_single_inclusion_rule_by_hh_size_for_a_state.R`** takes one rule from step 1 (or a rule from any source) and grid-searches its numeric thresholds for a specific state to maximize precision at a recall floor.
+2. **`archive/v1_scripts/INCL_optimize_single_inclusion_rule_by_hh_size_for_a_state.R`** takes one rule from step 1 (or a rule from any source) and grid-searches its numeric thresholds for a specific state to maximize precision at a recall floor.
 
-3. **`archive/v2_archive/INCL_optimize_set_of_inclusion_rules_by_hh_size_for_a_state.R`** does the same as step 2 but tunes all high-precision rules for a state at once. The results will change quite a bit as you modify the OBJECTIVE (dollars vs. counts), OPTIMIZE_FOR (precision vs recall), MIN_FLAGGED (cases flagged by each rule), PRECISION_TARGET (floor for precision).
+3. **`archive/v1_scripts/INCL_optimize_set_of_inclusion_rules_by_hh_size_for_a_state.R`** does the same as step 2 but tunes all high-precision rules for a state at once. The results will change quite a bit as you modify the OBJECTIVE (dollars vs. counts), OPTIMIZE_FOR (precision vs recall), MIN_FLAGGED (cases flagged by each rule), PRECISION_TARGET (floor for precision).
 
 An example of a general rule list mined from national data can be found in this file:
 `archive/inclusion_rules_by_hh_size/final_by_HHsize_inclusion_rules_highprecision.csv`
 
 And examples of state rule outputs are in the `archive/inclusion_rules_by_hh_size/` folder.
 
-For a walkthrough of the inclusion rules workflow, see these [slides](https://docs.google.com/presentation/d/1bagahNH8kP_PbISx5s7fsNk1gHvY84w5/edit?slide=id.p1#slide=id.p1), which are the same as the `slides/how_to_use_the_snap_qc_inclusion_rules_scripts.pptx` in this repo.
+For a walkthrough of the inclusion rules workflow, see these [slides](https://docs.google.com/presentation/d/1bagahNH8kP_PbISx5s7fsNk1gHvY84w5/edit?slide=id.p1#slide=id.p1), which are the same as the `research/presentations/slides/how_to_use_the_snap_qc_inclusion_rules_scripts.pptx` in this repo.
 
 ## What data is required?
 

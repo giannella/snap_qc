@@ -3,10 +3,10 @@
 # Safe to run mid-build: holdout_metrics.json is rewritten after every state, so
 # it always reflects the states finished so far.
 #
-#   Rscript methods/summarize_typed_holdout_v2.R
+#   Rscript research/methods/summarize_typed_holdout_v2.R
 #
-# Written by methods/build_typed_blended_delivery_v2.R. See
-# methods/compare_typed_vs_anyerror_v2.R for the head-to-head against the
+# Written by research/methods/build_typed_blended_delivery_v2.R. See
+# research/methods/compare_typed_vs_anyerror_v2.R for the head-to-head against the
 # any-error vocabulary.
 #
 # `fill_ratio` is the column to watch: the share of the HOLDOUT caseload the
@@ -16,7 +16,7 @@
 # fewer cases than budgeted, which costs recall even when precision holds.
 suppressMessages(library(jsonlite))
 
-f <- "methods/typed_blended_holdout_2024/holdout_metrics.json"
+f <- "research/methods/typed_blended_holdout_2024/holdout_metrics.json"
 if (!file.exists(f)) stop("no scorecard yet: ", f)
 j <- fromJSON(f)
 r <- j$records

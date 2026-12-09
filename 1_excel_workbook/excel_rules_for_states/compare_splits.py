@@ -53,11 +53,11 @@ def load_rules(cfg):
     repo = os.environ.get('SNAP_REPO')
     cands = [os.path.join(BASE, rel), os.path.join(PKG, rel)]
     if repo:
-        cands += [os.path.join(repo, rel), os.path.join(repo, 'state_delivery_lists', base)]
+        cands += [os.path.join(repo, rel), os.path.join(repo, 'archive', 'state_delivery_lists', base)]
     d = PKG
     for _ in range(6):
-        cands.append(os.path.join(d, 'state_delivery_lists', base))
-        cands.append(os.path.join(d, 'snap_qc', 'state_delivery_lists', base))
+        cands.append(os.path.join(d, 'archive', 'state_delivery_lists', base))
+        cands.append(os.path.join(d, 'snap_qc', 'archive', 'state_delivery_lists', base))
         d = os.path.dirname(d)
     path = next((c for c in cands if os.path.isfile(c)), None)
     if path is None:

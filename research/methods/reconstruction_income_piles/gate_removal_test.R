@@ -18,7 +18,7 @@
 # By construction: the ungated blended arm on all cases must reproduce the
 # benchmark CSV cell for cell; recomputed training counts must equal the
 # pools' n for every rule that gets a pile tag.
-#   SEL_WINDOW=w1719 "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/reconstruction_income_piles/gate_removal_test.R
+#   SEL_WINDOW=w1719 "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/reconstruction_income_piles/gate_removal_test.R
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -27,14 +27,14 @@ WINDOW <- Sys.getenv("SEL_WINDOW")
 stopifnot(WINDOW %in% c("w2224", "w1719"))
 W <- switch(WINDOW,
   w2224 = list(train = c("2022", "2023"), test = "2024",
-               cache = "methods/v270_cpi_benchmark/fy2024_cpi/cache",
-               bench = "methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv",
+               cache = "research/methods/v270_cpi_benchmark/fy2024_cpi/cache",
+               bench = "research/methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv",
                bench_year = "2024", expect_train = c(76031L, 8397L)),
   w1719 = list(train = c("2017", "2018", "2019"), test = c("2022", "2023", "2024"),
-               cache = "methods/v270_cpi_benchmark/fy2022_cpi/cache",
-               bench = "methods/v270_cpi_benchmark/fy2022_cpi/v250_benchmark_2024.csv",
+               cache = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache",
+               bench = "research/methods/v270_cpi_benchmark/fy2022_cpi/v250_benchmark_2024.csv",
                bench_year = "2022", expect_train = c(116060L, 10920L)))
-OUT_DIR <- "methods/reconstruction_income_piles"
+OUT_DIR <- "research/methods/reconstruction_income_piles"
 SEED <- 117; BUDGETS <- c(0.05, 0.10); BUFFER_MULT <- 3; FRESH_MIN <- 0.50
 MM_TAG_SHARE <- 0.25; MM_POOL_MAX <- 0.02; MM_TOP40_MAX <- 1L; MM_TOP10_MAX <- 0L
 PILE_TAG_SHARE <- 0.25

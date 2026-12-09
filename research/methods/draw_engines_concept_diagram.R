@@ -2,7 +2,7 @@
 # each other - xgboost's sequential boosting sharpens the core error
 # patterns; a constrained random forest (few variables per split) spreads
 # many independent trees across the periphery. Schematic, not data.
-# Output: presentation_figures/engines_concept_diagram.png
+# Output: research/presentations/presentation_figures/engines_concept_diagram.png
 
 suppressMessages(library(ggplot2))
 source("shared/rule_mining_helpers.R")
@@ -62,5 +62,5 @@ p <- ggplot() +
            label = "complementary: mine rules from both, pool them, filter on the lower bound") +
   coord_equal(xlim = c(0, 21), ylim = c(0.3, 10)) +
   theme_void()
-save_png(p, "presentation_figures/engines_concept_diagram.png", 9.2, 4.6)
-cat("wrote presentation_figures/engines_concept_diagram.png\n")
+save_png(p, "research/presentations/presentation_figures/engines_concept_diagram.png", 9.2, 4.6)
+cat("wrote research/presentations/presentation_figures/engines_concept_diagram.png\n")

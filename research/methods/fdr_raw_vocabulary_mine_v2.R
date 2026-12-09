@@ -7,7 +7,7 @@
 # For every raw candidate rule: n (flagged train cases), k (any-error hits),
 # plus per-stratum base rates. NO filter of any kind is applied here.
 # Outputs are LARGE and stay on disk only (gitignored):
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     fdr_raw_vocab/raw_<key>.rds
 #
 # Mining is deterministic (seed 117), so these raw vocabularies are supersets
@@ -29,7 +29,7 @@ XGB <- list(nrounds = 1000, max_depth = 4, eta = 0.02, subsample = 0.20)
 RF  <- list(num_trees = 1000, max_depth = 4, mtry = 2, min_node_size = 20)
 SIGNIF_DIGITS <- 3
 
-out_dir <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 if (!exists("RAWDIR")) RAWDIR <- file.path(out_dir, "fdr_raw_vocab")
 dir.create(RAWDIR, showWarnings = FALSE)
 

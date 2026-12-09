@@ -1,5 +1,5 @@
 # Charts from the TIME-SHIFTED deployment benchmark (train 2022+2023, test
-# the target state's 2024; methods/deployment_benchmark_train2223_test24.R).
+# the target state's 2024; research/methods/deployment_benchmark_train2223_test24.R).
 # Here the honest national pool INCLUDES the target state: the test year was
 # never seen, and the all-state list is what a deploying state actually gets.
 #
@@ -8,12 +8,12 @@
 #   deploy_own_vs_national_budget05/10.png   own-state vs national, side-by-side
 #                                            precision + $ panels per budget
 #
-# Reads methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+# Reads research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #   deployment_menu_train2223_test24.csv
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
 source("shared/rule_mining_helpers.R")
-out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 d <- read.csv(file.path(out, "deployment_menu_train2223_test24.csv"),
               stringsAsFactors = FALSE)

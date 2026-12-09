@@ -1,25 +1,25 @@
 # Runner: v2.7.0 delivery lists with the PILE GATE (2026-10-07, issue #29).
 # Rules with >= 0.25 of their training flags or errors on reconstruction
 # income-pile rows are dropped before the fill, in both builders. No mining:
-# the v2.7 pools are copied from methods/v270_candidate_lists/cache (mined by
-# runners/run_v270_build.R) into this run's own stage, so the earlier staged
+# the v2.7 pools are copied from research/methods/v270_candidate_lists/cache (mined by
+# shared/runners/run_v270_build.R) into this run's own stage, so the earlier staged
 # lists stay as they were. Every state gets both list types at both budgets.
-#   1. blended lists: methods/v250_build_staged_lists_utilsua_v2.R (RESUME)
+#   1. blended lists: research/methods/v250_build_staged_lists_utilsua_v2.R (RESUME)
 #   2. the published national pool artifact, now carrying the artifact and
 #      pile tags (INCL_mine_internal_and_optionally_blend_with_national_v2.R drops both)
 #   3. characterization + curated columns on the blended lists
-#   4. national-only lists for all 98 cells: methods/build_national_only_lists_v2.R
+#   4. national-only lists for all 98 cells: research/methods/build_national_only_lists_v2.R
 #   5. characterization + curated columns on those; one rule sheet
 #   6. checks: 98 + 98 lists, no fill gaps, no pile-tagged or artifact-tagged
 #      rule on any list, every rule characterized
-#   7. ship into state_delivery_lists/ (same 196 filenames, overwritten)
+#   7. ship into archive/state_delivery_lists/ (same 196 filenames, overwritten)
 # Nothing is committed.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v270_pilegate_build.R > v270_pilegate_build.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_pilegate_build.R > v270_pilegate_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
-STAGE <- "methods/v270_pilegate_lists"
+STAGE <- "research/methods/v270_pilegate_lists"
 NSTAGE <- file.path(STAGE, "national")
-SRC_CACHE <- "methods/v270_candidate_lists/cache"
+SRC_CACHE <- "research/methods/v270_candidate_lists/cache"
 stamp0 <- function(...) cat(sprintf("[%s] %s\n", format(Sys.time(), "%H:%M:%S"), sprintf(...)))
 stopifnot(!identical(Sys.getenv("V250_PILE_GATE"), "0"))
 unlink(STAGE, recursive = TRUE)
@@ -35,7 +35,7 @@ CURATED <- c("n_error_cases", "element_groups_to_75", "nature_groups_to_75",
 characterize <- function(dir, glob) {
   Sys.setenv(V250_STAGE_DIR = normalizePath(dir), V250_LIST_GLOB = glob,
              V250_UTIL_FEATURE = "utilities_sua")
-  rc <- system2("python", c("methods/v250_characterize_lists.py"), stdout = "", stderr = "")
+  rc <- system2("python", c("research/methods/v250_characterize_lists.py"), stdout = "", stderr = "")
   Sys.unsetenv(c("V250_STAGE_DIR", "V250_LIST_GLOB"))
   if (!identical(rc, 0L)) { cat("CHARACTERIZATION FAILED in", dir, "\n"); quit(save = "no", status = 1) }
   prof <- read.csv(file.path(dir, "rule_characterization_v250.csv"), check.names = FALSE)
@@ -109,17 +109,17 @@ for (fn in c(lb, ln)) {
             all(paste(x$hh, x$rule) %in% keys))
   n_rules <- n_rules + nrow(x)
 }
-old <- c(Sys.glob("state_delivery_lists/blended_delivery_*_2022_2024_budget*.csv"),
-         Sys.glob("state_delivery_lists/national_delivery_*_2022_2024_budget*.csv"))
+old <- c(Sys.glob("archive/state_delivery_lists/blended_delivery_*_2022_2024_budget*.csv"),
+         Sys.glob("archive/state_delivery_lists/national_delivery_*_2022_2024_budget*.csv"))
 stopifnot(setequal(basename(old), basename(c(lb, ln))))
 stamp0("checks passed: 196 lists (%d list rows), 0 fill gaps, no tagged rule on any list, rule sheet %d rules",
        n_rules, nrow(sheet))
 
 ## ---- 7. ship ----------------------------------------------------------------
-stopifnot(all(file.copy(c(lb, ln), "state_delivery_lists/", overwrite = TRUE)))
+stopifnot(all(file.copy(c(lb, ln), "archive/state_delivery_lists/", overwrite = TRUE)))
 stopifnot(file.copy(file.path(STAGE, "rule_characterization.csv"),
-                    "state_delivery_lists/rule_characterization.csv", overwrite = TRUE))
+                    "archive/state_delivery_lists/rule_characterization.csv", overwrite = TRUE))
 stopifnot(file.copy(file.path(STAGE, "national_rule_pool_2022_2024_v270.rds"),
-                    "state_delivery_lists/national_rule_pool_2022_2024_v270.rds", overwrite = TRUE))
-stamp0("shipped 196 lists, the rule sheet and the national pool artifact into state_delivery_lists/")
+                    "2_blend_with_national/national_rule_pool_2022_2024_v270.rds", overwrite = TRUE))
+stamp0("shipped 196 lists, the rule sheet and the national pool artifact into archive/state_delivery_lists/")
 cat("V2.7 PILE-GATE BUILD COMPLETE (not committed).\n")

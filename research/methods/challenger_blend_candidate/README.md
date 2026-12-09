@@ -22,7 +22,7 @@ Both reviewers expect a true gain of 0.2 to 0.4 points in the share of error dol
 
 ## Evidence
 
-Share of error dollars caught, map state weights, B's flag rule, scored with `methods/eval_benchmark/score_ranking.R` on `additional_data/eval_benchmark_f1109.rds`.
+Share of error dollars caught, map state weights, B's flag rule, scored with `research/methods/eval_benchmark/score_ranking.R` on `additional_data/eval_benchmark_f1109.rds`.
 
 **Against B, three test years (FY2019, FY2022, FY2024; weights 0.2 / 0.4 / 0.4).** B is 18.12% at 5% and 29.51% at 10%.
 
@@ -106,5 +106,5 @@ What the reviews advise, for whoever picks this up:
 - Make xgboost on the state's own columns the main arm, the blend an optional arm, and model B the reference. One state can resolve a gain from new variables (3 to 5 points needs about 400 to 2,000 test errors). It cannot resolve the blend's 0.2 to 0.5 points, so blend results would be pooled across states.
 - States hold tens of thousands of labeled secondary-review cases, which would be the basis for a trial. If those reviews were targeted, a result holds for reviewed cases only.
 - Hold out the latest year or more in time order, fix the arms beforehand, and compare with model B only on cases outside its training years (FY2017-19, FY2022-24).
-- Proposed home: `methods/case_predictions/state_fit_kit_experimental/`, released as a pre-release zip, with one "Experimental" block in the repo README.
+- Proposed home: `research/methods/case_predictions/state_fit_kit_experimental/`, released as a pre-release zip, with one "Experimental" block in the repo README.
 - The project's rules require a design note and a fresh senior-statistician review before any code.

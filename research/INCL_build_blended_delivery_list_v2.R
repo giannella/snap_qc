@@ -20,7 +20,7 @@
 #   mined_frames  every mining frame that independently produced the rule
 #
 # DELIVERY_STATE can be pre-set in a runner before source().
-# Expects `reg_model_data`. Outputs -> state_delivery_lists/ (tracked and
+# Expects `reg_model_data`. Outputs -> archive/state_delivery_lists/ (tracked and
 # public: these lists are batch-built from public data for any state, unlike
 # the single-state engagement work that stays in gitignored custom_one_off/).
 # Mined pools are cached per (pool x frame set) in POOL_CACHE for reuse
@@ -98,7 +98,7 @@ if (!exists("MINING_FRAMES"))
 FRAME_TAG <- if (identical(MINING_FRAMES, "any_error")) "anyerror" else
   sprintf("%dframes", length(MINING_FRAMES))
 
-POOL_CACHE <- "methods/delivery_pools_2022_2024_v3"   # keyed by admission below
+POOL_CACHE <- "research/methods/delivery_pools_2022_2024_v3"   # keyed by admission below
 # NB: the pools committed in this folder are the July 2026 caches, mined
 # before the v2.5.0 frame fix and vocabulary change; a run that finds them
 # reuses them. To rebuild on the current frame, delete the folder or point
@@ -106,7 +106,7 @@ POOL_CACHE <- "methods/delivery_pools_2022_2024_v3"   # keyed by admission below
 # methods/v250_build_staged_lists_v2.R.
 # out_dir is pre-settable so the identity check can build into a temp dir
 # without touching the user-facing lists
-if (!exists("out_dir")) out_dir <- "state_delivery_lists"
+if (!exists("out_dir")) out_dir <- "archive/state_delivery_lists"
 dir.create(POOL_CACHE, showWarnings = FALSE, recursive = TRUE)
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 

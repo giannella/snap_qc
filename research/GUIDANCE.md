@@ -172,7 +172,7 @@ below all mean this statistic.
   error elements and error-nature groups behind the rule's catches, how
   often the QC reviewer found the variance in the case record, the
   overissuance share, timing at certification, and the agency-caused share
-  (definitions and scope warnings in `state_delivery_lists/README.md`; the
+  (definitions and scope warnings in `archive/state_delivery_lists/README.md`; the
   full sheet with confidence intervals ships alongside). Group shares are
   reliable and state-stable for the what-happened fields; discovery, cause,
   and timing vary more by state, so read those as national tendencies

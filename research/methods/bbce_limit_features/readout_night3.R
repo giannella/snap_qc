@@ -9,12 +9,12 @@
 # Seeds do not pair across cells, so every contrast is a difference of seed
 # means with its standard error from the seed-to-seed spread (two degrees of
 # freedom per cell: a rough yardstick).
-#   Rscript methods/bbce_limit_features/readout_night3.R
+#   Rscript research/methods/bbce_limit_features/readout_night3.R
 suppressMessages(library(dplyr))
 options(width = 220)
 setwd(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"))
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
-BASE <- if (SMOKE) "methods/bbce_limit_features/smoke" else "methods/bbce_limit_features"
+BASE <- if (SMOKE) "research/methods/bbce_limit_features/smoke" else "research/methods/bbce_limit_features"
 WDIR <- c(fy2022 = BASE, fy2024 = file.path(BASE, "fy2024"))
 WLAB <- c(fy2022 = "mine FY2017-19, score FY2022 (three years ahead)", fy2024 = "mine FY2022-23, score FY2024 (one year ahead)")
 CELLS <- c(A2 = "A", A3 = "A_mtry3", E2 = "E", E3 = "E_mtry3")

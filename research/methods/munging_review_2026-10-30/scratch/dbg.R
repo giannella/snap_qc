@@ -1,4 +1,4 @@
-load("methods/munging_review_2026-10-30/scratch/pre7_env.RData")
+load("research/methods/munging_review_2026-10-30/scratch/pre7_env.RData")
 mydata <- calculate_raw_benefits(mydata)
 print(table(is.na(mydata$ELEMENT1))); print(table(mydata$STATUS)); print(head(sort(table(mydata$correctednotes),dec=TRUE)))
 print(table(rb=(mydata$rawben_recreated == mydata$RAWBEN), useNA="a")); print(summary(mydata$rawhomeless_ded)); print(class(mydata$STATUS))

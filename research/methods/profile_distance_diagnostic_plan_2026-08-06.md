@@ -111,7 +111,7 @@ form).** For each holdout-deployed rule-instance with at least one
 same-stratum predecessor on its list: d_pred = MINIMUM dissimilarity to its
 same-stratum predecessors (one close predecessor is what strips a slice);
 support-weighted mean as sensitivity. Outcome: realized FY2024 marginal
-precision from `methods/marginal_precision_diagnostic/per_rule_marginal.csv`
+precision from `research/methods/marginal_precision_diagnostic/per_rule_marginal.csv`
 (k_new, n_new) - never per-rule ratios (median slice 1 to 2 cases); the
 quoted number is pooled capacity-weighted marginal precision
 sum(k_new)/sum(n_new) by within-(state, budget) tercile of d_pred, top minus
@@ -166,13 +166,13 @@ capacity, where the problem lives.
 
 ## Constraints
 
-Outputs to `methods/profile_distance_diagnostic/`; read-only on
-`state_delivery_lists/` and the bench directory; no CHANGELOG, no version
+Outputs to `research/methods/profile_distance_diagnostic/`; read-only on
+`archive/state_delivery_lists/` and the bench directory; no CHANGELOG, no version
 bump. Routing rule applies: written under the principal-data-scientist
 framing, fresh senior-statistician review before the run. Assertion anchor:
 per-rule FY2024 flag and catch accounting must reconcile with
-`methods/marginal_precision_diagnostic/per_rule_marginal.csv`; profile
-machinery reconciles against `methods/rule_error_profiles/` conventions.
+`research/methods/marginal_precision_diagnostic/per_rule_marginal.csv`; profile
+machinery reconciles against `research/methods/rule_error_profiles/` conventions.
 
 ## Amendment history
 

@@ -3,7 +3,7 @@
 #   B  staircase - literal ascending steps, left to right
 #   C  pyramid  - evidence-hierarchy tiers, narrowing upward
 #   D  two-column rows - minimal, text-forward ("what can fool it" column)
-# Outputs: presentation_figures/evaluation_ladder_steps.png, _pyramid.png,
+# Outputs: research/presentations/presentation_figures/evaluation_ladder_steps.png, _pyramid.png,
 #          _rows.png
 
 suppressMessages(library(ggplot2))
@@ -49,7 +49,7 @@ p_b <- ggplot() +
            size = 3.6, fontface = "italic") +
   coord_cartesian(xlim = c(0, 11), ylim = c(0, 4.4)) +
   theme_void()
-save_png(p_b, "presentation_figures/evaluation_ladder_steps.png", 9.6, 4.2)
+save_png(p_b, "research/presentations/presentation_figures/evaluation_ladder_steps.png", 9.6, 4.2)
 
 ## C: pyramid -----------------------------------------------------------------
 half <- c(5.0, 4.1, 3.2, 2.3, 1.4)
@@ -71,7 +71,7 @@ p_c <- ggplot() +
            size = 3.6, fontface = "italic") +
   coord_cartesian(xlim = c(-0.4, 15.4), ylim = c(0, 5)) +
   theme_void()
-save_png(p_c, "presentation_figures/evaluation_ladder_pyramid.png", 9.6, 4.2)
+save_png(p_c, "research/presentations/presentation_figures/evaluation_ladder_pyramid.png", 9.6, 4.2)
 
 ## D: two-column rows ---------------------------------------------------------
 fool <- c("everything - fit is what the model wants you to believe",
@@ -94,5 +94,5 @@ p_d <- ggplot(rows) +
   coord_cartesian(xlim = c(-0.2, 13.6), ylim = c(0.4, 6)) +
   scale_y_reverse() +
   theme_void()
-save_png(p_d, "presentation_figures/evaluation_ladder_rows.png", 9.6, 3.9)
+save_png(p_d, "research/presentations/presentation_figures/evaluation_ladder_rows.png", 9.6, 3.9)
 cat("wrote three ladder options\n")

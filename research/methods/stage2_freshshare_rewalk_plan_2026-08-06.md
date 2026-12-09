@@ -1,11 +1,11 @@
 # Stage 2 pre-registration: a fresh-share floor in the delivery walk, judged on the section 30 bar
 
 **Written 2026-08-06, before any re-walk number existed.** This executes the
-no-arm gate of `methods/profile_distance_diagnostic_plan_2026-08-06.md`. The
+no-arm gate of `research/methods/profile_distance_diagnostic_plan_2026-08-06.md`. The
 diagnostic's one SIGNAL was instrument i1, flag overlap / fresh share: 5%-budget
 tercile gap 0.0876 against a permutation 95th percentile of 0.0656, positive at
 the 10% budget (0.0817), 0.0802 on f < 0.99 capacity, split-half certificate
-0.951 (`methods/profile_distance_diagnostic/summary.txt`,
+0.951 (`research/methods/profile_distance_diagnostic/summary.txt`,
 `analysis2_tercile_gaps.csv`). The five other instruments cleared nothing. The
 gate committed to a retrospective re-walk on the section 32 harness, same rules,
 same capacity, LCB order with the winning instrument as tie-break or diversity
@@ -64,7 +64,7 @@ Why this and not the alternatives:
 **Threshold derivation, fixed here.** 0.50 is the instance-level lower-tercile
 boundary of build-time fresh share among the 1,581 core rule-instances on the
 49 5%-budget bench lists (computed for this plan from
-`methods/anyerror_blended_holdout_2024/bench_list_*_budget05.csv` as
+`research/methods/anyerror_blended_holdout_2024/bench_list_*_budget05.csv` as
 n_new_at_rank / n_flagged_state; the capacity-weighted boundary is 0.60). The
 diagnostic's verdict is a tercile contrast, bottom tercile marginal precision
 0.245 against top 0.332 at the 5% budget, so the floor removes approximately
@@ -136,7 +136,7 @@ note for a possible second-era pre-registration, not a result of this one.
 No split, no mining; every input is cached, minutes of compute. Harness
 verified: the walk machinery reproduces all 98 bench lists and their per-rank
 accounting against
-`methods/marginal_precision_diagnostic/per_rule_marginal.csv` (98/98,
+`research/methods/marginal_precision_diagnostic/per_rule_marginal.csv` (98/98,
 diagnostic coverage report), and the FY2024 scoring reproduced the committed
 scorecard (section 32). Anchor for this run, checked before any counterfactual
 number is read: with f_min = 0 the re-walk must rebuild all 98 lists
@@ -156,11 +156,11 @@ small to show +0.010 across 49 states is not worth a pipeline change.
 ## Consequences, pre-stated
 
 - **Bar and guards cleared:** the fresh-share floor becomes a validated
-  selection-refinement CANDIDATE for `INCL_build_blended_delivery_list_v2.R`.
+  selection-refinement CANDIDATE for `research/INCL_build_blended_delivery_list_v2.R`.
   Promotion into shipped lists is a MINOR bump and a project-lead call, and per the
   section 20 discipline it additionally requires replication on the second era
   before shipping: the cached train FY2017-18 / test FY2019 harness
-  (`methods/state_similarity_v2/era_validation_train1718_test19/`, national
+  (`research/methods/state_similarity_v2/era_validation_train1718_test19/`, national
   pool plus 18 states), same mechanism, same 0.50 threshold, bar pre-stated
   then.
 - **Bar failed, or the dollar-recall guard failed:** the line closes at public-data scale and
@@ -172,6 +172,6 @@ small to show +0.010 across 49 states is not worth a pipeline change.
 
 ## Constraints
 
-Outputs to `methods/freshshare_rewalk/`; read-only on `state_delivery_lists/`
+Outputs to `research/methods/freshshare_rewalk/`; read-only on `archive/state_delivery_lists/`
 and the bench directory; no CHANGELOG entry, no version bump. Routing rule
 applies: fresh senior-statistician review of the run script before launch.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # v2.7 frames, night 3 (2026-10-04): the FY2017-19 -> FY2022 window.
-#   bash methods/v270_seed_replicates/run_fy2022.sh          (night 4: about 6.5 h)
-#   SMOKE=1 bash methods/v270_seed_replicates/run_fy2022.sh  (40-round ensembles, 4 states)
+#   bash research/methods/v270_seed_replicates/run_fy2022.sh          (night 4: about 6.5 h)
+#   SMOKE=1 bash research/methods/v270_seed_replicates/run_fy2022.sh  (40-round ensembles, 4 states)
 # Same study scripts with SR_WINDOW=fy2022 (mine FY2017-19, score FY2022).
 # Tonight, two workers: the CPI step alone at three seeds (final and CPI-off
 # frames; final seed 117 is the cached benchmark pool, scored only), plus the
@@ -17,7 +17,7 @@
 cd /c/Users/ericg/snap_qc || exit 1
 export SR_WINDOW=fy2022
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
-D=methods/v270_seed_replicates
+D=research/methods/v270_seed_replicates
 OUT=$D/fy2022; [ "$SMOKE" = "1" ] && OUT=$D/fy2022/smoke
 mkdir -p "$OUT/logs" "$OUT/pools"
 LOG=$OUT/logs/chain.log

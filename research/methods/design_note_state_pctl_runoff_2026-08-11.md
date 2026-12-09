@@ -76,7 +76,7 @@ and per-arm states-admitting counts.
    review is asked to shape this layer (by instruction).
 3. **Small-cell degeneracy is a property of the construction at public
    state scale**, quantified in
-   `methods/state_percentile_runoff_v2/percentile_value_map_fy2024.csv`
+   `research/methods/state_percentile_runoff_v2/percentile_value_map_fy2024.csv`
    (n_distinct per state x size x variable, requested 2026-08-11). A null is "the
    construction did not help HERE", not "the idea is wrong".
 4. **Redistribution pre-named**: flat median + large two-sided tails is
@@ -125,11 +125,11 @@ before launch:
 
 ## Mechanics
 
-Driver `methods/state_percentile_runoff_v2.R` + runner
-`runners/run_state_percentile_runoff.R`; cache per state x arm
-(`ae_<state>_<arm>_117.rds`) under `methods/state_percentile_runoff_v2/cache/`;
+Driver `research/methods/state_percentile_runoff_v2.R` + runner
+`shared/runners/run_state_percentile_runoff.R`; cache per state x arm
+(`ae_<state>_<arm>_117.rds`) under `research/methods/state_percentile_runoff_v2/cache/`;
 `RESUME_FROM_CHECKPOINT` honored. SMOKE=1: 3 states, tiny ensembles, own
 subdir. Estimated 2-4h mining (2 arms x 49 states x any-error strata) +
 ~30-60 min walks/readout. Outputs (CSVs) ->
-`methods/state_percentile_runoff_v2/`. No writes to
-`state_delivery_lists/`, no CHANGELOG entry, no version bump.
+`research/methods/state_percentile_runoff_v2/`. No writes to
+`archive/state_delivery_lists/`, no CHANGELOG entry, no version bump.

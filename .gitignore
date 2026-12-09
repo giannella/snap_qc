@@ -20,17 +20,17 @@ state_similarity_v2/transfer_benchmark_train2223_test24/pool_cache/
 deployment_partial.rds
 viz_exploration/
 do_not_commit_decks/
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/dollar_persistence.csv
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab/
-methods/state_similarity_v2/transfer_benchmark_train2223_test24/dollar_stats_cache/
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/dollar_persistence.csv
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab/
+research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/dollar_stats_cache/
 reg_model_data.csv
-methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
-methods/delivery_pools_2022_2024_v3/
+research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
+research/methods/delivery_pools_2022_2024_v3/
 
 # Claude Code personal/local
 **/.claude/settings.local.json
 # Session working memory, kept local. The durable public record of findings is
-# methods/modeling_findings.md.
+# research/methods/modeling_findings.md.
 RESUME.md
 
 # Dev container local files
@@ -45,23 +45,23 @@ snap_qc.Rproj
 Untitled.R
 
 # per-rule evaluation dumps (regenerable from their scripts; summaries are tracked)
-methods/interval_width_decay/per_rule_decay_*.csv
-methods/interval_width_decay/anchor_translation_per_rule_*.csv
+research/methods/interval_width_decay/per_rule_decay_*.csv
+research/methods/interval_width_decay/anchor_translation_per_rule_*.csv
 
 # caches, smoke runs, process ids and frame exports (regenerable; the frame itself is tracked)
 __pycache__/
 .build/
-methods/**/smoke/
-methods/case_predictions/prev_*/
+research/methods/**/smoke/
+research/methods/case_predictions/prev_*/
 pids
 rebuild_start
 frame_for_profiles.csv
 # lists mined on superseded frames (f1027, f1030, f1104); f1109 is the current frame
-methods/f1027_lists/
-methods/f1030_lists/
-methods/f1104_lists/
-# the f1109 build stages its lists here (runners/run_f1109_build.R); the shipped copy is state_delivery_lists/
-methods/f1109_lists/
+research/methods/f1027_lists/
+research/methods/f1030_lists/
+research/methods/f1104_lists/
+# the f1109 build stages its lists here (shared/runners/run_f1109_build.R); the shipped copy is archive/state_delivery_lists/
+research/methods/f1109_lists/
 
 # built state model package (make_case_model_package.R); shipped as a release asset
-methods/case_predictions/dist/
+research/methods/case_predictions/dist/

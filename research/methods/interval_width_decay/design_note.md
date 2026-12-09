@@ -6,7 +6,7 @@ already prices in (the threshold-grid multiplicity the LCB never sees)?
 
 **What varies, with exactly one component varying.** Nothing is re-mined and
 no setting changes: one fixed 2022-2023-era any-error national pool
-(`methods/v250_benchmark_2024/cache/bench_national_117.rds`, 54,641 rules
+(`research/methods/v250_benchmark_2024/cache/bench_national_117.rds`, 54,641 rules
 with train n / k / 99%-LCB) is evaluated once, as-is, on the held-out FY2024
 frame. The single axis is a post-hoc bucketing of rules by RELATIVE interval
 width on dollar variables (narrowest interval per rule; one-sided dollar

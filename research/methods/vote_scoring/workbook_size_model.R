@@ -5,8 +5,8 @@
 # model also carries the vote, but its vote counts a different rule set (300
 # national representative rules), so the workbook uses the benefit-and-size
 # form, the runner-up on FY2019 (design_note.md, "Exploration result").
-#   Rscript methods/vote_scoring/workbook_size_model.R
-# Writes methods/vote_scoring/workbook_size_coefs_fy2022_24.csv.
+#   Rscript research/methods/vote_scoring/workbook_size_model.R
+# Writes research/methods/vote_scoring/workbook_size_coefs_fy2022_24.csv.
 setwd("C:/Users/ericg/snap_qc")
 d <- readRDS("additional_data/reg_model_data.rds")
 d <- d[as.character(d$fiscal_year) %in% c("2022", "2023", "2024"), ]
@@ -20,4 +20,4 @@ m <- glm(ed ~ lben + hsz, family = Gamma(link = "log"), data = x, control = glm.
 cat(sprintf("FY2022-24 over-threshold errors: %d, mean $%.1f\n", nrow(x), mean(x$ed)))
 print(round(coef(m), 5))
 write.csv(data.frame(term = names(coef(m)), estimate = unname(coef(m))),
-          "methods/vote_scoring/workbook_size_coefs_fy2022_24.csv", row.names = FALSE)
+          "research/methods/vote_scoring/workbook_size_coefs_fy2022_24.csv", row.names = FALSE)

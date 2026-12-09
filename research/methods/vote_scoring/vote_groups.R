@@ -1,6 +1,6 @@
 # Rule groups and votes for the case-scoring-by-rule-votes study
-# (methods/vote_scoring/design_note.md, "The score"). Sourced by the
-# exploration and confirmation scripts after methods/v270_seed_replicates/common.R.
+# (research/methods/vote_scoring/design_note.md, "The score"). Sourced by the
+# exploration and confirmation scripts after research/methods/v270_seed_replicates/common.R.
 #
 # Groups: within each household-size group, the pool's top 1,000 visible rules in
 # 99% LCB order; a rule joins the first existing group whose leading rule shares

@@ -2,25 +2,25 @@
 # replication on the second cached era mandated by the pre-run review).
 # One fixed 2017-2018-era any-error national pool evaluated as-is on the
 # held-out FY2019 frame; rules bucketed post hoc by relative interval width
-# on dollar variables. No mining, no tuning, no writes outside methods/.
+# on dollar variables. No mining, no tuning, no writes outside research/methods/.
 #
 # Era-2 pool: the cached national FY2017-18 mine
-# (methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
+# (research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
 # raw_national.rds, 145,313 rules with cached train n/k). The cache carries
 # no lcb column, so the admitted pool is derived from the cached n/k with the
 # SHIPPED recipe — pooled BH at FDR 10% against the cached FY2017-18 stratum
 # base rates AND n >= 30, lcb = 99% Wilson LCB — the identical construction
 # that (a) built era 1's bench_national_117.rds (admit_rank in
-# methods/v250_benchmark_2024_v2.R) and (b) the pre-registered era-2
+# research/methods/v250_benchmark_2024_v2.R) and (b) the pre-registered era-2
 # fresh-share replication applied to this same artifact
-# (methods/era2_freshshare_replication_plan_2026-08-06.md, Arm B).
+# (research/methods/era2_freshshare_replication_plan_2026-08-06.md, Arm B).
 #
 # Frame: the cache predates the 2026-08-08 benmerge frame change, so both the
 # cached n/k and the FY2019 evaluation use the archived frame it was mined on
 # (archive_data/reg_model_data_pre_benmerge_2026-08-08.rds; build
 # 79,907/7,115 and test 39,221/3,931 match the cache attributes and the
 # era-2 plan exactly; full 145,313-rule n/k determinism PASS recorded in
-# methods/freshshare_rewalk_era2/summary.txt, 2026-08-07). Evaluating the
+# research/methods/freshshare_rewalk_era2/summary.txt, 2026-08-07). Evaluating the
 # cached pool on the current rebuilt frame would mix frame versions inside
 # d_raw, the review's primary readout; era 1 is frame-consistent, so era 2
 # stays frame-consistent too. Note: column names n24/k24/share_n24_lt10 are
@@ -28,14 +28,14 @@
 # hold held-out FY2019 counts.
 suppressMessages(library(dplyr))
 
-POOL <- "methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/raw_national.rds"
+POOL <- "research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/raw_national.rds"
 FRAME <- "archive_data/reg_model_data_pre_benmerge_2026-08-08.rds"
 HELD_OUT_YEAR <- "2019"
 BUILD_YEARS <- c("2017", "2018")
 FDR_ALPHA <- 0.10
 MIN_N <- 30
 LCB_Z <- 2.326
-OUT_DIR <- "methods/interval_width_decay"
+OUT_DIR <- "research/methods/interval_width_decay"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 DOLLAR_VARS <- c("medical_deductions", "utilities", "earned_by_hh_size",

@@ -7,7 +7,7 @@ outcome ever informed the anchor or the band?
 
 **What varies, with exactly one component varying.** TWO fresh mines on
 the CURRENT frame. The cached FY2017-18 national pool
-(methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
+(research/methods/state_similarity_v2/era_validation_train1718_test19/raw_vocab/
 raw_national.rds) is NOT a valid baseline arm for two independent
 reasons (review 2026-08-22): it was mined with the retired 16-variable
 vocabulary (cat_elig, count_divisible_by_100; no bbce_state_i, no
@@ -25,7 +25,7 @@ frame; a paired list-level contrast cannot.
   construction as era 1, verbatim).
 Seed 117, joint BH + n >= 30, 99% LCB, artifact gates, shipped
 blend/fill/walk, FY2019 cap-walk scoring. Both drivers are copies of
-methods/v250_benchmark_2024_utilrel_v2.R; the arm A vs arm B diff must
+research/methods/v250_benchmark_2024_utilrel_v2.R; the arm A vs arm B diff must
 show exactly the BASE_FEATURES entry, the absence of the tier mutate
 block, and OUT_DIR, nothing else (diff recorded in the result file).
 
@@ -99,7 +99,7 @@ medians within +/-0.01 of zero at both budgets.
 
 **Shipping rule and the one-shot rule.** If readouts 1 and 2 clear on
 era 2 as on era 1, the two-era discipline (findings 20) is satisfied and
-the staged utilities_sua lists (methods/v250_candidate_lists_utilsua/)
+the staged utilities_sua lists (research/methods/v250_candidate_lists_utilsua/)
 become promotable to state_delivery_lists/ as a versioned release, a
 project-lead decision. If era 2 fails, the era-1 result stands as a
 one-era observation and the lists stay staged. ONE-SHOT: after this run,
@@ -113,7 +113,7 @@ is FY2024-only: disable the inherited NOT_THE_READOUT join in both era-2
 drivers; (b) the JSON `built` string must not say FY2022-23; (c)
 readouts_utilsua.R is parameterized to arm A's era-2 CSV, the era-2
 variant pool, and the FY2019 slices; (d) SMOKE=1 on both drivers before
-launch; (e) distinct OUT_DIRs under methods/v250_benchmark_2024_utilrel/
+launch; (e) distinct OUT_DIRs under research/methods/v250_benchmark_2024_utilrel/
 (era2_baseline/, era2_variant/), never the era-1 caches.
 
 **Runtime and scheduling.** Two fresh mines, ~4 h each (FY2017-18 train

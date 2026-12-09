@@ -4,6 +4,6 @@
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 TRAIN_YEARS   <- c("2022", "2023")
 HOLDOUT_YEARS <- c("2024")
-OUT_DIR_OVERRIDE <- "methods/compare_hh_strata_v2/yearswap_train2223_test24"
+OUT_DIR_OVERRIDE <- "research/methods/compare_hh_strata_v2/yearswap_train2223_test24"
 source("research/methods/compare_hh_strata_v2.R")
 cat("\n=== strata yearswap complete ===\n")

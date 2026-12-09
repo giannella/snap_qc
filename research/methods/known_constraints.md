@@ -84,7 +84,7 @@ or changes a constraint.
   10% budget (§27).
 - The national pool must be scored through `reduce_flags_for_rules()`
   (RESUME.md, 2026-07-22; the unpatched path OOM'd this host).
-- `state_delivery_lists/` is a public, user-consumed artifact. Any schema,
+- `archive/state_delivery_lists/` is a public, user-consumed artifact. Any schema,
   filename, or content change is a MINOR version bump and a project-lead decision;
   present it, do not push it (VERSIONING.md; .claude/CLAUDE.md).
 - Every delivery build must keep the reconstruction-artifact gates on until
@@ -180,7 +180,7 @@ or changes a constraint.
   invalidated the 2026-08-04 cross-fit study (RESUME.md; §30).
 - Evaluate at review budgets (5% / 10% of caseload) as well as filter floors
   (§12, §14), and quote any-error precision beside frame-relative (§6).
-- Study outputs stay in `research/methods/`: no writes to `state_delivery_lists/`, no
+- Study outputs stay in `research/methods/`: no writes to `archive/state_delivery_lists/`, no
   CHANGELOG entry, no version bump. Promotion is a project-lead decision
   (VERSIONING.md).
 - **Mandatory shipping companions** (2026-08-07): the pre-registered

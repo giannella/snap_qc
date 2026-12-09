@@ -1,5 +1,5 @@
 # Era validation, step 2: the pre-registered sweep (train 2017-18, test 2019).
-# See methods/preregistration_era_validation_2026-07.md for arms, formulas,
+# See research/methods/preregistration_era_validation_2026-07.md for arms, formulas,
 # expectations, and decision rules — all fixed before this run.
 #
 # Comparisons (factorial main effects, not a full cross):
@@ -11,7 +11,7 @@
 #
 # Output (long format, one row per state x comparison x arm x budget —
 # feeds visualize_era_validation_v2.R):
-#   methods/state_similarity_v2/era_validation_train1718_test19/
+#   research/methods/state_similarity_v2/era_validation_train1718_test19/
 #     era_validation_results.csv
 
 suppressMessages(library(dplyr))
@@ -31,7 +31,7 @@ Z_LADDER <- c(z1.645 = 1.645, z2.326 = 2.326, z2.576 = 2.576, z3.09 = 3.09)
 ZN_ALPHA0 <- 0.01; ZN_N0 <- 48429   # anchored per the pre-registration
 K_TOP <- 3000; JAC <- 0.95          # famEB family window (option C machinery)
 
-ERA_DIR <- "methods/state_similarity_v2/era_validation_train1718_test19"
+ERA_DIR <- "research/methods/state_similarity_v2/era_validation_train1718_test19"
 RAWDIR  <- file.path(ERA_DIR, "raw_vocab")
 
 features <- c(

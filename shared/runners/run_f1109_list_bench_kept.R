@@ -1,7 +1,7 @@
-# The f1109 rule-list benchmark (runners/run_f1109_list_bench.R) scored on the kept cases, the cases the vote score
-# (WB) and model B are scored on in methods/case_predictions/s46/out_f1109_wb/WB_f1109_by_state_5_10pct.csv
+# The f1109 rule-list benchmark (shared/runners/run_f1109_list_bench.R) scored on the kept cases, the cases the vote score
+# (WB) and model B are scored on in research/methods/case_predictions/s46/out_f1109_wb/WB_f1109_by_state_5_10pct.csv
 # (2026-11-11; Eric: "score the rules on the votes' and model's cases"). Run after both stages of that runner: it
-# reads the stage-1 pools and benchmark CSV from methods/f1109_list_bench/bench/.
+# reads the stage-1 pools and benchmark CSV from research/methods/f1109_list_bench/bench/.
 # It is the runner's gate stage (gate_removal_test.R, window w2224, read from disk with the same f1109 swaps) plus
 # a third scoring, "kept", beside "all" and "nonpile":
 #   kept cases   s46 keep_of(filter = "gap"): not a mass-change case, not a pile case, not rebuilt from prior-year
@@ -11,11 +11,11 @@
 #   denominators errors and error dollars over kept cases.
 # The run stops unless every state's kept cases, kept errors, kept error dollars and flag count equal WB's, and,
 # as in the gate stage, unless the ungated blended arm on all cases reproduces the stage-1 CSV.
-# Writes methods/f1109_list_bench/gate_scores_w2224_kept[_smoke].csv.
-#   [SMOKE=1 SEL_STATES=Illinois,Maine] [PARSE_ONLY=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_f1109_list_bench_kept.R
+# Writes research/methods/f1109_list_bench/gate_scores_w2224_kept[_smoke].csv.
+#   [SMOKE=1 SEL_STATES=Illinois,Maine] [PARSE_ONLY=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_f1109_list_bench_kept.R
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 SMOKE_RUN <- identical(Sys.getenv("SMOKE"), "1")
-OUT <- "methods/f1109_list_bench"; BENCH_DIR <- file.path(OUT, "bench")
+OUT <- "research/methods/f1109_list_bench"; BENCH_DIR <- file.path(OUT, "bench")
 BENCH_RUN_DIR <- if (SMOKE_RUN) file.path(BENCH_DIR, "smoke") else BENCH_DIR
 stopifnot(unname(tools::md5sum("reg_model_data.rds")) == unname(tools::md5sum("additional_data/reg_model_data.rds")),
           startsWith(digest::digest(file = "additional_data/reg_model_data.rds", algo = "sha256"), "08e0e825"))
@@ -28,17 +28,17 @@ swap <- function(src, pairs) {
   }
   src
 }
-GATE <- "methods/reconstruction_income_piles/gate_removal_test.R"
+GATE <- "research/methods/reconstruction_income_piles/gate_removal_test.R"
 
 # the gate stage's f1109 swaps, as in run_f1109_list_bench.R
 GATE_SWAPS <- list(
   c("stopifnot(nrow(reg_model_data) == 231619L)", "stopifnot(nrow(reg_model_data) == 237557L)"),
   c('setwd("C:/Users/ericg/snap_qc")', sprintf('setwd("%s")', ROOT)),
-  c('cache = "methods/v270_cpi_benchmark/fy2024_cpi/cache"', sprintf('cache = "%s/cache"', BENCH_RUN_DIR)),
-  c('bench = "methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv"',
+  c('cache = "research/methods/v270_cpi_benchmark/fy2024_cpi/cache"', sprintf('cache = "%s/cache"', BENCH_RUN_DIR)),
+  c('bench = "research/methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv"',
     sprintf('bench = "%s/v250_benchmark_2024.csv"', BENCH_RUN_DIR)),
   c("expect_train = c(76031L, 8397L)", "expect_train = c(77750L, 8477L)"),
-  c('OUT_DIR <- "methods/reconstruction_income_piles"', sprintf('OUT_DIR <- "%s"', OUT)))
+  c('OUT_DIR <- "research/methods/reconstruction_income_piles"', sprintf('OUT_DIR <- "%s"', OUT)))
 
 # the kept scoring
 KEPT_BLOCK <- paste(
@@ -76,7 +76,7 @@ cat(sprintf("[%s] %s: running with %d substitutions\n", format(Sys.time(), "%H:%
 eval(parse(text = src), envir = globalenv())
 
 # the kept scoring must sit on WB's cases
-wb <- read.csv("methods/case_predictions/s46/out_f1109_wb/WB_f1109_by_state_5_10pct.csv")
+wb <- read.csv("research/methods/case_predictions/s46/out_f1109_wb/WB_f1109_by_state_5_10pct.csv")
 kk <- res[res$scoring == "kept", ]
 m <- merge(kk, wb, by = c("state", "budget"))
 stopifnot(nrow(m) == nrow(kk), nrow(kk) == 4L * length(STATES) * length(BUDGETS))   # 4 arms

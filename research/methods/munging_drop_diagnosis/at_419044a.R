@@ -1,5 +1,5 @@
 # Step 4 follow-up (2026-10-31): what 419044a changed, and the probe on the cases it left alone.
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/at_419044a.R
+#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/at_419044a.R
 source("research/methods/munging_drop_diagnosis/probe_lib.R")
 D <- "C:/Users/ericg/snap_qc_bisect_frames/"
 raw <- readRDS(paste0(D, "frame_419044a.rds")); raw <- raw[raw$fiscal_year %in% 2022:2024, ]

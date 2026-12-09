@@ -1,18 +1,18 @@
 # Included rules as voting rules, step 1 of the year-to-year setting (2026-11-12). The seed-117 national pool mined
-# on FY2017-19 + FY2022 (methods/stability_fy2324/pools/admitted_f1109_seed117.rds), national lists at 5% and 10%
+# on FY2017-19 + FY2022 (research/methods/stability_fy2324/pools/admitted_f1109_seed117.rds), national lists at 5% and 10%
 # (core + buffer), artifact gate, pile gate on (it tags no rule here: every state's line in
-# methods/stability_fy2324/3_rules.log reads "pile-tagged national 0, state 0", so tagging is skipped). Counts, for
+# research/methods/stability_fy2324/3_rules.log reads "pile-tagged national 0, state 0", so tagging is skipped). Counts, for
 # each FY2023 and FY2024 case, how many list rules flag it (list_votes, lv_all10, lv_core10, as in
 # list_flags_f1109.R).
 # Code: the gate script read from disk with rules_stab.R's swaps, run through the national pool; the per-state loop
 # is the script's own, cut down to the national list.
 # Check: each list, walked on FY2023 and FY2024 kept cases, must reproduce
-# methods/stability_fy2324/gate_scores_w1719_rules.csv (national, gate on, kept) in every state, budget and year.
-#   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/list_flags_y2y.R
-# Writes methods/included_rules_vote/list_votes_y2y.rds: one row per FY2023 and FY2024 case, frame order.
+# research/methods/stability_fy2324/gate_scores_w1719_rules.csv (national, gate on, kept) in every state, budget and year.
+#   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/list_flags_y2y.R
+# Writes research/methods/included_rules_vote/list_votes_y2y.rds: one row per FY2023 and FY2024 case, frame order.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
-OUTF <- "methods/included_rules_vote/list_votes_y2y.rds"
-OUT <- "methods/stability_fy2324"; POOL_DIR <- file.path(OUT, "pools"); SMOKE_RUN <- FALSE
+OUTF <- "research/methods/included_rules_vote/list_votes_y2y.rds"
+OUT <- "research/methods/stability_fy2324"; POOL_DIR <- file.path(OUT, "pools"); SMOKE_RUN <- FALSE
 swap <- function(src, pairs) {
   for (p in pairs) {
     n <- lengths(regmatches(src, gregexpr(p[1], src, fixed = TRUE)))
@@ -21,14 +21,14 @@ swap <- function(src, pairs) {
   }
   src
 }
-for (e in parse("runners/run_f1109_list_bench_kept.R"))
+for (e in parse("shared/runners/run_f1109_list_bench_kept.R"))
   if (is.call(e) && identical(e[[1]], as.name("<-")) && as.character(e[[2]]) %in% c("KEPT_BLOCK", "KEPT_SWAPS")) eval(e)
 for (e in parse(file.path(OUT, "rules_stab.R")))
   if (is.call(e) && identical(e[[1]], as.name("<-")) && identical(as.character(e[[2]]), "SWAPS")) eval(e)
 SW <- c(SWAPS, list(
   c("natl <- pile_tag(natl, adf[tr_rows, , drop = FALSE], strata_tr_nat, pile_all[tr_rows], ie_all[tr_rows])",
     "natl$pile_i <- rep(FALSE, nrow(natl))   # no rule pile-tagged (3_rules.log)")))
-src <- swap(paste(readLines("methods/reconstruction_income_piles/gate_removal_test.R", warn = FALSE), collapse = "\n"), SW)
+src <- swap(paste(readLines("research/methods/reconstruction_income_piles/gate_removal_test.R", warn = FALSE), collapse = "\n"), SW)
 head_src <- substr(src, 1, regexpr("## ---- per state", src, fixed = TRUE) - 1)
 Sys.setenv(SEL_WINDOW = "w1719")
 eval(parse(text = head_src), envir = globalenv())

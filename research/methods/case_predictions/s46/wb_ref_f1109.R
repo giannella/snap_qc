@@ -58,7 +58,7 @@ if (PHASE == "votes") {
          fit_year = TEST_YEAR, rule_years = TRAIN_YEARS, seeds = names(V), min_bin = min_bin, vote_cap = VOTE_CAP) }
   if (WINDOW == "fy2022") {
     V <- lapply(setNames(nm = 117:119), votes_from); s <- scorer_of(V, 150L)
-    shipped <- read.csv("methods/vote_scoring/deploy/vote_table.csv")
+    shipped <- read.csv("research/methods/vote_scoring/deploy/vote_table.csv")
     rel <- unlist(lapply(HH_LEVELS, function(l) s$curve[[l]]$rate / s$national))
     stopifnot(length(rel) == nrow(shipped), isTRUE(all.equal(unname(rel), shipped$rel_rate, tolerance = 1e-9)))
     saveRDS(s, file.path(OUT, "scorer_W3.rds")); saveRDS(cbind(rows, vote = V[["117"]]), file.path(OUT, "votes_W2.rds"))

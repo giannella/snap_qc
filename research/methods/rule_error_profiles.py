@@ -46,12 +46,12 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO_ROOT = os.path.dirname(ROOT)
-BENCH = os.path.join(ROOT, "methods", "anyerror_blended_holdout_2024")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO_ROOT = ROOT
+BENCH = os.path.join(ROOT, "research", "methods", "anyerror_blended_holdout_2024")
 FRAME = os.path.join(REPO_ROOT, "reg_model_data.csv")
 QCDIR = os.path.join(REPO_ROOT, "additional_data", "qc_data")
-OUT = os.path.join(ROOT, "methods", "rule_error_profiles")
+OUT = os.path.join(ROOT, "research", "methods", "rule_error_profiles")
 
 BUDGETS = [5, 10]
 TEST_YEAR = "2024"

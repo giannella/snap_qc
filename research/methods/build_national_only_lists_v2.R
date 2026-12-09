@@ -2,26 +2,26 @@
 # one-year-ahead benchmark says the national pool alone matched or beat
 # the blend. Decided 2026-08-14: states whose blended list trails their
 # national-only list on the FY2024 test get a deployable national-only
-# list alongside the blended default in state_delivery_lists/.
+# list alongside the blended default in archive/state_delivery_lists/.
 #
-# Selection: methods/threearm_2024/threearm_results_2024.csv (the
+# Selection: research/methods/threearm_2024/threearm_results_2024.csv (the
 # three-arm evaluation: pools mined FY2022-23, walked FY2024). A state x
 # budget cell is selected when national precision >= blended precision
 # (ties INCLUDED - where the blend deployed no state rules the two lists
 # coincide and the file is an explicit copy). Selection is benchmark
 # vintage; the LISTS built here are production vintage: the cached
 # all-years (FY2022-24) national pool from the v2.5.0 build
-# (methods/v250_candidate_lists/cache/national_pool_117.rds), walked
+# (research/methods/v250_candidate_lists/cache/national_pool_117.rds), walked
 # against each selected state's own FY2022-24 caseload with the shipped
 # fresh-share walk. Artifact-tagged rules dropped before the fill
 # (findings 38); head gate on the national pool.
 #
-# Outputs -> methods/national_only_lists/ (staging):
+# Outputs -> research/methods/national_only_lists/ (staging):
 #   national_delivery_<State>_2022_2024_budgetXX.csv  (shipped schema;
 #   prefix "national_" parallel to "blended_", decided 2026-08-14)
 #   selection_2024.csv   the full selection table with both arms' numbers
 # The runner then characterizes the lists (section 29 adapter) and joins
-# the curated columns before they are copied into state_delivery_lists/.
+# the curated columns before they are copied into archive/state_delivery_lists/.
 #
 # PILE GATE (2026-10-07, issue #29): rules with >= 0.25 of their training
 # flags or errors on reconstruction income-pile rows (income_pile_rows())
@@ -30,7 +30,7 @@
 # tags but does not drop.
 #
 # Evaluation-only: never mines; stops if the production cache is absent.
-# Expects `reg_model_data`. Run via runners/run_national_only_build.R.
+# Expects `reg_model_data`. Run via shared/runners/run_national_only_build.R.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -49,9 +49,9 @@ VOCAB19 <- c(
   "count_divisible_by_100",
   "gross_by_hh_size", "earned_by_hh_size", "unearned_by_hh_size")
 
-CACHE_FN <- Sys.getenv("NATL_POOL_CACHE", sprintf("methods/v250_candidate_lists/cache/national_pool_%d.rds", SEED))  # override per build (v2.7 runner)
-THREEARM <- "methods/threearm_2024/threearm_results_2024.csv"
-OUT_DIR  <- Sys.getenv("NATL_OUT_DIR", "methods/national_only_lists")
+CACHE_FN <- Sys.getenv("NATL_POOL_CACHE", sprintf("research/methods/v250_candidate_lists/cache/national_pool_%d.rds", SEED))  # override per build (v2.7 runner)
+THREEARM <- "research/methods/threearm_2024/threearm_results_2024.csv"
+OUT_DIR  <- Sys.getenv("NATL_OUT_DIR", "research/methods/national_only_lists")
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 HH_LEVELS <- c("1", "2-3", "4+")
@@ -145,7 +145,7 @@ pool <- natl[!natl$artifact_i & !natl$pile_i, , drop = FALSE]
 pool$pool <- "national"
 
 # the section-29 adapter needs the frame export beside the lists
-ffp_src <- Sys.getenv("NATL_FFP_SRC", "methods/v250_candidate_lists/frame_for_profiles.csv")
+ffp_src <- Sys.getenv("NATL_FFP_SRC", "research/methods/v250_candidate_lists/frame_for_profiles.csv")
 stopifnot(file.exists(ffp_src))
 file.copy(ffp_src, file.path(OUT_DIR, "frame_for_profiles.csv"), overwrite = TRUE)
 

@@ -37,7 +37,7 @@ run does not separate them.
 
 The constants and the admission, fill-walk and scoring functions are read by
 name from the shipped benchmark script
-(`methods/v250_benchmark_2024_utilrel_v2.R`). The frame block, the artifact
+(`research/methods/v250_benchmark_2024_utilrel_v2.R`). The frame block, the artifact
 tag and the national mining block are copies of the benchmark's; they match
 it as of 2026-10-02, and the two anchors below are the check. The state walk
 runs over the full visible pool, as the benchmark's does (no ranked window).
@@ -77,7 +77,7 @@ Nothing is split or subsampled beyond the shipped recipe.
   list". Status settled.
 - Ledger row 51 (finding 26): "Raising the support floor above 30 helps a
   bigger search" is retired. The pooled-seed arms keep n >= 30.
-- CPI test (2026-09-21, `methods/cpi_inflate_test/out/readout_lists.csv`),
+- CPI test (2026-09-21, `research/methods/cpi_inflate_test/out/readout_lists.csv`),
   this window, national-only lists: changing only the seed moved the mean
   state precision by +0.007 to +0.011, with harmed / helped counts of 7/9,
   7/11, 1/6 and 5/7.
@@ -146,9 +146,9 @@ tagged rules and fill gaps per pool; the anchor block cannot fail a mine.
 
 ## Outputs
 
-`methods/v270_seed_replicates/`: `pools/` (gitignored `.rds`),
+`research/methods/v270_seed_replicates/`: `pools/` (gitignored `.rds`),
 `states_*.csv`, `rules_*.rds`, `pooled_*.csv`, `readout.md`,
-`readout_*.csv`, `logs/`. Nothing is written to `state_delivery_lists/`.
+`readout_*.csv`, `logs/`. Nothing is written to `archive/state_delivery_lists/`.
 
 ## Night 2 (2026-10-03): the decomposition
 
@@ -215,11 +215,11 @@ order tonight: the decomposition frames, then CPI-off, then nominal, about
 ## Night 3 (2026-10-04): the FY2017-19 -> FY2022 window
 
 Same study scripts with `SR_WINDOW=fy2022` (`common.R` sets the years and
-expected counts as `runners/run_v270_cpi_bench.R` set them for the
+expected counts as `shared/runners/run_v270_cpi_bench.R` set them for the
 FY2017-19 benchmark script, whose recipe is otherwise identical to the one
 read by name: same vocabulary, national mining block, admission, artifact
 tag, fill walk and scoring, checked by diff and by a fresh review).
-Outputs in `methods/v270_seed_replicates/fy2022/`; chain `run_fy2022.sh`;
+Outputs in `research/methods/v270_seed_replicates/fy2022/`; chain `run_fy2022.sh`;
 readout `readout_window.R`.
 
 - **Question:** on the three-year-ahead window, what does the CPI step

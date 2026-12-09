@@ -1,12 +1,12 @@
 # Step 3 of plan.md (2026-10-31): feature swaps between f1027 and f1030.
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/feature_swaps.R
+#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/feature_swaps.R
 # "restore": f1030 with one feature (or group) put back to its f1027 values.
 # "remove":  f1027 with one feature (or group) taken from f1030.
 # Rows are matched on fiscal year x state x household number; the label stays
 # the base frame's unless the swap is "label". Probe: FY2022-23 -> FY2024 and
 # three xgboost seeds (117-119), averaged.
 source("research/methods/munging_drop_diagnosis/probe_lib.R")
-OUT <- "methods/munging_drop_diagnosis"
+OUT <- "research/methods/munging_drop_diagnosis"
 A <- probe_frame(FRAMES[["f1027"]]); B <- probe_frame(FRAMES[["f1030"]])
 A <- A[A$fiscal_year %in% 2022:2024, ]; B <- B[B$fiscal_year %in% 2022:2024, ]
 stopifnot(all(B$key %in% A$key)); stamp("f1027 rows not in f1030: %d", sum(!A$key %in% B$key))

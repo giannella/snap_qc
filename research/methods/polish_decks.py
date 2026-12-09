@@ -9,14 +9,14 @@
 #   - uniform footer tag, sparing bold (section names on the agenda)
 # Additions happen BEFORE deletions (part-name collision rule).
 #
-#   python methods/polish_decks.py
+#   python research/methods/polish_decks.py
 import copy
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 from pptx.enum.text import PP_ALIGN
 
-REV_A = "slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
-REV_B = "slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
+REV_A = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
+REV_B = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
 
 
 def find_slide(p, substr, required=True):

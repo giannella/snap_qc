@@ -1,7 +1,7 @@
 # Draft finding: CPI adjustment of the dollar fields (2026-09-24)
 
-DRAFT for project-lead review before it enters `methods/modeling_findings.md`
-(next free section) and `methods/modeling_findings_detailed.md`, with a ledger
+DRAFT for project-lead review before it enters `research/methods/modeling_findings.md`
+(next free section) and `research/methods/modeling_findings_detailed.md`, with a ledger
 row. The test was a technical exploration requested 2026-09-20: no bars were
 set and none are applied here. The CPI step ships in v2.7 as a
 data-processing change, on the judgment that dollar fields in one year's
@@ -19,7 +19,7 @@ rules with few training cases nearly stop firing in the test year.
 
 ## What was tested
 
-- **Code.** `cpi_inflate()` in `features.R` at commit ccdd682 (Ben,
+- **Code.** `cpi_inflate()` in `shared/features.R` at commit ccdd682 (Ben,
   2026-09-08), merged into `staging/cpi-inflate`. It multiplies `rawearn`,
   `rawunearn`, `rawmedded`, `rawdepded`, `rawcsded` and `rawrent` by
   CPI(target year) / CPI(calendar year of the review month), floors the
@@ -105,7 +105,7 @@ seed, with the seed-only movement beside them.
 
 - One national mine per arm, no state pools, so the list-level numbers are
   national-only lists, not the blended deliverable. The v2.7 measurement
-  (`methods/v270_cpi_benchmark/`, FY2024 window 2026-09-24 night, FY2019
+  (`research/methods/v270_cpi_benchmark/`, FY2024 window 2026-09-24 night, FY2019
   window) repeats the contrast with the full blended recipe on the shipped
   v2.7 frame, and is the number that belongs in the evolution record beside
   the v2.5.0 and v2.6.0 benchmarks.
@@ -133,10 +133,10 @@ gate checks this on every row.
 
 ## Artifacts
 
-- Scripts and design note: `methods/cpi_inflate_test/` (`design_note.md`,
+- Scripts and design note: `research/methods/cpi_inflate_test/` (`design_note.md`,
   `build_frames.R`, `frame_diff.R`, `cpi_inflate_oneyear_ahead_v2.R`,
   `readout.R`, the three `run_*.sh`).
-- Readouts: `methods/cpi_inflate_test/out/` (`readout.log`,
+- Readouts: `research/methods/cpi_inflate_test/out/` (`readout.log`,
   `readout_contrasts.csv`, `readout_family*.csv`, `readout_feature.csv`,
   `readout_lists*.csv`, `readout_sweep.csv`, per-arm `support_*`, `sweep_*`,
   `lists_*` and `run_*.log`; the frames and pools are gitignored `.rds`).
@@ -145,4 +145,4 @@ gate checks this on every row.
 
 ## Proposed ledger row
 
-| CPI-inflate the training years' dollar fields to the target year's prices (features.R `cpi_inflate`) | reach drift of affected rules down 14-26% in three windows at two seeds; one-year-ahead precision within seed noise; three years ahead, gains of one sign about twice seed movement; more n 30-99 rules go near-silent | SHIPPED IN v2.7 as data processing (project-lead judgment, 2026-09-24); the blended-recipe measurement on the v2.7 frame is pending (methods/v270_cpi_benchmark) | national-only mines, 3 windows x 2 seeds, 49 states walked; exploratory, no bars | this draft; methods/cpi_inflate_test/ |
+| CPI-inflate the training years' dollar fields to the target year's prices (features.R `cpi_inflate`) | reach drift of affected rules down 14-26% in three windows at two seeds; one-year-ahead precision within seed noise; three years ahead, gains of one sign about twice seed movement; more n 30-99 rules go near-silent | SHIPPED IN v2.7 as data processing (project-lead judgment, 2026-09-24); the blended-recipe measurement on the v2.7 frame is pending (research/methods/v270_cpi_benchmark) | national-only mines, 3 windows x 2 seeds, 49 states walked; exploratory, no bars | this draft; research/methods/cpi_inflate_test/ |

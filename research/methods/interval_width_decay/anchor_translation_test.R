@@ -11,8 +11,8 @@
 # tonight's variant, not a shipping decision.
 suppressMessages(library(dplyr))
 
-POOL <- "methods/v250_benchmark_2024/cache/bench_national_117.rds"
-OUT_DIR <- "methods/interval_width_decay"
+POOL <- "research/methods/v250_benchmark_2024/cache/bench_national_117.rds"
+OUT_DIR <- "research/methods/interval_width_decay"
 COND_PAT <- "([A-Za-z_][A-Za-z0-9_]*)\\s*(>=|<=|>|<)\\s*(-?[0-9.]+)"
 parse_conds <- function(txt) {
   parts <- regmatches(txt, gregexpr(COND_PAT, txt, perl = TRUE))[[1]]

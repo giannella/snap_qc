@@ -1,6 +1,6 @@
 # The vote-score table the workbooks ship (2026-10-29; design note
 # "Confirmation result and decision", deployment plan agreed 2026-10-28).
-#   SR_WINDOW=fy2022 Rscript methods/vote_scoring/deploy_table.R
+#   SR_WINDOW=fy2022 Rscript research/methods/vote_scoring/deploy_table.R
 # The workbook applies a curve to rules about three years old (FY2022-24 rules
 # on FY2027 cases), so the curve is fitted at that age: rules mined on
 # FY2017-19 (seeds 117-119, stacked), votes counted on FY2022, and checked on
@@ -9,7 +9,7 @@
 # level from the state's FNS-published payment error rate.
 # Rules using count_divisible_by_100 are dropped before grouping: the workbook
 # cannot compute that field, so the shipped vote never uses it either.
-# Writes methods/vote_scoring/deploy/: vote_table.csv, size_coefs.csv,
+# Writes research/methods/vote_scoring/deploy/: vote_table.csv, size_coefs.csv,
 # check_fy2023_bins.csv, check_fy2023_gain.csv.
 # Votes are capped at 7 in the error-size model (Eric, 2026-11-07/09), to match the rate table's "7 or more"
 # display: the uncapped slope extrapolated past the data (in MI, a 3-vote case outranked a 23-vote case on size
@@ -18,15 +18,15 @@
 stopifnot(Sys.getenv("SR_WINDOW") == "fy2022")
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
-OUT <- "methods/vote_scoring/deploy"
+OUT <- "research/methods/vote_scoring/deploy"
 if (SMOKE) OUT <- file.path(OUT, "smoke")
 dir.create(OUT, showWarnings = FALSE)
 # SR_FRAME (2026-10-29): final = the v2.7 frame 1dbe8733 (the table first shipped);
 # f1027 = the staging frame eb989fda, with all three seeds mined fresh on it
 FR <- Sys.getenv("SR_FRAME", "final"); stopifnot(FR %in% names(FRAMES))
-POOLS <- if (FR == "final") c(`117` = "methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
-           `118` = "methods/v270_seed_replicates/fy2022/pools/admitted_final_seed118.rds",
-           `119` = "methods/v270_seed_replicates/fy2022/pools/admitted_final_seed119.rds") else
+POOLS <- if (FR == "final") c(`117` = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",
+           `118` = "research/methods/v270_seed_replicates/fy2022/pools/admitted_final_seed118.rds",
+           `119` = "research/methods/v270_seed_replicates/fy2022/pools/admitted_final_seed119.rds") else
   setNames(vapply(117:119, function(sd) pool_file(FR, sd), ""), 117:119)   # POOL_DIR (smoke-aware)
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]
 set.seed(20261031L)

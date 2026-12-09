@@ -46,7 +46,7 @@ if (PHASE == "votes") {
     say("test 2 scorer: FY2019 votes from FY2017-18 rules; size coefs %s", paste(sprintf("%s %.4f", names(coef(s$size)), coef(s$size)), collapse = ", ")) }
   if (WINDOW == "fy2022") {
     V <- lapply(setNames(nm = 117:119), votes_from); s <- scorer_of(V, 150L)
-    shipped <- read.csv("methods/vote_scoring/deploy/vote_table.csv")
+    shipped <- read.csv("research/methods/vote_scoring/deploy/vote_table.csv")
     rel <- unlist(lapply(HH_LEVELS, function(l) s$curve[[l]]$rate / s$national))
     stopifnot(length(rel) == nrow(shipped), isTRUE(all.equal(unname(rel), shipped$rel_rate, tolerance = 1e-9)))
     saveRDS(s, file.path(OUT, "scorer_W3.rds")); saveRDS(cbind(rows, vote = V[["117"]]), file.path(OUT, "votes_W2.rds"))

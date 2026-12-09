@@ -1,9 +1,9 @@
-# Included rules as voting rules, step 2 of the year-to-year setting (2026-11-12): methods/stability_fy2324/
+# Included rules as voting rules, step 2 of the year-to-year setting (2026-11-12): research/methods/stability_fy2324/
 # votes_stab.R, copied, that also keeps each case's vote count (the 300 national vote rules), vote score and kept
-# flag. Its by-state output must equal methods/stability_fy2324/votes_by_state.csv, and its FY2024 pass first
+# flag. Its by-state output must equal research/methods/stability_fy2324/votes_by_state.csv, and its FY2024 pass first
 # reproduces the map's vote file.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/votes_cases_y2y.R
-# Writes methods/included_rules_vote/votes_cases_y2y.rds. The header of votes_stab.R follows.
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/votes_cases_y2y.R
+# Writes research/methods/included_rules_vote/votes_cases_y2y.rds. The header of votes_stab.R follows.
 # Year-to-year stability check, the votes (2026-11-11). Eric: "We're just trying to see if there's consistency in
 # what works for states over time." See run_stability.cmd beside this file.
 # The workbook vote score (WB), built as wb_ref_f1109.R builds test 3's, from rules mined on FY2017-19 + FY2022:
@@ -15,8 +15,8 @@
 # over kept cases.
 # Check first: the cached FY2024 test-3 scores (wb_ed_W3.rds) run through this file's keep rule and selection must
 # reproduce WB_f1109_by_state_5_10pct.csv cell for cell, so the code path is the one the map's vote figures used.
-#   [SMOKE=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/stability_fy2324/votes_stab.R
-# Writes methods/stability_fy2324[/smoke]/votes_by_state.csv.
+#   [SMOKE=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/stability_fy2324/votes_stab.R
+# Writes research/methods/stability_fy2324[/smoke]/votes_by_state.csv.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "stab23")
 source("research/methods/v270_seed_replicates/common.R")
@@ -84,5 +84,5 @@ res <- do.call(rbind, out)
 old <- read.csv(file.path(OUT_DIR, "votes_by_state.csv")); stopifnot(nrow(old) == nrow(res))
 for (k in names(old)) if (!isTRUE(all.equal(as.character(old[[k]]), as.character(res[[k]])) || all.equal(old[[k]], res[[k]])))
   stop("does not reproduce votes_by_state.csv: ", k)
-stamp("reproduces methods/stability_fy2324/votes_by_state.csv in all %d rows", nrow(res))
-fo <- "methods/included_rules_vote/votes_cases_y2y.rds"; saveRDS(do.call(rbind, CASES), fo); stamp("wrote %s", fo)
+stamp("reproduces research/methods/stability_fy2324/votes_by_state.csv in all %d rows", nrow(res))
+fo <- "research/methods/included_rules_vote/votes_cases_y2y.rds"; saveRDS(do.call(rbind, CASES), fo); stamp("wrote %s", fo)

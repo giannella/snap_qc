@@ -2,11 +2,11 @@
 # Reads era_validation_results.csv (long format) and writes one figure per
 # comparison plus a trade-off scatter. Style follows the repo's dot-plot
 # convention: one dot per state, medians as heavy marks, Okabe-Ito accents.
-# Output: methods/state_similarity_v2/era_validation_train1718_test19/*.png
+# Output: research/methods/state_similarity_v2/era_validation_train1718_test19/*.png
 
 suppressMessages({library(dplyr); library(ggplot2)})
 
-ERA_DIR <- "methods/state_similarity_v2/era_validation_train1718_test19"
+ERA_DIR <- "research/methods/state_similarity_v2/era_validation_train1718_test19"
 d <- read.csv(file.path(ERA_DIR, "era_validation_results.csv"),
               stringsAsFactors = FALSE)
 d$budget_lbl <- sprintf("%.0f%% review budget", 100 * d$budget)

@@ -2,7 +2,7 @@
 
 STATUS: written 2026-08-04 and deliberately NOT run. Staged for the next
 delivery-list build rather than applied to the shipped lists mid-cycle. Running it
-rewrites all 98 files in state_delivery_lists/ and the 98 untracked bench lists, and
+rewrites all 98 files in archive/state_delivery_lists/ and the 98 untracked bench lists, and
 adding columns to the shipped lists is a MINOR version bump per VERSIONING.md.
 See the open roadmap in RESUME.md.
 
@@ -52,8 +52,8 @@ sys.path.insert(0, REPO_ROOT)
 import research.methods.rule_error_profiles as R  # noqa: E402
 
 ROOT = R.ROOT
-TARGETS = [os.path.join(REPO_ROOT, "state_delivery_lists", "*.csv"),
-           os.path.join(ROOT, "methods", "anyerror_blended_holdout_2024",
+TARGETS = [os.path.join(REPO_ROOT, "archive", "state_delivery_lists", "*.csv"),
+           os.path.join(ROOT, "research", "methods", "anyerror_blended_holdout_2024",
                         "bench_list_*.csv")]
 NEW_COLS = ["element_groups_to_75", "nature_groups_to_75",
             "agency_caused_percent", "at_certification_percent",

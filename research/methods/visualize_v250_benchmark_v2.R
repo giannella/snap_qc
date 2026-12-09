@@ -1,19 +1,19 @@
 # Charts from the v2.5.0 recipe benchmark (train FY2022-23, walk each
-# state's FY2024; methods/v250_benchmark_2024_v2.R; findings section 39).
+# state's FY2024; research/methods/v250_benchmark_2024_v2.R; findings section 39).
 # The per-state dotplot is the successor to the deck's
 # deploy_national_dotplot_* figures (which drew the 12-state deployment
 # menu); these draw all 49 states from the release benchmark, and the
 # lists here are the blended recipe (state + national pools on one scale).
 #
-# Charts (into methods/v250_benchmark_2024/):
+# Charts (into research/methods/v250_benchmark_2024/):
 #   v250_state_dotplot_budget05/10.png  precision per state, 95% interval,
 #                                       open circle = state 2024 base rate
 #
-# Reads methods/v250_benchmark_2024/v250_benchmark_2024.json
+# Reads research/methods/v250_benchmark_2024/v250_benchmark_2024.json
 
 suppressMessages({library(dplyr); library(ggplot2)})
 source("shared/rule_mining_helpers.R")
-out <- "methods/v250_benchmark_2024"
+out <- "research/methods/v250_benchmark_2024"
 
 d <- jsonlite::fromJSON(file.path(out, "v250_benchmark_2024.json"))$records
 

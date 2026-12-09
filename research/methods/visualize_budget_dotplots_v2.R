@@ -1,5 +1,5 @@
 # Dot-plot views of the SAME-ERA budgeted transfer benchmark (2022-24 both
-# sides; methods/budgeted_transfer_menu_v2.R). In this benchmark the full
+# sides; research/methods/budgeted_transfer_menu_v2.R). In this benchmark the full
 # national pool's training rows include the scored cases, so the honest
 # baseline is the leave-one-state-out (LOO) pool and honest-pool charts
 # exclude national_asis. (The time-shifted 2024-test charts, where including
@@ -11,11 +11,11 @@
 #   budget_slopes.png                  5% -> 10% movement, precision + $ panels
 #   budget_move_diagnostic.csv         what changes between budgets, per state
 #
-# Reads methods/state_similarity_v2/transfer_benchmark/budgeted_menu_results.csv.
+# Reads research/methods/state_similarity_v2/transfer_benchmark/budgeted_menu_results.csv.
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
 source("shared/rule_mining_helpers.R")
-out <- "methods/state_similarity_v2/transfer_benchmark"
+out <- "research/methods/state_similarity_v2/transfer_benchmark"
 
 bud <- read.csv(file.path(out, "budgeted_menu_results.csv"), stringsAsFactors = FALSE)
 base <- read.csv(file.path(out, "transfer_benchmark_results.csv"), stringsAsFactors = FALSE) %>%

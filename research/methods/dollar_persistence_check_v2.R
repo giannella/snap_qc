@@ -5,7 +5,7 @@
 # at modest support - at least as strong as precision's persistence.
 # Uses the cached any-error benchmark pools (train 2022-23), scored per state
 # on 2024. No mining.
-# Output: methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+# Output: research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #         dollar_persistence.csv + printed summary.
 
 suppressMessages(library(dplyr))
@@ -21,7 +21,7 @@ TRAIN_YEARS <- c("2022", "2023")
 TEST_YEAR   <- "2024"
 MIN_TEST_FLAGS <- 10   # a test estimate needs some support to be comparable
 
-out_dir  <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir  <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 CACHEOLD <- file.path(out_dir, "pool_cache")
 
 features <- c(

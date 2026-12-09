@@ -2,7 +2,7 @@
 # merged 2026-10-30) against the frame eb989fda (f1027).
 #   a = archive_data/reg_model_data_f1027_eb989fda.rds (eb989fda; was additional_data/ until 2026-10-30)
 #   b = reg_model_data.rds (rebuilt 2026-10-30 by the munging script; now also additional_data/)
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/v270_seed_replicates/frame_check_f1030.R
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/v270_seed_replicates/frame_check_f1030.R
 suppressMessages(library(dplyr))
 setwd("C:/Users/ericg/snap_qc_v27")
 source("shared/rule_mining_helpers.R")

@@ -2,14 +2,14 @@
 # Clean cases between the limits get an income cut (earned or unearned) large enough that the recreated benefit
 # is the maximum allotment. Step 7 (tracked recreate_elements) then finds its stop point, and the tracked
 # impute_at_bound("max") redraws it using the real donors in corrected.rds. Compares stop point and draw with the
-# injected truth under two truth mechanisms. Writes ONLY to methods/munging_review_2026-10-30/scratch/.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/munging_review_2026-10-30/synthetic_bound.R [n]
+# injected truth under two truth mechanisms. Writes ONLY to research/methods/munging_review_2026-10-30/scratch/.
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/munging_review_2026-10-30/synthetic_bound.R [n]
 args <- commandArgs(TRUE)
 n_per <- if (length(args)) as.integer(args[1]) else 800
 setwd("C:/Users/ericg/snap_qc_v27")
-out <- "methods/munging_review_2026-10-30/scratch/"
+out <- "research/methods/munging_review_2026-10-30/scratch/"
 load(paste0(out, "pre7_env.RData"))          # functions and constants up to Step 7 (built by synthetic_multielement.R)
-src <- readLines("1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R")
+src <- readLines("shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R")
 a <- grep("^impute_seed", src); b <- grep("^mydata\\$imputed_at_bound <- NA_character_", src) - 2
 eval(parse(text = src[a:b]))                 # closing_move, impute_at_bound, impute_past_shelter_cap (definitions only)
 suppressMessages(library(dplyr))

@@ -1,7 +1,7 @@
-# ERA-2 REPLICATION, VARIANT ARM (methods/v250_benchmark_2024_utilrel/era2_design_note.md).
+# ERA-2 REPLICATION, VARIANT ARM (research/methods/v250_benchmark_2024_utilrel/era2_design_note.md).
 # UTILITIES-SUA-TIER VOCABULARY VARIANT of the v2.5.0 one-year-ahead
-# benchmark (copy of methods/v250_benchmark_2024_v2.R, 2026-08-21; design
-# note: methods/v250_benchmark_2024_utilrel/design_note.md — the folder
+# benchmark (copy of research/methods/v250_benchmark_2024_v2.R, 2026-08-21; design
+# note: research/methods/v250_benchmark_2024_utilrel/design_note.md — the folder
 # name keeps its original 'utilrel' slug for continuity with the review
 # history; the mined variable is utilities_sua). Exactly one component
 # varies: `utilities` is replaced by `utilities_sua`, a 3-level tier
@@ -10,14 +10,14 @@
 # resets. Everything else is the benchmark verbatim: fresh national + 49
 # state any-error mines on FY2022-23, seed 117, joint BH + n >= 30, 99%
 # LCB, shipped blend/fill/walk, FY2024 cap-walk scoring. Outputs land in
-# methods/v250_benchmark_2024_utilrel/ (own cache; the baseline caches and
+# research/methods/v250_benchmark_2024_utilrel/ (own cache; the baseline caches and
 # its committed CSV are untouched and are the comparison arm). The v2.4.0
 # paired-delta section is inherited but is NOT the readout for this study
 # (it spans many components); the readout is variant-vs-baseline-benchmark,
 # computed by the follow-up comparison script per the design note.
 #
 # ARTIFACT CHECK + ILLINOIS HOLD: identical to the staged builder
-# (methods/v250_build_staged_lists_v2.R header): mm_share audit columns on
+# (research/methods/v250_build_staged_lists_v2.R header): mm_share audit columns on
 # every rule, tagging at >= 0.25 concentration, DISPLACEMENT HALT at
 # > 2% of a pool / > 1 in national top 40 / any in top 10, tagged rules
 # dropped before the fill. REMOVAL INVARIANCE: any state whose blend
@@ -51,7 +51,7 @@
 #   rebuilt frame (strict == variant: 492), asserted < 1000 at runtime.
 #
 # SMOKE=1: 4 states, tiny ensembles, own output dir.
-# Expects `reg_model_data`. Outputs -> methods/v250_benchmark_2024_utilrel/.
+# Expects `reg_model_data`. Outputs -> research/methods/v250_benchmark_2024_utilrel/.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -67,7 +67,7 @@ FDR_ALPHA   <- 0.10
 MIN_N       <- 30
 TRAIN_YEARS <- c("2017", "2018")
 TEST_YEAR   <- "2019"
-# another window (runners/run_v270_cpi_bench.R): BENCH_TRAIN_YEARS="2017,2018,2019",
+# another window (shared/runners/run_v270_cpi_bench.R): BENCH_TRAIN_YEARS="2017,2018,2019",
 # BENCH_TEST_YEAR="2022", BENCH_EXPECT="train rows,train errors,test rows,test errors"
 if (nzchar(Sys.getenv("BENCH_TRAIN_YEARS"))) {
   TRAIN_YEARS <- strsplit(Sys.getenv("BENCH_TRAIN_YEARS"), ",")[[1]]
@@ -105,7 +105,7 @@ MM_TAG_SHARE <- 0.25; MM_POOL_MAX <- 0.02
 MM_TOP40_MAX <- 1L;   MM_TOP10_MAX <- 0L
 HOLD_STATE_POOLS <- character(0)  # Illinois hold LIFTED 2026-08-13 (the IL standard-deduction offset fix landed and is verified by the recon diagnostics)
 
-OUT_DIR <- Sys.getenv("BENCH_OUT_DIR", "methods/v250_benchmark_2024_utilrel/era2_variant")   # override per arm (v2.7 CPI measurement)
+OUT_DIR <- Sys.getenv("BENCH_OUT_DIR", "research/methods/v250_benchmark_2024_utilrel/era2_variant")   # override per arm (v2.7 CPI measurement)
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 if (SMOKE) {
   XGB$nrounds <- 40; RF$num_trees <- 40
@@ -134,16 +134,16 @@ adf0 <- reg_model_data %>% filter(fiscal_year %in% c(TRAIN_YEARS, TEST_YEAR))
 # The $200 tolerance captures within-state high-SUA VARIANTS (household
 # size schedules, e.g. Virginia 375/476; regional schedules, e.g. New York
 # 877/988/1062) that a strict at-mode cut would mis-tier; the band census
-# (methods/vocab_hygiene_census/utilities_high_band_census.csv) shows the
+# (research/methods/vocab_hygiene_census/utilities_high_band_census.csv) shows the
 # band is empty in most states (median 0.8% of positive cases) and carries
 # 10-47% exactly in the multi-schedule states.
 # The tier travels with SUA level resets like the ratio does, admits only
 # two possible cuts (>= 1: any allowance; >= 2: at/above the dominant
 # SUA), so interval fishing on it is impossible by construction and the
 # width floor needs no extension to cover it. Anchor evidence:
-# methods/vocab_hygiene_census/utilities_anchor_census.csv (mode
+# research/methods/vocab_hygiene_census/utilities_anchor_census.csv (mode
 # year-over-year log-ratio sd 0.077 vs 0.391 for the max) and
-# methods/interval_width_decay/anchor_translation_summary_2024.csv
+# research/methods/interval_width_decay/anchor_translation_summary_2024.csv
 # (mode-re-anchored reach-collapse 1.35% vs 3.05% max, 4.18% raw).
 # 147/147 state-year cells have positive utilities so the mode exists
 # everywhere; utilities values are integral (round is a no-op) and no

@@ -16,7 +16,7 @@ if (WINDOW == "fy2022") stopifnot(identical(TRAIN_YEARS, c("2017", "2018", "2019
   stopifnot(identical(TRAIN_YEARS, c("2022", "2023")), identical(TEST_YEAR, "2024"))
 
 FRAME_ID <- "f1016"   # the current staging-v2.7 frame (Ben's 10-16 lookup and reconstruction fixes)
-OUT_DIR <- paste0(if (SMOKE) "methods/bbce_limit_features/smoke" else "methods/bbce_limit_features",
+OUT_DIR <- paste0(if (SMOKE) "research/methods/bbce_limit_features/smoke" else "research/methods/bbce_limit_features",
                   if (WINDOW == "fy2024") "/fy2024" else "")
 POOL_DIR <- file.path(OUT_DIR, "pools")
 dir.create(POOL_DIR, showWarnings = FALSE, recursive = TRUE)
@@ -51,7 +51,7 @@ pool_file_arm <- function(arm, kind = c("admitted", "raw"))
 # write to a temporary file, then rename: a cut-off mid-write cannot leave a
 # truncated file that a relaunch would take for a finished one
 save_atomic <- function(obj, fn) { tmp <- paste0(fn, ".tmp"); saveRDS(obj, tmp); stopifnot(file.rename(tmp, fn)) }
-PILE_TAG_SHARE <- 0.25   # the shipped pile gate (methods/build_national_only_lists_v2.R)
+PILE_TAG_SHARE <- 0.25   # the shipped pile gate (research/methods/build_national_only_lists_v2.R)
 
 # The three features, from review-year (unadjusted) amounts. The frame's
 # rawearn / rawunearn are CPI-adjusted to FY2026; the *_nominal copies are the

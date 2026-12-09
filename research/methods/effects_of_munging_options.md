@@ -2,11 +2,11 @@
 
 Measured effects of the 2026-07-07 rebuild of `reg_model_data` on the v2
 inclusion-rule pipeline. Companion to the frame-provenance notes in CLAUDE.md
-and the findings in `methods/modeling_findings.md`.
+and the findings in `research/methods/modeling_findings.md`.
 
 ## What changed in the munging script
 
-`1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R`:
+`shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R`:
 
 1. **Multi-element error cases are kept.** The old frame excluded every
    case whose review found more than one error element (`ELEMENT2` non-missing)
@@ -31,12 +31,12 @@ and the findings in `methods/modeling_findings.md`.
   7.7% (HH 1), 14.8% (HH 2-3), 20.4% (HH 4+).
 - Visible errors for 2022-24 roughly doubled in the states we had been
   studying (WA, LA, VA) — the drop had been absorbing most of their
-  multi-element errors. Full per-state accounting: `methods/state_error_accounting/`.
+  multi-element errors. Full per-state accounting: `research/methods/state_error_accounting/`.
 
 ## Effects on the mined rules (old frame vs rebuilt frame, LCB_Z = 2.326, floor 0.20)
 
-Diff produced by `methods/compare_rule_sets_v2.R` →
-`inclusion_rules_by_hh_size_v2/rule_diff_old_vs_new.csv`.
+Diff produced by `research/methods/compare_rule_sets_v2.R` →
+`research/inclusion_rules_by_hh_size_v2/rule_diff_old_vs_new.csv`.
 
 ### Inventory: ~3x
 

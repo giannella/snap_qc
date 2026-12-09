@@ -65,7 +65,7 @@ THRESHOLD_GRID    <- seq(0.05, 0.95, by = 0.05)
 MIN_TRAIN_FLAGGED <- 10
 PRUNE_MIN_PRECISION <- min(THRESHOLD_GRID)
 
-out_dir <- "methods/parameter_tuning_v2"
+out_dir <- "research/methods/parameter_tuning_v2"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## ── 1. Data (any_error frame) ─────────────────────────────────────────────────

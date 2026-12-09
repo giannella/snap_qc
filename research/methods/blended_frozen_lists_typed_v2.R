@@ -39,7 +39,7 @@ SIGNIF_DIGITS <- 3
 LCB_Z <- 2.326
 MIN_TRAIN_FLAGGED <- 30
 
-out_dir   <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir   <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 CACHE_DIR <- file.path(out_dir, "pool_cache_5frames")
 dir.create(CACHE_DIR, showWarnings = FALSE, recursive = TRUE)
 

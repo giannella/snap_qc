@@ -1,18 +1,18 @@
 # Runner: national-only lists for the FLIP STATES (decided 2026-08-14):
 # cells where the strict national-vs-blended verdict REVERSED between
-# the July 18-state study (methods/state_similarity_v2/) and the current
-# three-arm evaluation (methods/threearm_2024/), and the current verdict
+# the July 18-state study (research/methods/state_similarity_v2/) and the current
+# three-arm evaluation (research/methods/threearm_2024/), and the current verdict
 # is blended - so no national list shipped under the benchmark rule.
 # The verdict is not stable for these states, so both list types ship.
 # Flip cells whose current verdict is national already have their lists.
-# Same chain as runners/run_national_only_build.R with SELECT_OVERRIDE.
+# Same chain as shared/runners/run_national_only_build.R with SELECT_OVERRIDE.
 # Usage:
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_national_flip_build.R > national_flip_build.log 2>&1
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_national_flip_build.R > national_flip_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
 
 ## ---- flip cells, computed from the two committed evaluations ----------------
-src <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+src <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 old <- inner_join(
   read.csv(file.path(src, "frozen_list_results.csv")) %>%
     select(state = target, budget, natl_old = precision_deployed),
@@ -20,7 +20,7 @@ old <- inner_join(
     filter(variant == "lcb99") %>%
     select(state = target, budget, blend_old = precision),
   by = c("state", "budget"))
-new <- read.csv("methods/threearm_2024/threearm_results_2024.csv") %>%
+new <- read.csv("research/methods/threearm_2024/threearm_results_2024.csv") %>%
   filter(arm %in% c("national", "blended")) %>%
   select(state, arm, budget, precision) %>%
   tidyr::pivot_wider(names_from = arm, values_from = precision,
@@ -32,8 +32,8 @@ flips <- old %>% inner_join(new, by = c("state", "budget")) %>%
          v_new = verdict(p_national, p_blended)) %>%
   filter((v_old == "national" & v_new == "blended") |
          (v_old == "blended" & v_new == "national"))
-dir.create("methods/national_only_lists", showWarnings = FALSE)
-write.csv(flips, "methods/national_only_lists/selection_flips_2024.csv",
+dir.create("research/methods/national_only_lists", showWarnings = FALSE)
+write.csv(flips, "research/methods/national_only_lists/selection_flips_2024.csv",
           row.names = FALSE)
 SELECT_OVERRIDE <- flips %>% filter(v_new == "blended") %>%
   select(state, budget)
@@ -44,14 +44,14 @@ cat(sprintf("flip cells lacking a national list: %s\n",
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 source("research/methods/build_national_only_lists_v2.R")
 
-STAGE <- "methods/national_only_lists"
+STAGE <- "research/methods/national_only_lists"
 
 ## ---- step 2: characterization (python, stage-dir + glob overrides) ----------
 cat(sprintf("[%s] step 2: characterization sheet ...\n",
             format(Sys.time(), "%H:%M:%S")))
 Sys.setenv(V250_STAGE_DIR = normalizePath(STAGE),
            V250_LIST_GLOB = "national_delivery_*.csv")
-rc <- system2("python", c("methods/v250_characterize_lists.py"),
+rc <- system2("python", c("research/methods/v250_characterize_lists.py"),
               stdout = "", stderr = "")
 Sys.unsetenv(c("V250_STAGE_DIR", "V250_LIST_GLOB"))
 if (!identical(rc, 0L)) {
@@ -87,13 +87,13 @@ for (fn in lists) {
 cat(sprintf("[%s] step 3 done: %d lists joined\n",
             format(Sys.time(), "%H:%M:%S"), n_joined))
 
-## ---- step 4: ship ONLY the flip-cell lists into state_delivery_lists/ -------
+## ---- step 4: ship ONLY the flip-cell lists into archive/state_delivery_lists/ -------
 ship <- file.path(STAGE, sprintf("national_delivery_%s_2022_2024_budget%02.0f.csv",
                                  gsub(" ", "_", SELECT_OVERRIDE$state),
                                  100 * SELECT_OVERRIDE$budget))
 stopifnot(all(file.exists(ship)))
-file.copy(ship, "state_delivery_lists/", overwrite = TRUE)
-full_fn <- "state_delivery_lists/rule_characterization.csv"
+file.copy(ship, "archive/state_delivery_lists/", overwrite = TRUE)
+full_fn <- "archive/state_delivery_lists/rule_characterization.csv"
 full <- read.csv(full_fn, check.names = FALSE)
 new_prof <- prof[!paste(prof$hh, prof$rule) %in% paste(full$hh, full$rule), ,
                  drop = FALSE]

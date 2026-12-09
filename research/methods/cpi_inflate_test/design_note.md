@@ -5,7 +5,7 @@ the staging branch, both train/test windows). It ends in a measurement and a
 judgment call. No bars, no verdict language, no ledger row from this run.
 
 **The code under test.** Commit ccdd682 (ben/state-options), merged into
-`staging/cpi-inflate`. `cpi_inflate()` in `features.R` multiplies six raw
+`staging/cpi-inflate`. `cpi_inflate()` in `shared/features.R` multiplies six raw
 fields (`rawearn`, `rawunearn`, `rawmedded`, `rawdepded`, `rawcsded`,
 `rawrent`) by CPI(target year) / CPI(calendar year of the review month),
 floors the result, and leaves `rawmedded` alone where it equals the state's
@@ -45,7 +45,7 @@ error flags and error dollars between arms and lists every changed column.
 
 Held fixed: rows, error definition, the shipped 19-feature vocabulary
 (with `utilities_sua`, the encoding in the delivery lists since 2026-08-23,
-as in `methods/v250_build_staged_lists_utilsua_v2.R`; both arms share it, so
+as in `research/methods/v250_build_staged_lists_utilsua_v2.R`; both arms share it, so
 this run says nothing about the utilities encoding), engines and
 hyperparameters, seed 117, joint BH FDR 10% +
 n >= 30 admission, 99% Wilson LCB ordering, the artifact tag (tagged rules

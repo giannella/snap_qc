@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # v2.7 seed-replicate study: the whole chain. See design_note.md.
-#   bash methods/v270_seed_replicates/run_seed_replicates.sh          (full: about 5.5 h)
-#   SMOKE=1 bash methods/v270_seed_replicates/run_seed_replicates.sh  (40-round ensembles, 4 states)
+#   bash research/methods/v270_seed_replicates/run_seed_replicates.sh          (full: about 5.5 h)
+#   SMOKE=1 bash research/methods/v270_seed_replicates/run_seed_replicates.sh  (40-round ensembles, 4 states)
 # Two workers at a time, one per frame; each mines seed 117 (the anchor against
 # the benchmark's cached pool), 118 and 119, scoring each pool on FY2024 as it
 # lands. Then the pooled-seed arms, the pooled-pool state walks, and the readout.
@@ -11,7 +11,7 @@
 # window, HHMM, for testing).
 cd /c/Users/ericg/snap_qc || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
-D=methods/v270_seed_replicates
+D=research/methods/v270_seed_replicates
 OUT=$D; [ "$SMOKE" = "1" ] && OUT=$D/smoke
 mkdir -p "$OUT/logs" "$OUT/pools"
 LOG=$OUT/logs/chain.log

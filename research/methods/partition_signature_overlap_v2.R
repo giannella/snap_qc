@@ -16,8 +16,8 @@
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 
-MINES  <- "methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines"
-OUT    <- "methods/national_only_xfit"
+MINES  <- "research/methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines"
+OUT    <- "research/methods/national_only_xfit"
 LCB_Z  <- 2.326
 TOPN   <- c(100, 500, 1000)
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)

@@ -9,7 +9,7 @@
 # pool compositions are exercised.
 #
 # Uses the existing pool caches (no mining) and builds into a temp directory;
-# state_delivery_lists/ is never written. The committed lists are any-error
+# archive/state_delivery_lists/ is never written. The committed lists are any-error
 # vocabulary, so MINING_FRAMES is pinned to "any_error".
 # Expects `reg_model_data`. Run:
 #   Rscript -e "reg_model_data <- readRDS('additional_data/reg_model_data.rds'); source('research/methods/check_builder_freshshare_identity.R')"
@@ -36,8 +36,8 @@ for (S in STATES) for (mn in names(MODES)) {
     n_tot <- n_tot + 1L
     fn  <- sprintf("blended_delivery_%s_2022_2024_budget%s.csv", gsub(" ", "_", S), b)
     got <- readBin(file.path(TMP, fn), "raw", n = file.size(file.path(TMP, fn)))
-    ref <- readBin(file.path("state_delivery_lists", fn), "raw",
-                   n = file.size(file.path("state_delivery_lists", fn)))
+    ref <- readBin(file.path("archive/state_delivery_lists", fn), "raw",
+                   n = file.size(file.path("archive/state_delivery_lists", fn)))
     same <- identical(got, ref)
     if (same) n_pass <- n_pass + 1L
     cat(sprintf("  %-12s %-10s budget %s: %s\n", S, mn, b,

@@ -41,7 +41,7 @@ from rule_selection import (COND_PAT, DROP_VARS, STRIP_VAR, cond_mask,   # noqa:
 # characterization); the defaults are the September v2.5 inputs
 POOL_CSV = os.environ.get('SNAP_POOL_CSV') or os.path.join(PKG, '.build', 'national_pool_export.csv')
 CHAR_CSV = os.environ.get('SNAP_CHAR_CSV') or os.path.join(
-    REPO, 'methods', 'v250_candidate_lists_utilsua', 'rule_characterization_v250.csv')
+    REPO, 'research', 'methods', 'v250_candidate_lists_utilsua', 'rule_characterization_v250.csv')
 MIN_POOL_N = 30
 MIN_EXPECTED = 15
 NATURE_MIN = 5

@@ -5,8 +5,8 @@ library(rpart)
 library(rpart.plot)
 library(dplyr)
 
-source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_plots_simplified.R")
-source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_functions.R")
+source("5_regression_trees/helpers/regression_tree_plots_simplified.R")
+source("5_regression_trees/helpers/regression_tree_functions.R")
 
 income_and_clean_data <- reg_model_data %>%
   filter(year %in% c("2022","2023","2024")) %>%
@@ -158,8 +158,8 @@ for (error_type in error_types) {
   tree_results[[error_type]] <- results
   
   # Plot tree
-  plot_path <- paste0("income_error_trees/", error_type, "_2022_2024_any_timeper_small.png")
-  dir.create("income_error_trees", showWarnings = FALSE, recursive = TRUE)
+  plot_path <- paste0("5_regression_trees/output/income_error_trees/", error_type, "_2022_2024_any_timeper_small.png")
+  dir.create("5_regression_trees/output/income_error_trees", showWarnings = FALSE, recursive = TRUE)
   
   plot_pooled_tree(
     tree_model = tree_model,
@@ -182,6 +182,6 @@ combined_results %>%
   distinct() %>%
   print()
 
-write.csv(combined_results, "income_error_trees/tree_split_results.csv", row.names = FALSE)
+write.csv(combined_results, "5_regression_trees/output/income_error_trees/tree_split_results.csv", row.names = FALSE)
 
 

@@ -11,12 +11,12 @@
 #       10%, twice: on all cases, and on the cases that are not income-pile
 #       cases (pile rows removed from the test caseload, the budget a share of
 #       the rest; the reading that stands in for a state's own file, which has
-#       no piles; as methods/reconstruction_income_piles/gate_removal_test.R).
-# Same blocks as methods/v270_seed_replicates/mine_national_seed.R and
+#       no piles; as research/methods/reconstruction_income_piles/gate_removal_test.R).
+# Same blocks as research/methods/v270_seed_replicates/mine_national_seed.R and
 # score_pool.R; the engine call, the feature list and the pile handling differ.
 # SR_WINDOW=fy2024 (night 3) mines FY2022-23 and scores FY2024 instead, the
 # same steps with those years; its outputs go to fy2024/.
-#   ARM=B Rscript methods/bbce_limit_features/run_arm.R
+#   ARM=B Rscript research/methods/bbce_limit_features/run_arm.R
 source(file.path(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"), "research/methods/bbce_limit_features/common.R"))
 ARM <- Sys.getenv("ARM"); stopifnot(ARM %in% names(ARMS))
 TAG <- arm_tag(ARM)

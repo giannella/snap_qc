@@ -29,7 +29,7 @@
    error moves its precision by 0.030 and the -0.05 harmed line is two
    errors (ledger: about 44 cases per state at 5%, SE about 0.068).
    On the shipped lists 345 of 3,127 national rules and 20 of 399 state-pool
-   rules are tagged (methods/reconstruction_income_piles/rule_pile_share.csv).
+   rules are tagged (research/methods/reconstruction_income_piles/rule_pile_share.csv).
 
 4. **What we already know.** The artifact gate (findings §38, ledger
    "mismatch rows" rows) uses the same 0.25 tag threshold and the same

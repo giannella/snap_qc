@@ -3,7 +3,7 @@
 # the national rules mined on the same vocabulary, deliver frozen budget lists
 # with characterization columns (joined by step 2/3 of the runner).
 #
-# STAGED in methods/v250_candidate_lists/. Promotion to state_delivery_lists/
+# STAGED in research/methods/v250_candidate_lists/. Promotion to archive/state_delivery_lists/
 # plus CHANGELOG and version bump is decided at review; nothing
 # here touches the shipped v2.4.0 deliverable.
 #
@@ -47,7 +47,7 @@
 # blends like every other state.
 #
 # SMOKE=1: 3 states + national, tiny ensembles, own output dir.
-# Expects `reg_model_data`. Outputs -> methods/v250_candidate_lists/.
+# Expects `reg_model_data`. Outputs -> research/methods/v250_candidate_lists/.
 
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
@@ -84,7 +84,7 @@ VOCAB19 <- c(BASE_FEATURES, PS_FEATURES)
 BINARY_FEATURES <- c("children_i", "elderly_disabled_i", "expedited_i",
                      "married", "homeless", "bbce_state_i")
 
-OUT_DIR <- "methods/v250_candidate_lists"
+OUT_DIR <- "research/methods/v250_candidate_lists"
 if (!exists("RESUME_FROM_CHECKPOINT")) RESUME_FROM_CHECKPOINT <- FALSE
 if (SMOKE) {
   XGB$nrounds <- 40; RF$num_trees <- 40

@@ -13,29 +13,29 @@ set S46_SMOKE=
 set SMOKE=
 set SR_SEED=
 set R="C:\Program Files\R\R-4.5.1\bin\Rscript.exe"
-set O=C:\Users\ericg\snap_qc_v27\methods\case_predictions\s46\out_f1109_wb
+set O=C:\Users\ericg\snap_qc_v27\research\methods\case_predictions\s46\out_f1109_wb
 if not exist %O% mkdir %O%
 echo %date% %time% start >> %O%\phases.txt
 
 echo %date% %time% wb votes fy2022 (scorer) >> %O%\phases.txt
 set SR_WINDOW=fy2022
-%R% methods/case_predictions/s46/wb_ref_f1109.R votes > %O%\1_wb_votes_fy2022.log 2>&1 || (echo wb votes fy2022 > %O%\FAILED.txt & exit /b 1)
+%R% research/methods/case_predictions/s46/wb_ref_f1109.R votes > %O%\1_wb_votes_fy2022.log 2>&1 || (echo wb votes fy2022 > %O%\FAILED.txt & exit /b 1)
 
 echo %date% %time% mine fy2024 (FY2022-23) seed 117 >> %O%\phases.txt
 set SR_WINDOW=fy2024
 set SR_SEED=117
-%R% methods/v270_seed_replicates/mine_national_seed.R > %O%\2_mine_fy2024_seed117.log 2>&1 || (echo mine fy2024 > %O%\FAILED.txt & exit /b 2)
+%R% research/methods/v270_seed_replicates/mine_national_seed.R > %O%\2_mine_fy2024_seed117.log 2>&1 || (echo mine fy2024 > %O%\FAILED.txt & exit /b 2)
 set SR_SEED=
 
 echo %date% %time% wb votes fy2024 >> %O%\phases.txt
-%R% methods/case_predictions/s46/wb_ref_f1109.R votes > %O%\3_wb_votes_fy2024.log 2>&1 || (echo wb votes fy2024 > %O%\FAILED.txt & exit /b 3)
+%R% research/methods/case_predictions/s46/wb_ref_f1109.R votes > %O%\3_wb_votes_fy2024.log 2>&1 || (echo wb votes fy2024 > %O%\FAILED.txt & exit /b 3)
 
 echo %date% %time% wb score >> %O%\phases.txt
 set SR_WINDOW=fy2022
-%R% methods/case_predictions/s46/wb_ref_f1109.R score > %O%\4_wb_score.log 2>&1 || (echo wb score > %O%\FAILED.txt & exit /b 4)
+%R% research/methods/case_predictions/s46/wb_ref_f1109.R score > %O%\4_wb_score.log 2>&1 || (echo wb score > %O%\FAILED.txt & exit /b 4)
 
 echo %date% %time% by state >> %O%\phases.txt
-cd /d C:\Users\ericg\snap_qc_v27\methods\case_predictions\s46
+cd /d C:\Users\ericg\snap_qc_v27\research\methods\case_predictions\s46
 %R% s46_f1109_wb_states.R > %O%\5_states.log 2>&1 || (echo by state > %O%\FAILED.txt & exit /b 5)
 
 echo %date% %time% done >> %O%\phases.txt

@@ -25,5 +25,5 @@ print(as.data.frame(head(hi, 15)), digits = 3)
 cat("\nVA / TN / NY:\n")
 print(as.data.frame(a %>% filter(state %in% c("Virginia", "Tennessee",
                                               "New York"))), digits = 3)
-write.csv(a, "methods/vocab_hygiene_census/utilities_high_band_census.csv",
+write.csv(a, "research/methods/vocab_hygiene_census/utilities_high_band_census.csv",
           row.names = FALSE)

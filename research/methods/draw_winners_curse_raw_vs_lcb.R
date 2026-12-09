@@ -1,4 +1,4 @@
-# Reconstructed generating script for presentation_figures/winners_curse_raw_vs_lcb.png.
+# Reconstructed generating script for research/presentations/presentation_figures/winners_curse_raw_vs_lcb.png.
 # The original was never committed and the raw-vs-lower-bound decay is not in any
 # committed CSV, so this RE-MINES the any-error frame and sweeps the two selection
 # rules through the shared pipeline (rule_mining_helpers.R):
@@ -10,7 +10,7 @@
 #
 # Fresh run on the current frame, so numbers may differ slightly from the original PNG.
 # Needs reg_model_data.rds present. Takes a few minutes (1000 rounds + 1000 trees).
-#   Rscript methods/draw_winners_curse_raw_vs_lcb.R
+#   Rscript research/methods/draw_winners_curse_raw_vs_lcb.R
 suppressMessages({library(ggplot2); library(dplyr); library(ranger); library(xgboost)})
 source("shared/rule_mining_helpers.R")
 
@@ -91,5 +91,5 @@ p <- ggplot(sweeps, aes(threshold, precision, colour = sel)) +
   theme_minimal(base_size = 14) +
   theme(legend.position = "top", panel.grid.minor = element_blank())
 
-save_png(p, "presentation_figures/winners_curse_raw_vs_lcb.png", 10.8, 7.0)
+save_png(p, "research/presentations/presentation_figures/winners_curse_raw_vs_lcb.png", 10.8, 7.0)
 cat(sprintf("wrote winners_curse_raw_vs_lcb.png (%d rules after dedup)\n", nrow(rules_df)))

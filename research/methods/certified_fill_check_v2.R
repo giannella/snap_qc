@@ -9,7 +9,7 @@
 #   1. slack == 0, the certificate that no rule below the window could have
 #      entered, so the pruned answer is the full-pool answer;
 #   2. the resulting list is identical, rule for rule and role for role, to the
-#      committed CSV in state_delivery_lists/.
+#      committed CSV in archive/state_delivery_lists/.
 #
 # The second is the production-relevant claim: pruning is an evaluation
 # optimisation, not a change to what a state receives.
@@ -23,9 +23,9 @@ YEARS   <- c("2022", "2023", "2024")
 BUDGETS <- c(0.05, 0.10)
 BUFFER_MULT <- 3
 if (!exists("TOPK")) TOPK <- 20000
-POOL <- "methods/delivery_pools_2022_2024_v3"
-LIST <- "state_delivery_lists"
-OUT  <- "methods/anyerror_blended_holdout_2024/certified_fill_check.csv"
+POOL <- "research/methods/delivery_pools_2022_2024_v3"
+LIST <- "archive/state_delivery_lists"
+OUT  <- "research/methods/anyerror_blended_holdout_2024/certified_fill_check.csv"
 
 HH_LEVELS <- c("1", "2-3", "4+")
 hh_group_of <- function(n) {

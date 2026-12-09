@@ -5,10 +5,10 @@
 #   A  funnel: mine everything, trust little (stage counts)
 #   B  two streams: national + state pools merge on one confidence scale
 #   C  recipe card: numbered steps, what you run and what you get
-# Output: presentation_figures/pipeline_option_{A,B,C}.png
+# Output: research/presentations/presentation_figures/pipeline_option_{A,B,C}.png
 
 suppressMessages(library(ggplot2))
-dir.create("presentation_figures", showWarnings = FALSE)
+dir.create("research/presentations/presentation_figures", showWarnings = FALSE)
 
 INK    <- "#1a1a2e"   # primary text
 MUTED  <- "#6b7280"   # secondary text
@@ -60,7 +60,7 @@ pA <- ggplot() +
            size = 3.1, colour = MUTED) +
   coord_cartesian(xlim = c(0.5, 5.5), ylim = c(-2.8, 3.45)) +
   theme_void()
-ggsave("presentation_figures/pipeline_option_A.png", pA,
+ggsave("research/presentations/presentation_figures/pipeline_option_A.png", pA,
        width = 11, height = 5.4, dpi = 300, bg = "white")
 
 ## ── Option B: two streams merge ───────────────────────────────────────────────
@@ -143,7 +143,7 @@ until capacity fits", 2.8, MUTED) +
   lbl(6.3, 3.95, "How lists are built", 5, INK, "bold") +
   coord_cartesian(xlim = c(0.1, 12.4), ylim = c(0.05, 4.2)) +
   theme_void()
-ggsave("presentation_figures/pipeline_option_B.png", pB,
+ggsave("research/presentations/presentation_figures/pipeline_option_B.png", pB,
        width = 13.2, height = 4.9, dpi = 300, bg = "white")
 
 ## ── Option C: the recipe card ─────────────────────────────────────────────────
@@ -167,7 +167,7 @@ steps <- data.frame(
   runs = c("1_data_munging_..._public_qc_data.R",
            "INCL_build_blended_delivery_list_v2.R  (steps 2-7, one script)",
            "", "", "", "",
-           "-> state_delivery_lists/blended_delivery_<State>_2022_2024_budget05/10.csv")
+           "-> archive/state_delivery_lists/blended_delivery_<State>_2022_2024_budget05/10.csv")
 )
 pC <- ggplot(steps) +
   annotate("segment", x = 0.32, xend = 0.32, y = 0.65, yend = 7.35,
@@ -189,7 +189,7 @@ pC <- ggplot(steps) +
            size = 3.0, colour = MUTED) +
   coord_cartesian(xlim = c(0.2, 4.4), ylim = c(0.1, 8.1)) +
   theme_void()
-ggsave("presentation_figures/pipeline_option_C.png", pC,
+ggsave("research/presentations/presentation_figures/pipeline_option_C.png", pC,
        width = 9, height = 7, dpi = 300, bg = "white")
 
 cat("wrote pipeline_option_A/B/C.png\n")

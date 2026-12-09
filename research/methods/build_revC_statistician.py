@@ -13,16 +13,16 @@
 #      why budgets (floors do not control workload), guarantee reading of
 #      the LCB ("at least this").
 #
-#   python methods/build_revC_statistician.py
+#   python research/methods/build_revC_statistician.py
 import copy
 import shutil
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.text.text import _Paragraph
 
-SRC = "slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
-OUT = "slides/lessons_getting_more_signal_from_snap_qc_data_revC.pptx"
-DEPLOY = "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+SRC = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
+OUT = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revC.pptx"
+DEPLOY = "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 
 def find_slide(p, substr):
@@ -129,7 +129,7 @@ s_lad = content_slide(
     "Every number here sits on an evaluation ladder",
     ["- Each rung is harder to fool than the one below; the talk climbs the "
      "ladder and reports where each claim stands."],
-    figure="presentation_figures/evaluation_ladder.png",
+    figure="research/presentations/presentation_figures/evaluation_ladder.png",
     fig_box=(0.35, 1.55, 9.3))
 add_note(s_lad, "New slide. The deck's recurring move - distrust the number, "
          "then re-earn it on a harder test - was implicit; this names it "

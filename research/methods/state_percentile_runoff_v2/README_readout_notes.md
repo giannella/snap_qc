@@ -2,7 +2,7 @@
 
 EXPLORATORY (2026-08-11): no bars, no winner, no ledger rows. The
 design and its pre-stated reading limits:
-`methods/design_note_state_pctl_runoff_2026-08-11.md` (with addendum).
+`research/methods/design_note_state_pctl_runoff_2026-08-11.md` (with addendum).
 
 - `pctl_runoff_readout.csv` - one row per state x arm x budget.
   `n_rules_deployed` counts rules that contributed at least one NEW case

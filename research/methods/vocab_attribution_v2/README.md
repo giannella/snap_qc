@@ -1,7 +1,7 @@
 # Vocabulary attribution: 16 vs 26 features (run 2026-08-08 -> 09)
 
-Design: `methods/design_note_vocab_attribution_2026-08-08.md`. Review:
-`methods/vocab_attribution_review_2026-08-08.md` (approve with flags).
+Design: `research/methods/design_note_vocab_attribution_2026-08-08.md`. Review:
+`research/methods/vocab_attribution_review_2026-08-08.md` (approve with flags).
 Ran 21:21-01:20, all 120 walk cells valid (slack 0; findings 27), no
 errors, seeds 117 / 20260805 / 31415 paired across arms, rebuilt frame of
 2026-08-08, FY2024 held out, ten-state panel, legacy findings-31 walk.
@@ -130,7 +130,7 @@ of equal delivered performance.
   is excluded whole or trimmed (failed its pre-registered bar; harm is
   sign-consistent; features needing state-side lookup tables must clear
   a POSITIVE bar, not do-no-harm, because per-state frozen cutoff tables
-  are a real cost). One correction to `methods/remine_proposal_2026-08.md`:
+  are a real cost). One correction to `research/methods/remine_proposal_2026-08.md`:
   its baseline arm says "current 19 features" - the true shipped
   vocabulary is 16 (the three raw*_by_hh_size names never existed in the
   frame). This result does NOT pre-judge the issue-7 binary outlier-indicator

@@ -3,12 +3,12 @@
 # 09-25 frame to the final frame, for whatever frames and seeds finished.
 # Reads states_<frame>_seed<seed>.csv and rules_<frame>_seed<seed>.rds from
 # the window's folder; writes readout.md there. Descriptive; no bar.
-#   SR_WINDOW=fy2022 Rscript methods/v270_seed_replicates/readout_window.R
+#   SR_WINDOW=fy2022 Rscript research/methods/v270_seed_replicates/readout_window.R
 suppressMessages(library(dplyr))
 options(width = 250)
 setwd("C:/Users/ericg/snap_qc")
 WINDOW <- Sys.getenv("SR_WINDOW", "fy2022"); SMOKE <- identical(Sys.getenv("SMOKE"), "1")
-D <- if (WINDOW == "fy2022") "methods/v270_seed_replicates/fy2022" else "methods/v270_seed_replicates"
+D <- if (WINDOW == "fy2022") "research/methods/v270_seed_replicates/fy2022" else "research/methods/v270_seed_replicates"
 if (SMOKE) D <- file.path(D, "smoke")
 WLAB <- c(fy2022 = "mined FY2017-19, scored FY2022 (three years ahead across the excluded FY2020-21)", fy2024 = "mined FY2022-23, scored FY2024")
 FR <- c(cpioff = "CPI-off", f0925 = "09-25", f0928 = "09-28", f0929 = "09-29", final = "final"); SEEDS <- c(117, 118, 119)

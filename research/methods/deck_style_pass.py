@@ -12,7 +12,7 @@
 # bold/italic formatting. Every applied swap is logged; a swap that matches nothing
 # is reported so a typo in the map is caught.
 #
-#   python methods/deck_style_pass.py
+#   python research/methods/deck_style_pass.py
 import glob
 from pptx import Presentation
 
@@ -133,7 +133,7 @@ def fix_emdash(t):
 
 counts = {old: 0 for old, _ in SWAPS}
 em = 0
-for deck in sorted(glob.glob("slides/*.pptx")):
+for deck in sorted(glob.glob("research/presentations/slides/*.pptx")):
     p = Presentation(deck)
     touched = False
     for slide in p.slides:

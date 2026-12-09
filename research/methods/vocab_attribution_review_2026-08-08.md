@@ -1,8 +1,8 @@
 # Senior-statistician review record: vocabulary attribution study (2026-08-08)
 
-Fresh-context review per the routing rule (`methods/known_constraints.md#routing`),
-of `methods/design_note_vocab_attribution_2026-08-08.md` and
-`methods/vocab_attribution_v2.R`. Tonight's launch authority was delegated to
+Fresh-context review per the routing rule (`research/methods/known_constraints.md#routing`),
+of `research/methods/design_note_vocab_attribution_2026-08-08.md` and
+`research/methods/vocab_attribution_v2.R`. Tonight's launch authority was delegated to
 this review (2026-08-08, away overnight).
 
 **Verdict: APPROVE WITH FLAGS — launched 2026-08-08 21:21.**

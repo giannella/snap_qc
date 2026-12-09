@@ -182,14 +182,14 @@ The file fixes what a held-out test is scored on, so that results from
 different scripts, and from people outside the project, count the same cases
 the same way. It holds no model inputs: join it to the frame by `frame_row`,
 or by `fiscal_year`, `state` and `hhldno`, which identify a case uniquely.
-`methods/eval_benchmark/build_eval_benchmark.R` builds it, and
-`methods/eval_benchmark/score_ranking.R` scores a ranking on it.
+`research/methods/eval_benchmark/build_eval_benchmark.R` builds it, and
+`research/methods/eval_benchmark/score_ranking.R` scores a ranking on it.
 
 ### Which cases count
 
 Scoring counts only the cases whose rebuilt inputs we trust (`kept`). The
 public QC file records each case as QC corrected it, and the munging script
-(`1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R`)
+(`shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R`)
 rebuilds the inputs the agency used by undoing the errors QC found. A case is
 dropped when any of these hold:
 
@@ -198,7 +198,7 @@ dropped when any of these hold:
 - `drop_max_mismatch`: the case was issued the maximum allotment or more, but
   its rebuilt inputs give less than the maximum before the cap;
 - `drop_income_pile`: its rebuilt income sits on a reconstructed income pile
-  (`income_pile_rows()` in `rule_mining_helpers.R`);
+  (`income_pile_rows()` in `shared/rule_mining_helpers.R`);
 - `drop_prior_year_tables`: it was rebuilt from prior-year tables.
 
 In FY2024, 1,026 of 40,497 cases (2.5%) are dropped. 41.7% of them have an
@@ -260,7 +260,7 @@ cases and flag count.
 
 ### Checks
 
-`methods/eval_benchmark/check_eval_benchmark.R` (log beside it) confirms,
+`research/methods/eval_benchmark/check_eval_benchmark.R` (log beside it) confirms,
 case by case, that the kept flag, error and error dollars equal those behind
 findings sections 46 to 52 and the rule-list runs. It also confirms that
 `score_ranking()` reproduces the published per-state tables exactly: model B
@@ -269,12 +269,12 @@ FY2024.
 
 ### Error rates against the public QC files
 
-`methods/eval_benchmark/state_year_rates.R` sets each state-year's error
+`research/methods/eval_benchmark/state_year_rates.R` sets each state-year's error
 rates on the kept cases beside the same rates on the public QC file and on
 the frame, all weighted by the public file's `FYWGT`, and counts the cases
 and errors each step drops (the munging's SSI-CAP, MFIP, proration and
 AMTERR-consistency drops, then the four reasons above). Its output,
-`methods/eval_benchmark/state_year_rates_f1109.csv`, is the place to check
+`research/methods/eval_benchmark/state_year_rates_f1109.csv`, is the place to check
 whether a state's evaluation rests on an unusually thinned sample.
 
 ### When the frame changes

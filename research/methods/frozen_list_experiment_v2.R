@@ -12,7 +12,7 @@
 # fill saw the 2024 caseload -- the difference is the price of freezing.
 #
 # Expects `reg_model_data`. Output:
-#   methods/state_similarity_v2/transfer_benchmark_train2223_test24/
+#   research/methods/state_similarity_v2/transfer_benchmark_train2223_test24/
 #     frozen_list_results.csv
 #     frozen_list_rules_<state>.csv  (the handable per-state lists)
 
@@ -33,7 +33,7 @@ BUDGETS <- c(0.05, 0.10)
 # headline frozen metrics are the BUFFERED ones -- core-only numbers understate
 # deployment because they leave capacity idle.
 BUFFER_MULT <- 3
-out_dir <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+out_dir <- "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 list_dir <- file.path(out_dir, "frozen_lists")
 dir.create(list_dir, showWarnings = FALSE)
 

@@ -106,7 +106,7 @@ MIN_TRAIN_FLAGGED <- 10     # hard support backstop (the LCB does the real work)
 PRUNE_MIN_PRECISION <- min(THRESHOLD_GRID)  # raw-precision floor at screen time
 MIN_PRECISION     <- 0.20   # shortlist floor, applied to the train LCB
 
-out_dir <- "inclusion_rules_by_hh_size_v2"
+out_dir <- "research/inclusion_rules_by_hh_size_v2"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 stopifnot(OBJECTIVE %in% c("dollars", "counts"))
 

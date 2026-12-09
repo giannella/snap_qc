@@ -1,7 +1,7 @@
 # Per-rule characterization: what each delivered rule finds
 
-Built 2026-08-04 by `methods/rule_error_profiles.py` (entry point
-`runners/run_rule_error_profiles.py`). Mines nothing and changes no delivered list.
+Built 2026-08-04 by `research/methods/rule_error_profiles.py` (entry point
+`shared/runners/run_rule_error_profiles.py`). Mines nothing and changes no delivered list.
 
 ## What this is for
 
@@ -61,9 +61,9 @@ Every variance maps; there is no residual bucket.
 ## The flagged set, and coverage
 
 The cases characterized are the ones the lists actually pull: the refill walk from
-`methods/add_refill_metrics_v2.R` against the FY2024 caseload. **All 98
+`research/methods/add_refill_metrics_v2.R` against the FY2024 caseload. **All 98
 state-and-budget combinations reproduce
-`methods/anyerror_blended_holdout_2024/holdout_metrics.json`** on rules deployed,
+`research/methods/anyerror_blended_holdout_2024/holdout_metrics.json`** on rules deployed,
 rules available, cases flagged, errors and precision; the script asserts it and
 stops on drift.
 

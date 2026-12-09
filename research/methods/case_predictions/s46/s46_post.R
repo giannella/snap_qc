@@ -57,7 +57,7 @@ if (PHASE == "deploy") {
   a24 <- which(D$yr == "2024"); M24 <- dm(D, a24, pct, TRUE); bm24 <- if (!is.null(off)) as.numeric(off[1] + off[2] * D$lben[a24]) else NULL
   pp <- rowMeans(sapply(models, function(m) x_pred(xgb.load.raw(m$p), M24)))
   sz <- rowMeans(sapply(models, function(m) x_pred(xgb.load.raw(m$size), M24, bm24)))
-  per_fn <- file.path(ROOT, "methods/vote_scoring/fns_payment_error_rates_fy2025.csv")
+  per_fn <- file.path(ROOT, "research/methods/vote_scoring/fns_payment_error_rates_fy2025.csv")
   per <- read.csv(per_fn, stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM"); names(per) <- tolower(names(per))
   per <- setNames(per$payment_error_rate / 100, trimws(per$state)); stopifnot(all(unique(D$st) %in% names(per)))
   st24 <- D$st[a24]; iss <- D$issued[a24]

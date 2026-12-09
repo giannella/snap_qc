@@ -8,16 +8,16 @@
 #   135(new) teaching diagram: how the constrained random forest complements
 #            xgboost - new slide after "Intuition", both decks
 #
-#   python methods/apply_deck_revisions_round3.py
+#   python research/methods/apply_deck_revisions_round3.py
 import copy
 import os
 from pptx import Presentation
 from pptx.util import Inches, Pt
 
-REV_A = "slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
-REV_B = "slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
-DEPLOY = "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
-DIAGRAM = "presentation_figures/engines_concept_diagram.png"
+REV_A = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revA.pptx"
+REV_B = "research/presentations/slides/lessons_getting_more_signal_from_snap_qc_data_revB.pptx"
+DEPLOY = "research/methods/state_similarity_v2/transfer_benchmark_train2223_test24"
+DIAGRAM = "research/presentations/presentation_figures/engines_concept_diagram.png"
 
 
 def find_slide(p, substr, required=True):
@@ -122,7 +122,7 @@ def run(path):
                                width=Inches(8.7))
         add_note(s_d, "Comment 'find or create a diagram of a (uniform) random "
                  "forest... complementary to xgboost': schematic created "
-                 "(methods/draw_engines_concept_diagram.R). Terminology note: "
+                 "(research/methods/draw_engines_concept_diagram.R). Terminology note: "
                  "our measured engine is ranger with mtry=2 (constrained "
                  "splits), which captures the same teaching point as uniform "
                  "random forests - forced variety per split; uniform RFs "

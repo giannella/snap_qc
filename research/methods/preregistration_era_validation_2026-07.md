@@ -1,7 +1,7 @@
 # Pre-registration: independent-era validation (train 2017-18, test 2019)
 
 Written 2026-07-17, BEFORE the run. Companion to
-`methods/yearswap_preregistration_2026-07-09.md`; this is the
+`research/methods/yearswap_preregistration_2026-07-09.md`; this is the
 pre-registered-validation stage of the refinement loop for every candidate
 that passed 2024 exploration, plus the ordering candidates that have touched
 no test year at all.

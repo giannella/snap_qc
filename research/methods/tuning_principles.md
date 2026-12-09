@@ -7,8 +7,8 @@ fishing expedition?
 
 This is a design ruling, drawn from the evidence already in
 `modeling_findings.md` (sections 9, 10, 12, 14, 15, 16, 19) and from the
-constraints already implemented in `state_threshold_gridsearch_v2.R`,
-`methods/deployment_state_adaptation_v2.R`, and the v1
+constraints already implemented in `research/state_threshold_gridsearch_v2.R`,
+`research/methods/deployment_state_adaptation_v2.R`, and the v1
 `INCL/EXCL_optimize_*_for_a_state.R` grid searches. No new runs were made for
 it. The reference implementation of the tiers and guards below is
 `custom_one_off/snap_dashboard/tuning.py`.
@@ -28,7 +28,7 @@ Our existing scripts answer that in three ways, and all three carry over.
 
 **1. Structure frozen, thresholds only.** In both generations the parse fixes
 the variables, the operators, the number of conditions, and the household-size
-stratum. Only numeric thresholds move. `state_threshold_gridsearch_v2.R` scales
+stratum. Only numeric thresholds move. `research/state_threshold_gridsearch_v2.R` scales
 each threshold by `FACTORS_FINE = (0.75, 0.90, 1.00, 1.10, 1.25)` for rules with
 three or fewer conditions and `FACTORS_COARSE = (0.90, 1.00, 1.10)` for deeper
 ones, capped at `MAX_VARIANTS = 700` per rule. The bracket *narrows as the rule
@@ -83,7 +83,7 @@ against the *state's own* base rate with n at or above 30 flagged, re-rank by th
 state's own 99 percent Wilson LCB. The search space is subsets and orderings of a
 fixed list (median 23 rules at 5 percent, 42 at 10 percent), so the multiplicity
 is exactly the list length and BH handles it directly. This is the `filtered` arm
-of `methods/deployment_state_adaptation_v2.R`.
+of `research/methods/deployment_state_adaptation_v2.R`.
 
 **Tier 2: threshold tuning inside the bracket.** Only for rules that already
 clear Tier 1. Port `rule_variants()` as written: multiplicative bracket,
