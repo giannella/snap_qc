@@ -3,7 +3,7 @@
 # top of its kept cases; map weights = payment error rate x FY2024 issuance; DC has no weight.
 import os, numpy as np, pandas as pd
 HERE = r"C:\Users\ericg\snap_qc_challenger_benchmark"
-REPO = r"C:\Users\ericg\snap_qc_v27"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[os.pardir] * 4))   # the checkout this file sits in
 SC2 = os.path.join(HERE, "followup", "scores"); SC1 = os.path.join(HERE, "scores"); HB = os.path.join(HERE, "followup", "heldback")
 BUD = np.array([0.05, 0.075, 0.10]); WEIGHTS = {"W1": 0.2, "W2": 0.4, "W3": 0.4}; YEAR = {"W1": 2019, "W2": 2022, "W3": 2024}
 B_EXP = 1.1529426503560412

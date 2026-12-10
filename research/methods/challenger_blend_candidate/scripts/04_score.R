@@ -11,7 +11,7 @@
 # Findings 46's L and Q are reported as companions only. The five workloads L averages are nested lists, so half of
 # its weight sits on a state's top 2% of cases; it is kept for the link to how B was chosen.
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
-REPO <- "C:/Users/ericg/snap_qc_v27"
+REPO <- Sys.getenv("SR_ROOT", here::here())
 source(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"))

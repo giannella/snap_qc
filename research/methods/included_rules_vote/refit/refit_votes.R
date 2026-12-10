@@ -6,7 +6,7 @@
 # Check: seed 117's FY2022 votes equal research/methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/refit/refit_votes.R 117
 # Writes research/methods/included_rules_vote/refit/votes_seed<SEED>.rds: one row per FY2022-24 case, frame order by year.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 SEED <- as.integer(commandArgs(TRUE)[1]); stopifnot(SEED %in% 117:119)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2022")
 source("research/methods/v270_seed_replicates/common.R")

@@ -7,7 +7,7 @@
 # lists into archive/state_delivery_lists/ and appends any newly characterized rules
 # to the shipped characterization sheet. Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_national_only_build.R > v270_national_only_build.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 STAGE <- "research/methods/v270_national_only_lists"
 Sys.setenv(NATL_POOL_CACHE = "research/methods/v270_candidate_lists/cache/national_pool_117.rds",

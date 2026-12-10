@@ -11,7 +11,7 @@
 # reproduce WB_f1109_by_state_5_10pct.csv cell for cell, so the code path is the one the map's vote figures used.
 #   [SMOKE=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/stability_fy2324/votes_stab.R
 # Writes research/methods/stability_fy2324[/smoke]/votes_by_state.csv.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "stab23")
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")

@@ -2,9 +2,12 @@
 # §46 Amendment 2 night run (modeling_findings_detailed.md, §46 "Amendment 2"). One job at a time.
 # Phases log to out_a2/run_a2_phases.txt; R output to out_a2/run_a2_stdout.txt.
 # The s46 chain stops on its first failure. The mines and wb_ref.R (WB only) record a failure and skip WB.
+# the checkout this script sits in (REPO_ROOT_W: the same path as C:/... for R on Windows)
+REPO_ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
+REPO_ROOT_W="$(cd "$REPO_ROOT" && (pwd -W 2>/dev/null || pwd))"
 unset S46_SMOKE SMOKE SR_SEED
-export S46_OUT=out_a2 SR_ROOT=C:/Users/ericg/snap_qc_v27 SR_FRAME=f1030
-ROOT=/c/Users/ericg/snap_qc_v27; S46=$ROOT/research/methods/case_predictions/s46; O=$S46/out_a2
+export S46_OUT=out_a2 SR_ROOT="$REPO_ROOT_W" SR_FRAME=f1030
+ROOT=$REPO_ROOT; S46=$ROOT/research/methods/case_predictions/s46; O=$S46/out_a2
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 mkdir -p $O
 ph() { echo "=== $(date '+%F %T') $*" >> $O/run_a2_phases.txt; }

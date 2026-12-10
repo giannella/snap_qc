@@ -10,7 +10,7 @@
 # all-cases reading still includes the piles; the non-pile reading is the one
 # that shows whether a rule's precision rests on them.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/reconstruction_income_piles/pile_rules_heldout.R
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 set.seed(117)
@@ -18,7 +18,7 @@ V <- c("HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_
        "bbce_state_i", "rawben_rel_max", "medical_deductions", "shelter_expenses_by_hh_size", "utilities_sua",
        "married", "homeless", "percent_abawd", "unc_rawben_rel_max", "months_since_cert_n",
        "count_divisible_by_100", "gross_by_hh_size", "earned_by_hh_size", "unearned_by_hh_size")
-d0 <- readRDS("C:/Users/ericg/snap_qc/additional_data/reg_model_data.rds")
+d0 <- readRDS(file.path(Sys.getenv("SR_ROOT", here::here()), "additional_data/reg_model_data.rds"))
 d0 <- d0[d0$fiscal_year %in% c(2017:2019, 2022:2024), ]
 d <- prep_features(d0, V)$data
 pile <- income_pile_rows(d0)
@@ -28,7 +28,7 @@ n_ <- suppressWarnings(as.numeric(as.character(d$cert_HH_size_FS_n)))
 hh <- ifelse(n_ <= 1, "1", ifelse(n_ <= 3, "2-3", "4+"))
 tr <- yr <= 2019; te <- yr >= 2022
 stopifnot(sum(tr) == 116060L, sum(ie[tr]) == 10920L)
-p <- readRDS("C:/Users/ericg/snap_qc/research/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds")
+p <- readRDS(file.path(Sys.getenv("SR_ROOT", here::here()), "research/methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds"))
 p <- p[!(round(p$mm_n / p$n, 4) >= 0.25 | round(ifelse(p$k > 0, p$mm_k / p$k, 0), 4) >= 0.25), ]
 st_of <- function(rows) lapply(setNames(nm = c("1", "2-3", "4+")), function(h) which(hh[rows] == h))
 

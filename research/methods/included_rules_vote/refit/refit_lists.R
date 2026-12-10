@@ -12,7 +12,7 @@
 # refit_votes.R): the workbook merges such a rule with its vote rule and counts it once. lv_core10 keeps them.
 # Run refit_votes.R for the seed first.
 # Writes research/methods/included_rules_vote/refit/lists_seed<SEED>[_smoke].rds: list(cases, rulelist, walk).
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 SEED <- as.integer(commandArgs(TRUE)[1]); stopifnot(SEED %in% 117:119)
 OUTD <- "research/methods/included_rules_vote/refit"; dir.create(OUTD, showWarnings = FALSE)
 OUTF <- file.path(OUTD, sprintf("lists_seed%d.rds", SEED))
@@ -34,7 +34,7 @@ for (e in parse("shared/runners/run_f1109_list_bench_kept.R"))
   if (is.call(e) && identical(e[[1]], as.name("<-")) && as.character(e[[2]]) %in% c("KEPT_BLOCK", "KEPT_SWAPS")) eval(e)
 SW <- c(list(
   c("stopifnot(nrow(reg_model_data) == 231619L)", "stopifnot(nrow(reg_model_data) == 237557L)"),
-  c('setwd("C:/Users/ericg/snap_qc")', sprintf('setwd("%s")', ROOT)),
+  c('setwd(Sys.getenv("SR_ROOT", here::here()))', sprintf('setwd("%s")', ROOT)),
   c('cache = "research/methods/v270_cpi_benchmark/fy2022_cpi/cache"', sprintf('cache = "%s"', POOLS)),
   c("expect_train = c(116060L, 10920L)", "expect_train = c(119310L, 11048L)"),   # f1109 FY2017-19 (EXPECT_F1109 fy2022)
   c('sprintf("bench_national_%d.rds", SEED)', 'sprintf("admitted_f1109_seed%d.rds", SEED)'),

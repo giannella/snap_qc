@@ -14,7 +14,10 @@
 # relaunch resumes. Cut-off at 06:00: sentinel file, this chain's own R
 # processes stopped, no further mining or scoring step starts. Every wait
 # names its PIDs and is skipped when the list is empty.
-cd /c/Users/ericg/snap_qc || exit 1
+# the checkout this script sits in (REPO_ROOT_W: the same path as C:/... for R on Windows)
+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+REPO_ROOT_W="$(cd "$REPO_ROOT" && (pwd -W 2>/dev/null || pwd))"
+cd "$REPO_ROOT" || exit 1
 export SR_WINDOW=fy2022
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 D=research/methods/v270_seed_replicates

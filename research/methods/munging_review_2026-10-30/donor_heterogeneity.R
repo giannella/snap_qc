@@ -1,6 +1,6 @@
 # Munging review 2026-10-30: does the earn_down / unearn_down donor ratio (agency / QC value) depend on the
 # QC amount, household size, state or era? impute_at_bound pools donors nationally on the closing move alone.
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 cor <- readRDS("corrected.rds")
 cl <- function(notes) { notes[is.na(notes)] <- ""
   m <- regmatches(notes, gregexpr("(^|[+])(earn|unearn|rent|med|dep|cs)_(up|down)(?=[+]|$)", notes, perl = TRUE))

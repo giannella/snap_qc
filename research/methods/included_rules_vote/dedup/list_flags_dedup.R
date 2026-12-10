@@ -4,7 +4,7 @@
 # else, including each script's reproduction check against the kept benchmark CSVs, runs unchanged.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/dedup/list_flags_dedup.R <map | y2y>
 # Writes research/methods/included_rules_vote/dedup/list_votes_f1109_fy2024_dedup.rds or list_votes_y2y_dedup.rds.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 SET <- commandArgs(TRUE)[1]; stopifnot(SET %in% c("map", "y2y"))
 if (!identical(Sys.getenv("PARSE_ONLY"), "1")) {
   VK <- readRDS(sprintf("research/methods/included_rules_vote/dedup/votekeys_%s.rds", SET))$key; stopifnot(length(VK) == 300L) }

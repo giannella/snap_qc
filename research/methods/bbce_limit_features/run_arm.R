@@ -17,7 +17,7 @@
 # SR_WINDOW=fy2024 (night 3) mines FY2022-23 and scores FY2024 instead, the
 # same steps with those years; its outputs go to fy2024/.
 #   ARM=B Rscript research/methods/bbce_limit_features/run_arm.R
-source(file.path(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"), "research/methods/bbce_limit_features/common.R"))
+source(file.path(Sys.getenv("SR_ROOT", here::here()), "research/methods/bbce_limit_features/common.R"))
 ARM <- Sys.getenv("ARM"); stopifnot(ARM %in% names(ARMS))
 TAG <- arm_tag(ARM)
 FEATS <- ARMS[[ARM]]

@@ -21,7 +21,7 @@
 # ~13 GB; at most two arms at once on this host). Each arm checkpoints per
 # unit and resumes on relaunch. Readout: research/methods/v270_cpi_benchmark/readout.R.
 #   CPI_WINDOW=fy2024 CPI_ARM=nominal "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_cpi_bench.R > v270_cpi_fy2024_nominal.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 WINDOW <- Sys.getenv("CPI_WINDOW"); ARM <- Sys.getenv("CPI_ARM")
 stopifnot(WINDOW %in% c("fy2024", "fy2019", "fy2022"), ARM %in% c("nominal", "cpi"))
 if (WINDOW == "fy2022")

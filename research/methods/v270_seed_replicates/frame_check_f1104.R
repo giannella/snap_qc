@@ -4,7 +4,7 @@
 #   b = reg_model_data.rds (rebuilt 2026-11-04 by the munging script at 7d9fe2d)
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/v270_seed_replicates/frame_check_f1104.R
 suppressMessages(library(dplyr))
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 source("shared/rule_mining_helpers.R")
 a <- readRDS(if (file.exists("archive_data/reg_model_data_f1030_e3714039.rds")) "archive_data/reg_model_data_f1030_e3714039.rds" else "additional_data/reg_model_data.rds")
 b <- readRDS("additional_data/reg_model_data.rds")

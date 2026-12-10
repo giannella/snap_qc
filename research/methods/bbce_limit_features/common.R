@@ -9,7 +9,7 @@
 # Night 3 (2026-10-24) adds a second window, SR_WINDOW=fy2024 (mine FY2022-23,
 # score FY2024), with its outputs in fy2024/; fy2022 stays the default.
 if (!nzchar(Sys.getenv("SR_WINDOW"))) Sys.setenv(SR_WINDOW = "fy2022")
-if (!nzchar(Sys.getenv("SR_ROOT"))) Sys.setenv(SR_ROOT = "C:/Users/ericg/snap_qc_v27")
+if (!nzchar(Sys.getenv("SR_ROOT"))) Sys.setenv(SR_ROOT = here::here())
 source(file.path(Sys.getenv("SR_ROOT"), "research/methods/v270_seed_replicates/common.R"))
 stopifnot(WINDOW %in% c("fy2022", "fy2024"))
 if (WINDOW == "fy2022") stopifnot(identical(TRAIN_YEARS, c("2017", "2018", "2019")), identical(TEST_YEAR, "2022")) else

@@ -1,5 +1,5 @@
 # Munging review 2026-10-30: where the nature 97 / agency 26 FS-side swap changes labels. Read-only.
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 fin <- readRDS("final.rds"); cor <- readRDS("corrected.rds")
 kf <- paste(fin$STATE, fin$fiscal_year, fin$HHLDNO); kc <- paste(cor$STATE, cor$fiscal_year, cor$HHLDNO); mc <- match(kf, kc)
 el <- as.matrix(cor[mc, paste0("ELEMENT", 1:9)]); na <- as.matrix(cor[mc, paste0("NATURE", 1:9)]); ag <- as.matrix(cor[mc, paste0("AGENCY", 1:9)])

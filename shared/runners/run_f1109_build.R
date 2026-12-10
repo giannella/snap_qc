@@ -16,7 +16,7 @@
 #      there through SNAP_LIST_DIR); archive/state_delivery_lists/ is not written
 # Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_f1109_build.R > f1109_build.log 2>&1
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 STAGE <- "research/methods/f1109_lists"
 NSTAGE <- file.path(STAGE, "national")

@@ -11,7 +11,7 @@
 # skipped (there is no benchmark run on this window).
 #   [SMOKE=1] [SEL_STATES=Illinois,Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/stability_fy2324/rules_stab.R
 # Writes research/methods/stability_fy2324[/smoke]/gate_scores_w1719_rules[_smoke].csv.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 SMOKE_RUN <- identical(Sys.getenv("SMOKE"), "1")
 OUT <- if (SMOKE_RUN) "research/methods/stability_fy2324/smoke" else "research/methods/stability_fy2324"
 POOL_DIR <- file.path(OUT, "pools")
@@ -30,7 +30,7 @@ stopifnot(exists("KEPT_BLOCK"), exists("KEPT_SWAPS"))
 
 SWAPS <- c(list(
   c("stopifnot(nrow(reg_model_data) == 231619L)", "stopifnot(nrow(reg_model_data) == 237557L)"),
-  c('setwd("C:/Users/ericg/snap_qc")', sprintf('setwd("%s")', ROOT)),
+  c('setwd(Sys.getenv("SR_ROOT", here::here()))', sprintf('setwd("%s")', ROOT)),
   # window w1719 re-pointed: FY2017-19 + FY2022 training, FY2023 and FY2024 test years, this check's pool
   c('w1719 = list(train = c("2017", "2018", "2019"), test = c("2022", "2023", "2024"),',
     'w1719 = list(train = c("2017", "2018", "2019", "2022"), test = c("2023", "2024"),'),

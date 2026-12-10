@@ -1,7 +1,9 @@
 @echo off
 rem B's performance on f1109 (s46_f1109.R setup, fit, score; then s46_f1109_states.R). Eric, 2026-11-10.
-cd /d C:\Users\ericg\snap_qc_v27\research\methods\case_predictions\s46
-set SR_ROOT=C:/Users/ericg/snap_qc_v27
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%\research\methods\case_predictions\s46
+set SR_ROOT=%REPO:\=/%
 set S46_OUT=out_f1109_eval
 set R="C:\Program Files\R\R-4.5.1\bin\Rscript.exe"
 if not exist out_f1109_eval mkdir out_f1109_eval

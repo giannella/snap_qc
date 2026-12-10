@@ -13,7 +13,7 @@
 # as in the gate stage, unless the ungated blended arm on all cases reproduces the stage-1 CSV.
 # Writes research/methods/f1109_list_bench/gate_scores_w2224_kept[_smoke].csv.
 #   [SMOKE=1 SEL_STATES=Illinois,Maine] [PARSE_ONLY=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_f1109_list_bench_kept.R
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 SMOKE_RUN <- identical(Sys.getenv("SMOKE"), "1")
 OUT <- "research/methods/f1109_list_bench"; BENCH_DIR <- file.path(OUT, "bench")
 BENCH_RUN_DIR <- if (SMOKE_RUN) file.path(BENCH_DIR, "smoke") else BENCH_DIR
@@ -33,7 +33,7 @@ GATE <- "research/methods/reconstruction_income_piles/gate_removal_test.R"
 # the gate stage's f1109 swaps, as in run_f1109_list_bench.R
 GATE_SWAPS <- list(
   c("stopifnot(nrow(reg_model_data) == 231619L)", "stopifnot(nrow(reg_model_data) == 237557L)"),
-  c('setwd("C:/Users/ericg/snap_qc")', sprintf('setwd("%s")', ROOT)),
+  c('setwd(Sys.getenv("SR_ROOT", here::here()))', sprintf('setwd("%s")', ROOT)),
   c('cache = "research/methods/v270_cpi_benchmark/fy2024_cpi/cache"', sprintf('cache = "%s/cache"', BENCH_RUN_DIR)),
   c('bench = "research/methods/v270_cpi_benchmark/fy2024_cpi/v250_benchmark_2024.csv"',
     sprintf('bench = "%s/v250_benchmark_2024.csv"', BENCH_RUN_DIR)),

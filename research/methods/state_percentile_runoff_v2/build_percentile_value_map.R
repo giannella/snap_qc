@@ -13,7 +13,7 @@
 # Output: research/methods/state_percentile_runoff_v2/percentile_value_map_fy2024.csv
 
 suppressMessages(library(dplyr))
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 
 PCTS <- c(0, 1, 20, 30, 40, 50, 60, 70, 90, 99, 100)   # Eric's list, verbatim
 VARS <- c(rawgrinc_p  = "rawgross",

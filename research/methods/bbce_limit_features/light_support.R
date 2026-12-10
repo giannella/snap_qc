@@ -3,7 +3,7 @@
 # range of smd_gap_dollars, and the two Tier 1 subgroups the night-2 readout
 # reads (written to light_subgroups.csv with their FY2022 rows and errors).
 #   Rscript research/methods/bbce_limit_features/light_support.R
-source(file.path(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"), "research/methods/bbce_limit_features/common.R"))
+source(file.path(Sys.getenv("SR_ROOT", here::here()), "research/methods/bbce_limit_features/common.R"))
 suppressMessages(library(dplyr))
 options(width = 200)
 F <- load_frame_arm(); a <- F$adf; tr <- F$is_tr; te <- F$yr == TEST_YEAR

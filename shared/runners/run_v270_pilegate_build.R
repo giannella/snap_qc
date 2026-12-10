@@ -15,7 +15,7 @@
 #   7. ship into archive/state_delivery_lists/ (same 196 filenames, overwritten)
 # Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_pilegate_build.R > v270_pilegate_build.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 STAGE <- "research/methods/v270_pilegate_lists"
 NSTAGE <- file.path(STAGE, "national")

@@ -14,7 +14,7 @@
 # the list, flags used, errors and error dollars.
 #   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/list_flags_f1109.R
 # Writes research/methods/included_rules_vote/list_votes_f1109_fy2024.rds: one row per FY2024 case, in the frame's order.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 OUTF <- "research/methods/included_rules_vote/list_votes_f1109_fy2024.rds"
 swap <- function(src, pairs) {
   for (p in pairs) {

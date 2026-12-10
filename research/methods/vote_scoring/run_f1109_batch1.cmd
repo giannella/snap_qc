@@ -4,16 +4,18 @@ rem set you can do in the next hour"). Same build as run_f1109_night.cmd step 7,
 rem column. CT is left out (its f1104 build failed Excel verification). Each state's f1104 workbooks are copied
 rem to custom_one_off\<state>\f1104\ first. One python call per state, so a failure stops only that state.
 rem Logs: research\methods\vote_scoring\deploy\logs\vote_f1109\  End: BATCH1_DONE.txt (lists failures).
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
 set SNAP_LIST_DIR=research/methods/f1109_lists
-set SNAP_VOTE_RULES_CSV=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024.csv
+set SNAP_VOTE_RULES_CSV=%REPO%\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024.csv
 set PY="C:\Users\ericg\AppData\Local\Python\pythoncore-3.14-64\python.exe"
-set L=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\logs\vote_f1109
-set FR=C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames
-set C=C:\Users\ericg\snap_qc_v27\custom_one_off
+set L=%REPO%\research\methods\vote_scoring\deploy\logs\vote_f1109
+set FR=%REPO%\1_excel_workbook\excel_rules_for_states\.frames
+set C=%REPO%\custom_one_off
 if not exist %L% mkdir %L%
 del /q %L%\BATCH1_DONE.txt %L%\FAILED_STATES.txt 2>nul
 echo started %date% %time% > %L%\STARTED.txt
-cd /d C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states
+cd /d %REPO%\1_excel_workbook\excel_rules_for_states
 call :one AL alabama
 call :one AZ arizona
 call :one AR arkansas

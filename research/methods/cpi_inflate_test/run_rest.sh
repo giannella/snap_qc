@@ -6,7 +6,9 @@
 # the remaining pairs: the seed-117 pair of the second window first (the
 # primary contrast), then both seed-118 pairs. An interim readout follows
 # the seed-117 pairs; the final readout follows everything.
-cd /c/Users/ericg/snap_qc_staging_cpi || exit 1
+# the checkout this script sits in
+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$REPO_ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 OUT=research/methods/cpi_inflate_test/out
 finished() { grep -q 'complete$\|Error\|Execution halted' "$OUT/run_$1.log" 2>/dev/null; }

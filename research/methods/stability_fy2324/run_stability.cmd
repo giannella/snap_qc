@@ -10,11 +10,13 @@ rem   3. national rule lists, scored on both years (rules_stab.R). After the vot
 rem      gate can stop this step, and the votes do not depend on it.
 rem   4. the readout (readout_stab.R)
 rem Progress: research\methods\stability_fy2324\phases.txt. Ends with DONE.txt, or FAILED.txt naming the step.
-cd /d C:\Users\ericg\snap_qc_v27
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%
 set R="C:\Program Files\R\R-4.5.1\bin\Rscript.exe"
-set O=C:\Users\ericg\snap_qc_v27\research\methods\stability_fy2324
-set B=C:\Users\ericg\snap_qc_v27\research\methods\f1109_list_bench
-set SR_ROOT=C:/Users/ericg/snap_qc_v27
+set O=%REPO%\research\methods\stability_fy2324
+set B=%REPO%\research\methods\f1109_list_bench
+set SR_ROOT=%REPO:\=/%
 set SMOKE=
 set SEL_STATES=
 set R_MAX_VSIZE=

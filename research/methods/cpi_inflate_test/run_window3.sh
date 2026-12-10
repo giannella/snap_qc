@@ -4,7 +4,9 @@
 # then the seed-118 pair and the final readout over all three windows.
 #   bash research/methods/cpi_inflate_test/run_window3.sh          # full
 #   SMOKE=1 bash research/methods/cpi_inflate_test/run_window3.sh  # tiny ensembles, 4 states
-cd /c/Users/ericg/snap_qc_staging_cpi || exit 1
+# the checkout this script sits in
+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$REPO_ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 OUT=research/methods/cpi_inflate_test/out
 [ "$SMOKE" = "1" ] && OUT=$OUT/smoke

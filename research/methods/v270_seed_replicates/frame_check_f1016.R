@@ -4,7 +4,7 @@
 # FY2022-24 error flags and counts the study expects. Everything else is
 # descriptive: how many FY2022-24 rows change on each mined feature, by year,
 # and the SUA-tier transitions.
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/v270_seed_replicates/frame_check_f1016.R
+#   Rscript research/methods/v270_seed_replicates/frame_check_f1016.R
 source("research/methods/v270_seed_replicates/common.R")
 a <- readRDS(FRAMES[["f1016"]])
 b <- readRDS(FRAMES[["final"]])

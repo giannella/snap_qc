@@ -8,7 +8,7 @@
 # Same chain as shared/runners/run_national_only_build.R with SELECT_OVERRIDE.
 # Usage:
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_national_flip_build.R > national_flip_build.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 
 ## ---- flip cells, computed from the two committed evaluations ----------------

@@ -106,7 +106,7 @@ for (target in c(2019, 2024, 2022)) {
 }
 
 # the 2026-08-23 frame (the root frame was rebuilt 2026-09-21 and now equals the staging nominal frame)
-canon <- "C:/Users/ericg/snap_qc/archive_data/reg_model_data_pre_smd_rebuild_2026-09-21.rds"
+canon <- file.path(Sys.getenv("SR_ROOT", here::here()), "archive_data/reg_model_data_pre_smd_rebuild_2026-09-21.rds")
 if (file.exists(canon)) {
   cf <- readRDS(canon)
   cat(sprintf("\n== staging nominal vs canonical frame (%d vs %d rows) ==\n",

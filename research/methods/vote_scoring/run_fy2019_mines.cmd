@@ -3,7 +3,9 @@ rem Vote-scoring study, exploration window: national FY2017-18 mines on the
 rem v2.7 frame (1dbe8733) at seeds 117-119, one after another (~2.4 h each).
 rem Pools: research\methods\vote_scoring\fy2019\pools\  Logs: research\methods\vote_scoring\fy2019\logs\
 rem See research\methods\vote_scoring\design_note.md.
-cd /d C:\Users\ericg\snap_qc
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%
 set SMOKE=
 set SR_WINDOW=fy2019
 set SR_FRAME=final

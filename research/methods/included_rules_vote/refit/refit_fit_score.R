@@ -14,7 +14,7 @@
 #   [SMOKE=1] [NBOOT=2000] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/refit/refit_fit_score.R
 # Writes research/methods/included_rules_vote/refit/: refit_by_state.csv, refit_summary.csv, refit_by_year_seed.csv,
 # scorer_A.rds, scorer_B.rds, scorer_A_issued.rds (window A on the issued benefit: the shipping candidate).
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2022")
 suppressMessages({source("research/methods/v270_seed_replicates/common.R")
   source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")})

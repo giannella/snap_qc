@@ -10,7 +10,7 @@
 # The size model uses the recreated benefit (raw_benefit_amount), by the same rule as lben; the shipped workbook's
 # issued benefit would read the recreation gap on the QC frame. The FNS level is one constant per state and is left out.
 # Writes research/methods/case_predictions/s46/<S46_OUT>/wb/.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT); Sys.setenv(SR_ROOT = ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT); Sys.setenv(SR_ROOT = ROOT)
 PHASE <- commandArgs(TRUE)[1]; stopifnot(PHASE %in% c("votes", "score"), Sys.getenv("SR_FRAME") == "f1030", Sys.getenv("SMOKE") == "")
 source("research/methods/v270_seed_replicates/common.R")
 source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")

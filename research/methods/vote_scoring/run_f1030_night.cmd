@@ -11,12 +11,14 @@ rem   4. the 300 vote rules exported from step 2
 rem   5. the WA, DC and MI vote workbooks rebuilt on steps 1, 3 and 4
 rem Steps 2-4 run even if step 1 fails; step 5 needs all of them.
 rem Logs: research\methods\vote_scoring\deploy\logs\  End: ALL_DONE.txt or FAILED.txt there.
-cd /d C:\Users\ericg\snap_qc_v27
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%
 set SMOKE=
-set SR_ROOT=C:/Users/ericg/snap_qc_v27
+set SR_ROOT=%REPO:\=/%
 set SR_FRAME=f1030
 set R="C:\Program Files\R\R-4.5.1\bin\Rscript.exe"
-set L=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\logs
+set L=%REPO%\research\methods\vote_scoring\deploy\logs
 if not exist %L% mkdir %L%
 del /q %L%\ALL_DONE.txt %L%\FAILED.txt %L%\LISTS_FAILED.txt 2>nul
 echo started %date% %time% > %L%\STARTED.txt
@@ -50,9 +52,9 @@ if errorlevel 1 goto failed
 
 if exist %L%\LISTS_FAILED.txt goto failed
 rem the workbook build caches each state's frame export; rebuild them on f1030
-del /q C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames\wa_frame.csv C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames\dc_frame.csv C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames\mi_frame.csv 2>nul
-set SNAP_VOTE_RULES_CSV=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024.csv
-cd /d C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states
+del /q %REPO%\1_excel_workbook\excel_rules_for_states\.frames\wa_frame.csv %REPO%\1_excel_workbook\excel_rules_for_states\.frames\dc_frame.csv %REPO%\1_excel_workbook\excel_rules_for_states\.frames\mi_frame.csv 2>nul
+set SNAP_VOTE_RULES_CSV=%REPO%\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024.csv
+cd /d %REPO%\1_excel_workbook\excel_rules_for_states
 "C:\Users\ericg\AppData\Local\Python\pythoncore-3.14-64\python.exe" make_vote_state.py WA DC MI > %L%\workbooks_f1030.log 2>&1
 if errorlevel 1 goto failed
 echo done %date% %time% > %L%\ALL_DONE.txt

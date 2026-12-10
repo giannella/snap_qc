@@ -25,7 +25,7 @@
 # readout_arms.csv (each arm's own medians beside the earlier benchmarks) and
 # readout.md (the same, as text) into research/methods/v270_cpi_benchmark/.
 suppressMessages(library(dplyr))
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 D <- "research/methods/v270_cpi_benchmark"
 LABEL <- "v2.7 frame (dollar amounts CPI-inflated to 2026 by fiscal year, total deductions including the standard and homeless deductions, benefit ratios and SUA tier in review-year terms, October CPI per fiscal year, $10 SUA-tier tolerance; rebuilt 2026-09-29) vs nominal (main, 2026-09-21 frame)"
 

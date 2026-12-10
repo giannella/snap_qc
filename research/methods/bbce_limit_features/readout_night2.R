@@ -11,7 +11,7 @@
 #   Rscript research/methods/bbce_limit_features/readout_night2.R
 suppressMessages(library(dplyr))
 options(width = 220)
-setwd(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc_v27"))
+setwd(Sys.getenv("SR_ROOT", here::here()))
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 D <- if (SMOKE) "research/methods/bbce_limit_features/smoke" else "research/methods/bbce_limit_features"
 LAB <- c(A = "A: shipped 19, mtry 2", A_seed118 = "A, mtry 2, seed 118 (seed noise)",

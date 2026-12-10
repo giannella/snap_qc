@@ -10,7 +10,7 @@
 #        votes_stab.R; check: the votes on FY2024 equal research/methods/included_rules_vote/votes_cases_y2y.rds (FY2024 rows)
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/dedup/vote_keys_s52.R <map | y2y>
 # Writes research/methods/included_rules_vote/dedup/votekeys_<map | y2y>.rds.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 SET <- commandArgs(TRUE)[1]; stopifnot(SET %in% c("map", "y2y"))
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = if (SET == "map") "fy2024" else "stab24")
 source("research/methods/v270_seed_replicates/common.R")

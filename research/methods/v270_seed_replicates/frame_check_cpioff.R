@@ -5,7 +5,7 @@
 # final frame's review-year copies (*_nominal); the inflated dollar features
 # must differ by the fiscal-year CPI factor.
 #   Rscript research/methods/v270_seed_replicates/frame_check_cpioff.R
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 a <- readRDS("archive_data/cpioff_build_2026-10-03/reg_model_data.rds")
 b <- readRDS("additional_data/reg_model_data.rds")
 ok <- TRUE

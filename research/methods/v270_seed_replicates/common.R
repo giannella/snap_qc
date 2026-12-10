@@ -6,9 +6,12 @@
 # admission (one BH pass at FDR 10% and n >= 30, 99% Wilson LCB ordering), the
 # fresh-share fill walk and the test-year scoring. Only the frame file and the
 # seed vary across arms.
-# SR_ROOT (added 2026-10-16) runs the study from another checkout, e.g. the
-# staging worktree; the frame files below are absolute so they resolve from either.
-setwd(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc"))
+# The root is the checkout this file sits in (here::here() looks upward from the
+# working directory for .git); SR_ROOT (added 2026-10-16) names another checkout.
+# Until 2026-12-10 the root and the frame files below were fixed paths on one
+# machine, split across two checkouts. They are now all read from the one root, so
+# the archived frames (archive_data/, not tracked) have to be present there.
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 
@@ -85,23 +88,23 @@ FRAMES <- c(
   f0929 = "archive_data/reg_model_data_pre_suatol_2026-09-29.rds",  # built 2026-09-29: October CPI keyed on fiscal year, no SUA tolerance (step 2)
   final = "additional_data/reg_model_data.rds",                                      # built 2026-09-29: October CPI keyed on fiscal year, $10 SUA-tier tolerance (step 3)
   f1016 = "archive_data/reg_model_data_f1016_2026-10-16.rds")        # built 2026-10-16 on staging-v2.7 b53f340: the final frame's code plus Ben's lookup-table audit and homeless / child-support reconstruction fixes
-FRAMES <- setNames(file.path("C:/Users/ericg/snap_qc", FRAMES), names(FRAMES))
+FRAMES <- setNames(file.path(Sys.getenv("SR_ROOT", here::here()), FRAMES), names(FRAMES))
 # f1027 (2026-10-29): the staging frame itself, built 2026-10-27 on Ben's reconstruction fixes
 # (ec4d190, tracked at c058459), sha256 eb989fda. The vote rules, the vote table and the
 # state lists are re-mined on it on staging (Eric, 2026-10-29).
-FRAMES[["f1027"]] <- "C:/Users/ericg/snap_qc_v27/archive_data/reg_model_data_f1027_eb989fda.rds"
+FRAMES[["f1027"]] <- file.path(Sys.getenv("SR_ROOT", here::here()), "archive_data/reg_model_data_f1027_eb989fda.rds")
 # f1030 (2026-10-30): Ben's reconstruction rewrite (ben/state-options to 2570391, merged at
 # 6a63a4d), sha256 e3714039. NOT the same cases: 231,602 rows (17 dropped), 118 error labels
 # changed (nature 97 / agency 26 variances are no longer errors), FY2022-24 pile rows 1,399 -> 208.
-FRAMES[["f1030"]] <- "C:/Users/ericg/snap_qc_v27/archive_data/reg_model_data_f1030_e3714039.rds"
+FRAMES[["f1030"]] <- file.path(Sys.getenv("SR_ROOT", here::here()), "archive_data/reg_model_data_f1030_e3714039.rds")
 # f1104 (2026-11-04): Ben's donor matching (ben/state-options to 7d9fe2d, merged at cc051b4),
 # sha256 4de2373e. 231,551 rows: 51 error cases with fewer than 10 donors dropped (Eric agreed),
 # one FY2022-24 error label now clean, FY2022-24 pile rows 208 -> 212 (frame_check_f1104.R).
-FRAMES[["f1104"]] <- "C:/Users/ericg/snap_qc_v27/archive_data/reg_model_data_f1104_4de2373e.rds"
+FRAMES[["f1104"]] <- file.path(Sys.getenv("SR_ROOT", here::here()), "archive_data/reg_model_data_f1104_4de2373e.rds")
 # f1109 (2026-11-09): Ben's 2026-11-09 munging (staging 8b8d99f), sha256 08e0e825. over_threshold and
 # total_error_amount come from AMTERR; nature 97 / agency 26 variances are flagged, not removed, so 237,557
 # rows (6,006 more than f1104); FY2022-24 pile rows 212 -> 208 (frame_check_f1109.R).
-FRAMES[["f1109"]] <- "C:/Users/ericg/snap_qc_v27/additional_data/reg_model_data.rds"
+FRAMES[["f1109"]] <- file.path(Sys.getenv("SR_ROOT", here::here()), "additional_data/reg_model_data.rds")
 FRAME_ROWS <- c(f1030 = 231602L, f1104 = 231551L, f1109 = 237557L)   # every other frame: 231,619
 # rows and errors in each window on f1030 (frame_check_f1030.R): train rows, train errors, test rows, test errors
 EXPECT_F1030 <- list(fy2024 = c(76028L, 8404L, 39528L, 4760L), fy2022 = c(116046L, 10914L, 36850L, 3989L),

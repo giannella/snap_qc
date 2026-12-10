@@ -15,7 +15,7 @@
 # (w2224) and on FY2022 (w1719) must equal the benchmark CSVs cell for cell,
 # and recomputed national train counts must equal the cached ones.
 #   SEL_WINDOW=w1719 "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/v270_national_only_selection/score_windows.R > sel_w1719.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 

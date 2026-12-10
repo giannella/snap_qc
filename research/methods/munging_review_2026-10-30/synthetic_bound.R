@@ -6,7 +6,7 @@
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/munging_review_2026-10-30/synthetic_bound.R [n]
 args <- commandArgs(TRUE)
 n_per <- if (length(args)) as.integer(args[1]) else 800
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 out <- "research/methods/munging_review_2026-10-30/scratch/"
 load(paste0(out, "pre7_env.RData"))          # functions and constants up to Step 7 (built by synthetic_multielement.R)
 src <- readLines("shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R")

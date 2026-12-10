@@ -9,7 +9,7 @@
 # national-only file before shipping its 79 cells. Step 4 ships only the flip
 # cells and appends any newly characterized rules. Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_national_flip_build.R > v270_national_flip_build.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 
 ## ---- flip cells, computed from the two committed evaluations (unchanged) ----

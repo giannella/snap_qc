@@ -14,7 +14,7 @@
 #   7. ship into archive/state_delivery_lists/ on staging-v2.7 (same 196 filenames)
 # Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_f1027_build.R > f1027_build.log 2>&1
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 STAGE <- "research/methods/f1027_lists"
 NSTAGE <- file.path(STAGE, "national")

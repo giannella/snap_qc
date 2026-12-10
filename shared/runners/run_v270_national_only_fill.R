@@ -11,7 +11,7 @@
 # the flip runner: build, characterize, join the curated columns, ship the new
 # cells, append newly characterized rules to the rule sheet. Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_national_only_fill.R > v270_national_only_fill.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 fn_of <- function(dir, state, budget)
   file.path(dir, sprintf("national_delivery_%s_2022_2024_budget%02.0f.csv", gsub(" ", "_", state), 100 * budget))

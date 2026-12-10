@@ -1,5 +1,5 @@
 # Step 3 of plan.md (2026-10-31): feature swaps between f1027 and f1030.
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/feature_swaps.R
+#   Rscript research/methods/munging_drop_diagnosis/feature_swaps.R
 # "restore": f1030 with one feature (or group) put back to its f1027 values.
 # "remove":  f1027 with one feature (or group) taken from f1030.
 # Rows are matched on fiscal year x state x household number; the label stays

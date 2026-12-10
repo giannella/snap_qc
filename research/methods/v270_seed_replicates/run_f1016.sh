@@ -8,14 +8,17 @@
 # Two mine workers at most (about 13 GB each). A pool on disk is not re-mined,
 # so a relaunch resumes; SKIP_REBUILD=1 skips the munging step. At 06:00 a
 # sentinel stops this chain's R processes and no further step starts.
-ROOT=/c/Users/ericg/snap_qc_v27
+# the checkout this script sits in (REPO_ROOT_W: the same path as C:/... for R on Windows)
+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+REPO_ROOT_W="$(cd "$REPO_ROOT" && (pwd -W 2>/dev/null || pwd))"
+ROOT=$REPO_ROOT
 cd "$ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 D=research/methods/v270_seed_replicates
 L=$D/logs_f1016; mkdir -p "$L" "$D/pools"
 LOG=$L/chain.log; SENT=$L/CUTOFF; PIDS=$L/pids
-FRAME_COPY=/c/Users/ericg/snap_qc/archive_data/reg_model_data_f1016_2026-10-16.rds
-export SR_ROOT=C:/Users/ericg/snap_qc_v27
+FRAME_COPY=$REPO_ROOT/archive_data/reg_model_data_f1016_2026-10-16.rds
+export SR_ROOT="$REPO_ROOT_W"
 rm -f "$SENT"; : > "$PIDS"
 CUTOFF=${SR_CUTOFF:-0600}; CUTOFF_END=${SR_CUTOFF_END:-1200}
 stamp() { echo "[$(date '+%F %T %Z')] $*" >> "$LOG"; }
@@ -56,7 +59,7 @@ if [ "$SKIP_REBUILD" != "1" ]; then
   [ additional_data/reg_model_data.rds -nt "$L/rebuild_start" ] || finish "STOPPED (additional_data/reg_model_data.rds was not rewritten)"
   cp additional_data/reg_model_data.rds "$FRAME_COPY" || finish "STOPPED (frame copy failed)"
 fi
-FH=$(sha256sum /c/Users/ericg/snap_qc/additional_data/reg_model_data.rds | cut -c1-16)
+FH=$(sha256sum "$REPO_ROOT/additional_data/reg_model_data.rds" | cut -c1-16)
 stamp "frames: f1016 $(sha256sum "$FRAME_COPY" | cut -c1-16) | final $FH (expected 1dbe8733ad0f30bc)"
 [ "$FH" = "1dbe8733ad0f30bc" ] || finish "STOPPED (the final frame in the main checkout is not the v2.7 final frame)"
 
@@ -75,7 +78,7 @@ unit() { step "mine f1016 seed $1" "$L/mine_seed$1.log" SR_FRAME=f1016 SR_SEED=$
 # 10-02 run used the then-untracked study scripts)
 ( unit 118
   if [ -f "$D/states_final_rescore117.csv" ]; then stamp "re-score final seed 117 already on disk"
-  else step "re-score final seed 117 (reproduction check)" "$L/rescore_final117.log" SR_FRAME=final SR_TAG=final_rescore117 SR_SKIP_RULES=1 SR_POOL=C:/Users/ericg/snap_qc/research/methods/v270_seed_replicates/pools/admitted_final_seed117.rds -- $D/score_pool.R; fi ) & W2=$!
+  else step "re-score final seed 117 (reproduction check)" "$L/rescore_final117.log" SR_FRAME=final SR_TAG=final_rescore117 SR_SKIP_RULES=1 SR_POOL="$REPO_ROOT_W/research/methods/v270_seed_replicates/pools/admitted_final_seed117.rds" -- $D/score_pool.R; fi ) & W2=$!
 wait $W1 $W2   # never a bare wait: it would also wait for the cut-off watcher
 
 # 4. readout

@@ -6,8 +6,11 @@
 # then refit_fit_score.R and score_dedup.R. Needs refit_votes.R for all three seeds and vote_keys_s52.R for map and
 # y2y first. Do not edit any script while this runs: R reads a script from disk as it goes.
 #   bash research/methods/included_rules_vote/refit/run_refit_and_dedup.sh
+# the checkout this script sits in (REPO_ROOT_W: the same path as C:/... for R on Windows)
+REPO_ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
+REPO_ROOT_W="$(cd "$REPO_ROOT" && (pwd -W 2>/dev/null || pwd))"
 set -u
-cd /c/Users/ericg/snap_qc_v27
+cd "$REPO_ROOT"
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"; export R_MAX_VSIZE=10G
 F=research/methods/included_rules_vote/refit; P=research/methods/included_rules_vote/dedup
 for f in $F/votekeys_seed117.rds $F/votekeys_seed118.rds $F/votekeys_seed119.rds $P/votekeys_map.rds $P/votekeys_y2y.rds; do

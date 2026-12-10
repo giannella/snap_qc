@@ -6,7 +6,7 @@
 #   SR_WINDOW=fy2022 Rscript research/methods/v270_seed_replicates/readout_window.R
 suppressMessages(library(dplyr))
 options(width = 250)
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 WINDOW <- Sys.getenv("SR_WINDOW", "fy2022"); SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 D <- if (WINDOW == "fy2022") "research/methods/v270_seed_replicates/fy2022" else "research/methods/v270_seed_replicates"
 if (SMOKE) D <- file.path(D, "smoke")

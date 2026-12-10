@@ -1,6 +1,6 @@
 # Munging review 2026-10-30: what AMOUNT1 means in amount1_only cases, and where the AMOUNT-guided (capped)
 # path switches on and off by state-year. Writes nothing.
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 fin <- readRDS("final.rds"); cor <- readRDS("corrected.rds")
 kf <- paste(fin$STATE, fin$fiscal_year, fin$HHLDNO); kc <- paste(cor$STATE, cor$fiscal_year, cor$HHLDNO)
 cor <- cor[match(kf, kc), ]          # slots before the 97/26 block cleared them

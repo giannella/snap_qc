@@ -5,7 +5,7 @@
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/dedup/score_dedup.R
 # Writes research/methods/included_rules_vote/dedup/variants_by_state_dedup.csv and IR_f1109_by_state_5_10pct_dedup.csv.
 # (score_variants.R's closing line still names its original output files; the files written are these.)
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 swap_ <- function(src, pairs) {
   for (p in pairs) {
     n <- lengths(regmatches(src, gregexpr(p[1], src, fixed = TRUE)))

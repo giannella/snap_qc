@@ -12,7 +12,7 @@
 #   - the reading has three levels: ahead, supported but not confirmed, not distinguishable (and behind).
 SMOKE <- "--smoke" %in% commandArgs(TRUE)
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
-REPO <- "C:/Users/ericg/snap_qc_v27"
+REPO <- Sys.getenv("SR_ROOT", here::here())
 source(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"))

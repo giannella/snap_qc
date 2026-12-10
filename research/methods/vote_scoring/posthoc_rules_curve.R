@@ -1,7 +1,7 @@
 # Post-hoc FY2019 check (2026-10-28, after the exploration choices): top-5% error dollars per reviewed
 # case at R = 100..900 rules, representative vote, all three seeds. R = 400-900 were not declared candidates.
 #   Rscript research/methods/vote_scoring/posthoc_rules_curve.R   -> fy2019/posthoc_rules_curve.csv
-ex <- parse("C:/Users/ericg/snap_qc/research/methods/vote_scoring/explore_fy2019.R")
+ex <- parse(file.path(Sys.getenv("SR_ROOT", here::here()), "research/methods/vote_scoring/explore_fy2019.R"))
 stop_at <- which(vapply(ex, function(e) grepl("^SV <- ", paste(deparse(e), collapse = "")), logical(1)))
 for (e in ex[seq_len(stop_at - 1)]) eval(e, globalenv())
 RS <- c(100L, 200L, 300L, 400L, 500L, 600L, 750L, 900L)

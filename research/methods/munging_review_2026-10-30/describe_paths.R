@@ -2,7 +2,7 @@
 # Read-only on the frames; writes only to research/methods/munging_review_2026-10-30/scratch/.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/munging_review_2026-10-30/describe_paths.R
 suppressMessages(library(dplyr))
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 out <- "research/methods/munging_review_2026-10-30/scratch/"
 b <- readRDS("additional_data/reg_model_data.rds")                                   # new (Ben's code)
 a <- readRDS("archive_data/reg_model_data_f1027_eb989fda.rds")       # old (eb989fda)

@@ -25,7 +25,7 @@
 #       the output adds each case's P and expected $ for each direction and a
 #       rank for each, with each stack set to the state's FNS over- or
 #       underpayment rate
-# e.g.  SR_FRAME=f1030 SR_ROOT=C:/Users/ericg/snap_qc_v27 SR_WINDOW=fy2022 PC_MODE=evaluate \
+# e.g.  SR_FRAME=f1030 SR_WINDOW=fy2022 PC_MODE=evaluate \
 #         Rscript research/methods/case_predictions/predict_cases.R
 # SMOKE=1 runs 40-tree engines and 2 folds.
 source("research/methods/v270_seed_replicates/common.R")

@@ -1,8 +1,10 @@
 @echo off
 rem Held-out test of the rule lists on f1109 (shared/runners/run_f1109_list_bench.R): stage 1 bench (~4 h), stage 2 gate. 2026-11-11.
-cd /d C:\Users\ericg\snap_qc_v27
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%
 set R="C:\Program Files\R\R-4.5.1\bin\Rscript.exe"
-set O=C:\Users\ericg\snap_qc_v27\research\methods\f1109_list_bench
+set O=%REPO%\research\methods\f1109_list_bench
 set SMOKE=
 set SEL_STATES=
 set SEL_TAG=

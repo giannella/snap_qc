@@ -19,7 +19,7 @@
 # benchmark CSV cell for cell; recomputed training counts must equal the
 # pools' n for every rule that gets a pile tag.
 #   SEL_WINDOW=w1719 "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/reconstruction_income_piles/gate_removal_test.R
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 

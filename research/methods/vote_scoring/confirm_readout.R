@@ -15,7 +15,7 @@
 #   p-values. Size: the vote's coefficient must be positive in both windows, so
 #   its p-value is the larger of the two. Holm over the two, family alpha 0.05.
 suppressMessages(library(dplyr))
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 SM <- identical(Sys.getenv("VS_SMOKE"), "1")
 dir_of <- function(w) file.path("research/methods/vote_scoring/confirm", w, if (SM) "smoke" else "")
 rd <- function(w, stem) bind_rows(lapply(list.files(dir_of(w), sprintf("^%s_seed[0-9]+\\.csv$", stem), full.names = TRUE), read.csv))

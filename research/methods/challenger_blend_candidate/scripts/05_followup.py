@@ -17,7 +17,7 @@ _argv = sys.argv; sys.argv = ["02_fit.py", "xgb_ref"] + (["--smoke"] if SMOKE el
 exec(compile(_src, F.__file__, "exec"), F.__dict__); sys.argv = _argv
 Win, wll, gamma_dev, gamma_glm_offset, xgb_par, scale_rounds, clampp, io, ex = (F.Win, F.wll, F.gamma_dev, F.gamma_glm_offset, F.xgb_par,
                                                                                  F.scale_rounds, F.clampp, F.io, F.ex)
-NTH = F.NTH; REPO = "C:/Users/ericg/snap_qc_v27"
+NTH = F.NTH; REPO = os.path.abspath(os.path.join(HERE, *[os.pardir] * 4))   # the checkout this file sits in
 ROOT = os.path.join(HERE, "smoke" if SMOKE else "", "followup"); HB, SC, LOGS = (os.path.join(ROOT, x) for x in ("heldback", "scores", "logs"))
 for p in (HB, SC, LOGS): os.makedirs(p, exist_ok=True)
 logf = open(os.path.join(LOGS, f"05_followup_{STAGE}.log"), "a")

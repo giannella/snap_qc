@@ -9,7 +9,7 @@
 # result short of full separation is weak evidence of no frame effect.
 suppressMessages(library(dplyr))
 options(width = 250)
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 D <- "research/methods/v270_seed_replicates"; if (SMOKE) D <- file.path(D, "smoke")
 FRAMES <- c("f0925", "final"); SEEDS <- c(117, 118, 119)

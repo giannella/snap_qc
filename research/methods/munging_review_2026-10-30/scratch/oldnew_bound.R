@@ -1,4 +1,4 @@
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 a <- readRDS("archive_data/reg_model_data_f1027_eb989fda.rds"); b <- readRDS("additional_data/reg_model_data.rds")
 ka <- paste(a$state, a$fiscal_year, a$hhldno); kb <- paste(b$state, b$fiscal_year, b$hhldno); m <- match(kb, ka)
 r <- which(b$imputed_at_bound %in% "max" & b$correctednotes == "earn_down")

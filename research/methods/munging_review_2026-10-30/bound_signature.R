@@ -2,7 +2,7 @@
 # Among cases paid the maximum allotment, how often does the uncapped reconstructed benefit sit right on the
 # maximum (unc_rawben_rel_max in [1, 1.01)), for errors vs clean cases? A value that only error cases take is a
 # reconstruction artifact the rule miner can use. Writes nothing.
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 for (f in c("archive_data/reg_model_data_f1027_eb989fda.rds", "additional_data/reg_model_data.rds")) {
   d <- readRDS(f)
   err <- d$over_threshold %in% 1

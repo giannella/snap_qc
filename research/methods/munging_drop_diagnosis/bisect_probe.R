@@ -1,7 +1,7 @@
 # Step 4 of plan.md (2026-10-31): the probe on frames rebuilt after each group
 # of Ben's recreation commits (built by the munging script in the detached
 # worktree C:/Users/ericg/snap_qc_bisect into C:/Users/ericg/snap_qc_bisect_frames).
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/bisect_probe.R
+#   Rscript research/methods/munging_drop_diagnosis/bisect_probe.R
 source("research/methods/munging_drop_diagnosis/probe_lib.R")
 OUT <- "research/methods/munging_drop_diagnosis"
 DIR <- "C:/Users/ericg/snap_qc_bisect_frames"

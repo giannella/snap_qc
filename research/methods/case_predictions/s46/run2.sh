@@ -1,8 +1,11 @@
 #!/bin/bash
 # §46 Run 2: real mode, phases in order, stop on first failure.
+# the checkout this script sits in (REPO_ROOT_W: the same path as C:/... for R on Windows)
+REPO_ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
+REPO_ROOT_W="$(cd "$REPO_ROOT" && (pwd -W 2>/dev/null || pwd))"
 set -e
 unset S46_SMOKE
-cd /c/Users/ericg/snap_qc_v27/research/methods/case_predictions/s46
+cd "$REPO_ROOT/research/methods/case_predictions/s46"
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 mkdir -p out
 for p in "fit GC,E,D,F" "score"; do

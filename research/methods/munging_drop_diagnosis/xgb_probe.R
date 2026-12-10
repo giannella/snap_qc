@@ -1,5 +1,5 @@
 # Step 2 of plan.md: xgboost probe on both frames (2026-10-31).
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/xgb_probe.R
+#   Rscript research/methods/munging_drop_diagnosis/xgb_probe.R
 # The miners' xgboost settings (XGB) on VOCAB19, one model per household-size
 # group. Two windows: FY2017-19 -> FY2023 (the vote check's mining and scoring
 # years) and FY2022-23 -> FY2024. Models trained on each frame are scored on

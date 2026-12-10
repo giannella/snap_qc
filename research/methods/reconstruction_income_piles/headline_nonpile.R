@@ -6,7 +6,7 @@
 # income-pile cases from the caseload, which is the closer stand-in for a
 # state's own case file.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/reconstruction_income_piles/headline_nonpile.R
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 source("shared/rule_mining_helpers.R")
 PKG <- "1_excel_workbook/excel_rules_for_states"

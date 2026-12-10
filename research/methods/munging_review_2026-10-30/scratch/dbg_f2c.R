@@ -1,4 +1,4 @@
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 src <- readLines("research/methods/munging_review_2026-10-30/b2_mask_amounts.R")
 invisible(capture.output(eval(parse(text = src[5:34]))))
 ev <- ev_rw; sub <- mydata[ev, ]

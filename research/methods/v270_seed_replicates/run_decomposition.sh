@@ -18,7 +18,10 @@
 # sentinel file is written, this chain's own R processes are stopped, and no
 # further step starts. Every wait names its PIDs: a bare `wait` also waits for
 # the cut-off watcher (the night-1 stall).
-cd /c/Users/ericg/snap_qc || exit 1
+# the checkout this script sits in (REPO_ROOT_W: the same path as C:/... for R on Windows)
+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+REPO_ROOT_W="$(cd "$REPO_ROOT" && (pwd -W 2>/dev/null || pwd))"
+cd "$REPO_ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 D=research/methods/v270_seed_replicates
 OUT=$D; [ "$SMOKE" = "1" ] && OUT=$D/smoke

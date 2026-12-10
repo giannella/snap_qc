@@ -10,7 +10,7 @@
 # often the same method wins in both years (ties dropped). Pooled national lifts by year are printed for context.
 #   [SMOKE=1] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/stability_fy2324/readout_stab.R
 # Writes research/methods/stability_fy2324[/smoke]/stability_by_state.csv and stability_summary.csv.
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 SMOKE_RUN <- identical(Sys.getenv("SMOKE"), "1")
 OUT <- if (SMOKE_RUN) "research/methods/stability_fy2324/smoke" else "research/methods/stability_fy2324"
 r <- read.csv(file.path(OUT, sprintf("gate_scores_w1719_%s.csv", if (SMOKE_RUN) "rules_smoke" else "rules")))

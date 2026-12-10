@@ -1,7 +1,7 @@
 # §46 selection study, Amendment 1 (modeling_findings_detailed.md, approved 2026-11-01).
 # Shared library: data, windows, learners, stage-1 criteria and the stage-2 reading.
 # Nothing here writes to archive/state_delivery_lists/. Outputs go to research/methods/case_predictions/s46/out[_smoke]/.
-ROOT <- "C:/Users/ericg/snap_qc_v27"
+ROOT <- Sys.getenv("SR_ROOT", here::here())
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2024")
 source(file.path(ROOT, "research/methods/v270_seed_replicates/common.R"))   # VOCAB19, prep_features, income_pile_rows; setwd(ROOT)
 suppressMessages({ library(xgboost); library(ranger); library(digest) })

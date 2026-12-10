@@ -1,5 +1,5 @@
 # Step 5 of plan.md (2026-10-31): recreation marks on f1027 and f1030.
-#   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript research/methods/munging_drop_diagnosis/artifacts.R
+#   Rscript research/methods/munging_drop_diagnosis/artifacts.R
 # Marks (reconstructed side; FY2022-24):
 #   unc_at_max     uncapped benefit within $1 of the maximum allotment
 #   unc_at_min     uncapped benefit within $1 of the minimum benefit (1-2 person units)

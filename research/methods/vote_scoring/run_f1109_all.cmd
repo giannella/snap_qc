@@ -9,16 +9,18 @@ rem Each state's frame export is rebuilt. One python call per state, so a failur
 rem Logs: research\methods\vote_scoring\deploy\logs\vote_f1109\all\  End: ALL_DONE.txt (lists failures).
 rem Rerun 2026-11-10 night on the characterized vote rules (vote_rules_fy2022_2024_char.csv), so the Step 3
 rem vote rows carry their characterization columns as the f1104 books did; first run's logs: all_nochar_2026-11-10\.
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
 set SNAP_LIST_DIR=state_delivery_lists
-set SNAP_VOTE_RULES_CSV=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024_char.csv
+set SNAP_VOTE_RULES_CSV=%REPO%\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024_char.csv
 set PY="C:\Users\ericg\AppData\Local\Python\pythoncore-3.14-64\python.exe"
-set L=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\logs\vote_f1109\all
-set FR=C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames
-set C=C:\Users\ericg\snap_qc_v27\custom_one_off
+set L=%REPO%\research\methods\vote_scoring\deploy\logs\vote_f1109\all
+set FR=%REPO%\1_excel_workbook\excel_rules_for_states\.frames
+set C=%REPO%\custom_one_off
 if not exist %L% mkdir %L%
 del /q %L%\ALL_DONE.txt %L%\FAILED_STATES.txt 2>nul
 echo started %date% %time% > %L%\STARTED.txt
-cd /d C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states
+cd /d %REPO%\1_excel_workbook\excel_rules_for_states
 call :one AL alabama
 call :one AZ arizona
 call :one AR arkansas

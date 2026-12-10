@@ -5,15 +5,17 @@ rem    shipped vote_table.csv. Run first because it is short and catches setup e
 rem 2. A national FY2022-23 mine on f1109 at seed 117 (about 30-60 min).
 rem 3. Votes on FY2024 from those rules; expected dollars; by-state table beside B_f1109_by_state_5_10pct.csv.
 rem Progress: out_f1109_wb\phases.txt. Ends with DONE.txt, or FAILED.txt naming the step.
-cd /d C:\Users\ericg\snap_qc_v27
-set SR_ROOT=C:/Users/ericg/snap_qc_v27
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%
+set SR_ROOT=%REPO:\=/%
 set SR_FRAME=f1109
 set S46_OUT=out_f1109_wb
 set S46_SMOKE=
 set SMOKE=
 set SR_SEED=
 set R="C:\Program Files\R\R-4.5.1\bin\Rscript.exe"
-set O=C:\Users\ericg\snap_qc_v27\research\methods\case_predictions\s46\out_f1109_wb
+set O=%REPO%\research\methods\case_predictions\s46\out_f1109_wb
 if not exist %O% mkdir %O%
 echo %date% %time% start >> %O%\phases.txt
 
@@ -35,7 +37,7 @@ set SR_WINDOW=fy2022
 %R% research/methods/case_predictions/s46/wb_ref_f1109.R score > %O%\4_wb_score.log 2>&1 || (echo wb score > %O%\FAILED.txt & exit /b 4)
 
 echo %date% %time% by state >> %O%\phases.txt
-cd /d C:\Users\ericg\snap_qc_v27\research\methods\case_predictions\s46
+cd /d %REPO%\research\methods\case_predictions\s46
 %R% s46_f1109_wb_states.R > %O%\5_states.log 2>&1 || (echo by state > %O%\FAILED.txt & exit /b 5)
 
 echo %date% %time% done >> %O%\phases.txt

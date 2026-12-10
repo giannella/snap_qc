@@ -23,7 +23,7 @@
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/score_variants.R
 # Writes research/methods/included_rules_vote/variants_by_state.csv (every setting, state, budget and ranking) and
 # IR_f1109_by_state_5_10pct.csv (map FY2024, each_core10, in the columns of the map's vote and model files).
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 A <- "research/methods/included_rules_vote"
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "stab24")
 source("research/methods/v270_seed_replicates/common.R")

@@ -3,7 +3,9 @@ rem Vote-scoring study, confirmation: three years ahead (FY2017-19 rules -> FY20
 rem decides) and one year ahead (FY2022-23 rules -> FY2024, must agree), seeds
 rem 117-119, then the readout. Specification frozen in design_note.md
 rem ("Exploration result", 2026-10-28). Logs: research\methods\vote_scoring\confirm\logs\
-cd /d C:\Users\ericg\snap_qc
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%
 set VS_SMOKE=
 set SMOKE=
 set SR_FRAME=final

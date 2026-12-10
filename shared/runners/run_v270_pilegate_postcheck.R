@@ -12,7 +12,7 @@
 #     places before the 0.25 comparison as the builders do.
 # Writes research/methods/reconstruction_income_piles/list_changes.csv. Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v270_pilegate_postcheck.R
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 suppressMessages(library(dplyr))
 PILE <- c("pile_share_flags", "pile_share_errors")
 files <- c(Sys.glob("archive/state_delivery_lists/blended_delivery_*_2022_2024_budget*.csv"),

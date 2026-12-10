@@ -7,7 +7,7 @@
 #   Rscript s46_a2_wb_states.R <output.csv>
 out_csv <- commandArgs(TRUE)[1]; stopifnot(!is.na(out_csv))
 Sys.setenv(S46_OUT = "out_a2")
-here <- "C:/Users/ericg/snap_qc_v27/research/methods/case_predictions/s46"
+here <- file.path(Sys.getenv("SR_ROOT", here::here()), "research/methods/case_predictions/s46")
 source(file.path(here, "s46_lib.R")); source(file.path(here, "s46_models.R"))
 stopifnot(basename(OUT) == "out_a2", !SMOKE)
 for (e in parse(file.path(here, "s46_run.R")))

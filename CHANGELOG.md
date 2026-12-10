@@ -11,7 +11,68 @@ moved or behaves differently.
 ## [Unreleased]
 
 Nothing a state downloads has changed: the v2.8.1 workbooks, lists and case
-model stand. The fixes below correct figures reported about them.
+model stand. The fixes below correct figures reported about them. If you
+run the code, though, almost every script and folder has moved: see
+**Changed** and the table in it.
+
+### Changed
+- **The repository is reorganized into numbered folders, one per thing a
+  state can do with it** (2026-12). The numbered folders hold what a state
+  runs: `1_excel_workbook/`, `2_blend_with_national/`,
+  `3_exclusion_rules/`, `4_prediction_model/` and `5_regression_trees/`.
+  `shared/` holds the code they all use, `research/` holds the studies and
+  the findings record, and `archive/` holds the v1 material and superseded
+  outputs. No script's logic changed; files moved, and every path inside
+  them was updated to match. Earlier entries in this changelog keep the
+  paths as they were when written. The table translates them.
+
+  | Was (through v2.8.1) | Now |
+  |---|---|
+  | `rule_mining_helpers.R`, `features.R`, `1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R` | `shared/` |
+  | `runners/` | `shared/runners/` |
+  | `methods/excel_rules_for_states/` | `1_excel_workbook/excel_rules_for_states/` (its README is now `1_excel_workbook/README.md`) |
+  | `INCL_mine_internal_and_optionally_blend_with_national_v2.R` | `2_blend_with_national/` |
+  | `state_delivery_lists/national_rule_pool_2022_2024_v270.rds` | `2_blend_with_national/` |
+  | `EXCL_find_exclusion_rules_by_hh_size_v2.R` | `3_exclusion_rules/` |
+  | `exclusion_rules_by_hh_size_v2/` | `3_exclusion_rules/exclusion_rules_by_hh_size_v2/` |
+  | `methods/case_predictions/snap_case_model/` | `4_prediction_model/snap_case_model/` |
+  | `visualize_national_regression_trees_by_type_of_error.R`, `visualize_state_regression_trees_predicting_dollar_amounts.R` | `5_regression_trees/` |
+  | `tree_visualization_helpers/` | `5_regression_trees/helpers/` |
+  | `income_error_trees/`, `state_income_error_trees_any_timeper/` | `5_regression_trees/output/` |
+  | `INCL_find_inclusion_rules_by_hh_size_v2.R`, `INCL_build_blended_delivery_list_v2.R`, `state_threshold_gridsearch_v2.R` | `research/` |
+  | `inclusion_rules_by_hh_size_v2/` | `research/inclusion_rules_by_hh_size_v2/` |
+  | `methods/` (everything not listed above: the studies, the findings documents, `test_rule_mining_helpers.R`) | `research/methods/` |
+  | `GUIDANCE.md`, `PIPELINE.md`, `Definitions for variables used.txt` | `research/` |
+  | `presentation_figures/`, `slides/` | `research/presentations/` |
+  | `state_delivery_lists/` (the state lists) | `archive/state_delivery_lists/` |
+  | The eight v1 scripts in the repository root: `INCL_find_inclusion_rules_multi_model_by_hh_size.R` (and `_c50`, `_xrf`), `EXCL_find_exclusion_rules_by_hh_size.R`, and the four `INCL_optimize_*_for_a_state.R` / `EXCL_optimize_*_for_a_state.R` | `archive/v1_scripts/` |
+  | `qc_data/` | `additional_data/qc_data/` |
+  | `reg_model_data.rds` in the repository root (a local copy of the frame) | `additional_data/reg_model_data.rds` (the tracked frame; runners load it and the munging script saves over it) |
+  | `CLAUDE.md` | `.claude/CLAUDE.md` |
+
+  Not moved: `README.md`, `CHANGELOG.md`, `VERSIONING.md`,
+  `DATA_DICTIONARY.md`, `LICENSE`, the rest of `additional_data/`, and what
+  was already in `archive/`.
+
+  Commands are still run from the repository root, with the new paths. The
+  regression test is `Rscript research/methods/test_rule_mining_helpers.R`
+  and a runner is, for example, `Rscript shared/runners/run_incl_v2.R`.
+- **If you use the v1 scripts, their path changed.** They are in
+  `archive/v1_scripts/`; their contents and their output folders
+  (`archive/inclusion_rules_by_hh_size/`, `archive/exclusion_rules/`) are
+  unchanged.
+- **Study scripts no longer name a folder on one machine.** About 130
+  scripts under `research/methods/` and `shared/runners/` set their root
+  to a fixed path (`C:/Users/.../snap_qc` or `.../snap_qc_v27`) and could
+  run nowhere else. Each now uses the checkout it sits in: R scripts
+  through `here::here()`, which looks upward from the working directory
+  for `.git` (so they need the `here` package, as the munging script
+  already did); `.sh`, `.cmd` and Python scripts through their own
+  location. In R the `SR_ROOT` environment variable still names a
+  different checkout. A few studies read files from two checkouts at once
+  (archived frames under `archive_data/`, which is not tracked); they now
+  expect all of them under the one root, and their row-count and checksum
+  guards stop them if a frame is not the one the study used.
 
 ### Fixed
 - **The held-out figures for the v2.8.1 ranking counted some rules twice**

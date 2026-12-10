@@ -7,20 +7,23 @@
 #   bash research/methods/bbce_limit_features/run_chain.sh
 # Two workers at most. A pool or state file on disk is kept, so a relaunch
 # resumes. At 06:00 a sentinel stops this chain's R processes.
-ROOT=/c/Users/ericg/snap_qc_v27
+# the checkout this script sits in (REPO_ROOT_W: the same path as C:/... for R on Windows)
+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+REPO_ROOT_W="$(cd "$REPO_ROOT" && (pwd -W 2>/dev/null || pwd))"
+ROOT=$REPO_ROOT
 cd "$ROOT" || exit 1
 R="/c/Program Files/R/R-4.5.1/bin/Rscript.exe"
 D=research/methods/bbce_limit_features
 [ "$SMOKE" = "1" ] && OD=$D/smoke || OD=$D
 L=$OD/logs; mkdir -p "$L"
 LOG=$L/chain.log; SENT=$L/CUTOFF; PIDS=$L/pids
-export SR_ROOT=C:/Users/ericg/snap_qc_v27
+export SR_ROOT="$REPO_ROOT_W"
 rm -f "$SENT"; : > "$PIDS"
 CUTOFF=${SR_CUTOFF:-0600}; CUTOFF_END=${SR_CUTOFF_END:-1200}
 stamp() { echo "[$(date '+%F %T %Z')] $*" >> "$LOG"; }
 stamp "=== bbce-limit chain start on branch $(git rev-parse --abbrev-ref HEAD) at $(git rev-parse --short HEAD)${SMOKE:+ [SMOKE]}"
 stamp "study scripts: $(cat $D/common.R $D/run_arm.R $D/readout.R $D/run_chain.sh | sha256sum | cut -c1-16) | lookups: $(cat additional_data/poverty_guidelines.csv additional_data/bbce_income.csv | sha256sum | cut -c1-16)"
-stamp "frame f1016: $(sha256sum /c/Users/ericg/snap_qc/archive_data/reg_model_data_f1016_2026-10-16.rds | cut -c1-16) (expected ba1f9626bd951f27)"
+stamp "frame f1016: $(sha256sum "$REPO_ROOT/archive_data/reg_model_data_f1016_2026-10-16.rds" | cut -c1-16) (expected ba1f9626bd951f27)"
 
 ( while :; do
     now=$(date +%H%M)

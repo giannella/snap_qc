@@ -21,27 +21,29 @@ rem is marked B_FAILED.txt and does not stop the chain.
 rem Lists are NOT shipped into state_delivery_lists\ (they stay in
 rem research\methods\f1109_lists\, read by the workbooks through SNAP_LIST_DIR).
 rem Logs: research\methods\vote_scoring\deploy\logs\  End: ALL_DONE.txt or FAILED.txt there.
-cd /d C:\Users\ericg\snap_qc_v27
+rem the checkout this script sits in
+for %%I in ("%~dp0..\..\..") do set "REPO=%%~fI"
+cd /d %REPO%
 set SMOKE=
-set SR_ROOT=C:/Users/ericg/snap_qc_v27
+set SR_ROOT=%REPO:\=/%
 set SR_FRAME=f1109
 set V250_HEAD_GATE=report
 set R="C:\Program Files\R\R-4.5.1\bin\Rscript.exe"
-set L=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\logs
+set L=%REPO%\research\methods\vote_scoring\deploy\logs
 if not exist %L% mkdir %L%
 del /q %L%\ALL_DONE.txt %L%\FAILED.txt %L%\LISTS_FAILED.txt %L%\B_FAILED.txt 2>nul
 echo started %date% %time% > %L%\STARTED.txt
 
-set A=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\v270_f1104
+set A=%REPO%\research\methods\vote_scoring\deploy\v270_f1104
 if exist %A% goto failed
 mkdir %A%
-copy /y C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\*.csv %A%\ > nul
+copy /y %REPO%\research\methods\vote_scoring\deploy\*.csv %A%\ > nul
 if errorlevel 1 goto failed
 rem the vote-rule characterization is not rebuilt tonight; its f1104 copy is in the archive
-if exist %A%\vote_rules_fy2022_2024_char.csv del /q C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024_char.csv
+if exist %A%\vote_rules_fy2022_2024_char.csv del /q %REPO%\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024_char.csv
 for %%s in (district_of_columbia michigan west_virginia) do (
-  if not exist C:\Users\ericg\snap_qc_v27\custom_one_off\%%s\f1104 mkdir C:\Users\ericg\snap_qc_v27\custom_one_off\%%s\f1104
-  copy /y C:\Users\ericg\snap_qc_v27\custom_one_off\%%s\*_vote.xls* C:\Users\ericg\snap_qc_v27\custom_one_off\%%s\f1104\ > nul
+  if not exist %REPO%\custom_one_off\%%s\f1104 mkdir %REPO%\custom_one_off\%%s\f1104
+  copy /y %REPO%\custom_one_off\%%s\*_vote.xls* %REPO%\custom_one_off\%%s\f1104\ > nul
 )
 
 %R% shared\runners\run_f1109_build.R > %L%\f1109_lists.log 2>&1
@@ -88,10 +90,10 @@ if errorlevel 1 goto failed
 
 if exist %L%\LISTS_FAILED.txt goto failed
 rem the workbook build caches each state's frame export; rebuild them on f1109
-del /q C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames\dc_frame.csv C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames\mi_frame.csv C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states\.frames\wv_frame.csv 2>nul
+del /q %REPO%\1_excel_workbook\excel_rules_for_states\.frames\dc_frame.csv %REPO%\1_excel_workbook\excel_rules_for_states\.frames\mi_frame.csv %REPO%\1_excel_workbook\excel_rules_for_states\.frames\wv_frame.csv 2>nul
 set SNAP_LIST_DIR=research/methods/f1109_lists
-set SNAP_VOTE_RULES_CSV=C:\Users\ericg\snap_qc_v27\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024.csv
-cd /d C:\Users\ericg\snap_qc_v27\1_excel_workbook\excel_rules_for_states
+set SNAP_VOTE_RULES_CSV=%REPO%\research\methods\vote_scoring\deploy\vote_rules_fy2022_2024.csv
+cd /d %REPO%\1_excel_workbook\excel_rules_for_states
 "C:\Users\ericg\AppData\Local\Python\pythoncore-3.14-64\python.exe" make_vote_state.py DC MI WV > %L%\workbooks_f1109.log 2>&1
 if errorlevel 1 goto failed
 echo done %date% %time% > %L%\ALL_DONE.txt

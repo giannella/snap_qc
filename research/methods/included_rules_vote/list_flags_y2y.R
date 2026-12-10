@@ -10,7 +10,7 @@
 # research/methods/stability_fy2324/gate_scores_w1719_rules.csv (national, gate on, kept) in every state, budget and year.
 #   [SMOKE_STATES=Maine] "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/included_rules_vote/list_flags_y2y.R
 # Writes research/methods/included_rules_vote/list_votes_y2y.rds: one row per FY2023 and FY2024 case, frame order.
-ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
+ROOT <- Sys.getenv("SR_ROOT", here::here()); setwd(ROOT)
 OUTF <- "research/methods/included_rules_vote/list_votes_y2y.rds"
 OUT <- "research/methods/stability_fy2324"; POOL_DIR <- file.path(OUT, "pools"); SMOKE_RUN <- FALSE
 swap <- function(src, pairs) {

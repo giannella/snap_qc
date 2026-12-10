@@ -5,7 +5,7 @@
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" 01_export.R
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
 OUTD <- file.path(HERE, "data"); dir.create(OUTD, showWarnings = FALSE)
-REPO <- "C:/Users/ericg/snap_qc_v27"
+REPO <- Sys.getenv("SR_ROOT", here::here())
 here <- file.path(REPO, "research/methods/case_predictions/s46")
 Sys.setenv(S46_OUT = "out_f1109_eval")
 source(file.path(here, "s46_lib.R")); source(file.path(here, "s46_models.R"))   # sets the working directory to ROOT

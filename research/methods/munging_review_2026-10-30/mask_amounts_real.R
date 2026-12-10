@@ -3,7 +3,7 @@
 # recreate_elements() with AMOUNT1-9 zeroed (as all_zero states report them) and with AMTERR copied into every
 # slot, and compare the raw values with the AMOUNT-guided result. Also: how much of the error slot 1 carries in
 # real clean_split cases. Needs scratch/pre7_env.RData (from synthetic_multielement.R). Writes only to scratch/.
-setwd("C:/Users/ericg/snap_qc_v27")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 out <- "research/methods/munging_review_2026-10-30/scratch/"
 load(paste0(out, "pre7_env.RData"))
 mydata <- calculate_raw_benefits(mydata)

@@ -5,7 +5,7 @@
 # archive/state_delivery_lists/ (promotion is a project-lead decision after the
 # era-2 replication).
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" shared/runners/run_v250_build_utilsua.R > v250_build_utilsua.log 2>&1
-setwd("C:/Users/ericg/snap_qc")
+setwd(Sys.getenv("SR_ROOT", here::here()))
 reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 source("research/methods/v250_build_staged_lists_utilsua_v2.R")
